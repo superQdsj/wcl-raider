@@ -23,9 +23,10 @@
 > **一句话流程**：15 场中位 3:57，纯 Boss 战，约 100s 一轮，P1 地面期（蛇群 → 雷霆喷吐 → 毒蛇风暴 → 钻地）和 P2 钻地清怪期交替；**15 场死 1 次、残血 1 次，唯一死亡是「钻地之震」跳伤中被「钻地」路径撞到**。
 
 1. **【不交】P2「钻地之震」全程跳伤不交牌**：纯裸吃 31 次，0 次低于 20%，最低剩 23%（[r07@2:31.1](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=3761751&end=3767751)），中位剩 61%。9 跳合计中位约 106 万，靠治疗跟得上，剑在人在留给下一条。
-2. **【待定】【必交】钻地之震跳伤中躲不开「钻地」路径 → 交「剑在人在」兜底**：只有 1 个样本，不是规律。钻地 15 场武器战只被撞到 1 次，这 1 次就是死亡（[r09@2:43.6](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=4702578&end=4708578)，72% 吃 72.3 万直接 0%），当时剑在人在和集结呐喊都在手里；没有交剑在人在扛住钻地的正例。主要还是按第 4 条躲路径。
-3. **【交互】「毒蛇风暴」开着法术反射吃**：毒蛇风暴首跳击退加 8s 不可驱散的自然 DoT。纯裸吃 12 次最低 28%、中位 45%；只有法术反射等被动或外减覆盖的 20 次最低 38%、中位 56%。剑在人在覆盖的 4 次最低也是 38%，反射已经够用，不必为它交剑在人在。
-4. **【避坑】「钻地」路径一定要躲**：路径撞击伤害高并晕 4s。15 场 31 次武器战躲开 30 次，唯一 1 次命中就是上面的死亡。
+2. **【交互】「毒蛇风暴」开着法术反射吃**：毒蛇风暴首跳击退加 8s 不可驱散的自然 DoT。纯裸吃 12 次最低 28%、中位 45%；只有法术反射等被动或外减覆盖的 20 次最低 38%、中位 56%。剑在人在覆盖的 4 次最低也是 38%，反射已经够用，不必为它交剑在人在。
+3. **【避坑】「钻地」路径一定要躲**：路径撞击伤害高并晕 4s。15 场 31 次武器战躲开 30 次，唯一 1 次命中就是上面的死亡。
+
+- *数据不足（必交）*：本场找不到有实锤的必交点。唯一死亡是钻地之震跳伤中被「钻地」撞到（[r09@2:43.6](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=4702578&end=4708578)，72% 吃 72.3 万直接 0%），但钻地 15 场只命中 1 次，也没有交剑在人在扛住钻地的正例；其余技能纯裸吃最低都在 23% 以上。
 
 - *实测背书 ①（15 场死 1 / 残 1）*：死亡 [r09@2:43.6](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=4702607&end=4708607) 是钻地之震 5 跳把血压到 59%–90% 之间，然后钻地 72.3 万一下打空；残血 [r05@0:20.4](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=13984604&end=13990604) 是同一时刻 4 下近战平砍，从 81% 掉到 8%。
 - *实测背书 ②（雷霆喷吐）*：「雷霆喷吐」被点纯裸吃 6 次，最低 27%（[r15@3:51.9](https://www.warcraftlogs.com/reports/nmjZHJXQPgzMYr2w#fight=12&view=events&start=7685213&end=7691213)，5 跳吃了约 198 万），被点时边移动边躲开脚下雷击，没有残血。
@@ -50,10 +51,11 @@
 
 > **一句话流程**：15 场中位 3:45，常规打两轮：先清堕落的守护者（死爆「不稳定腐化」出 20 码，之后 3 人各领 1 层「腐化」），再转精华污染者、断扭曲的妖术师、控杀无信折磨者；**15 场死 3 次、残血 1 次，全部来自「腐化」和「邪恶冲锋」两个暗影伤**。
 
-1. **【待定】【不交】本场找不到可以安全不交的技能，「腐化」默认交牌**：腐化纯裸吃只有 6 次，起手 80% 以上的只有 1 次，撑不起「血线够就不交」。非纯裸吃里也有死亡：[r13@0:52.9](https://www.warcraftlogs.com/reports/MVHjbrKhkRTBxvgz#fight=8&view=events&start=6099916&end=6105916) 起手 60% 只有反魔法领域，打到 18% 后死亡；纯裸吃里唯一一次死亡 [r13@0:56.9](https://www.warcraftlogs.com/reports/MVHjbrKhkRTBxvgz#fight=8&view=events&start=6103910&end=6109910) 是同一段腐化的后半截，最低 0%。交了常规牌的 79 次 0 次低于 20%。
-2. **【必交】被「邪恶冲锋」冲到 → 交「剑在人在」**：9 跳合计纯裸吃中位约 262 万（约 2 倍血量）。纯裸吃 4 次，2 次低于 20%、最低 0%（死亡 [r10@0:23.1](https://www.warcraftlogs.com/reports/q6mAK3DwvBV2FtGT#fight=22&view=events&start=7587028&end=7593028)，满血起手、全 CD 在手）；另一次 [r03@2:04.0](https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=2102142&end=2108142) 吃了 256 万剩 8%。交剑在人在的 2 次最低 36%。
-3. **【交互】剑在人在在 CD 时，邪恶冲锋靠防御姿态或法术反射接**：只有被动或外减覆盖的 18 次（主要是防御姿态和法术反射）0 次低于 20%，最低 22%、中位 30%。冲锋后约 11–40s 就会进下一次腐化，剑在人在要算好留给哪一个。
-4. **【避坑】腐化只领 1 层**：叠到 2–3 层单跳伤害翻倍、几秒内暴毙。两次腐化死亡都是单跳从约 18–20 万涨到约 29–30 万后打空（[r04@3:07.7](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=20978266&end=20984266)、[r13@0:57.0](https://www.warcraftlogs.com/reports/MVHjbrKhkRTBxvgz#fight=8&view=events&start=6103926&end=6109926)）。
+1. **【必交】被「邪恶冲锋」冲到 → 交「剑在人在」**：9 跳合计纯裸吃中位约 262 万（约 2 倍血量）。纯裸吃 4 次，2 次低于 20%、最低 0%（死亡 [r10@0:23.1](https://www.warcraftlogs.com/reports/q6mAK3DwvBV2FtGT#fight=22&view=events&start=7587028&end=7593028)，满血起手、全 CD 在手）；另一次 [r03@2:04.0](https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=2102142&end=2108142) 吃了 256 万剩 8%。交剑在人在的 2 次最低 36%。
+2. **【交互】剑在人在在 CD 时，邪恶冲锋靠防御姿态或法术反射接**：只有被动或外减覆盖的 18 次（主要是防御姿态和法术反射）0 次低于 20%，最低 22%、中位 30%。冲锋后约 11–40s 就会进下一次腐化，剑在人在要算好留给哪一个。
+3. **【避坑】腐化只领 1 层**：叠到 2–3 层单跳伤害翻倍、几秒内暴毙。两次腐化死亡都是单跳从约 18–20 万涨到约 29–30 万后打空（[r04@3:07.7](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=20978266&end=20984266)、[r13@0:57.0](https://www.warcraftlogs.com/reports/MVHjbrKhkRTBxvgz#fight=8&view=events&start=6103926&end=6109926)）。
+
+- *数据不足（不交）*：本场找不到可以安全不交的技能。腐化纯裸吃只有 6 次，起手 ≥80% 的只有 1 次；非纯裸吃里 [r13@0:52.9](https://www.warcraftlogs.com/reports/MVHjbrKhkRTBxvgz#fight=8&view=events&start=6099916&end=6105916) 起手 60% 只有反魔法领域仍然死亡。交了常规牌的 79 次 0 次低于 20%，腐化默认交牌。
 
 - *实测背书 ①（15 场死 3 / 残 1）*：[r04@3:07.7](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=20978266&end=20984266) 腐化 5 跳 17.8 万 → 29.9 万，72% 打到 0%，无牌就绪；[r10@0:27.2](https://www.warcraftlogs.com/reports/q6mAK3DwvBV2FtGT#fight=22&view=events&start=7591078&end=7597078) 邪恶冲锋每跳约 30 万，53% 到 0%。
 - *实测背书 ②（交牌对照）*：腐化交了常规牌的 79 次 0 次低于 20%、最低 24%（[r14@0:47.3](https://www.warcraftlogs.com/reports/Xra2gck8z4dD1VvF#fight=1&view=events&start=11534915&end=11540915)，剑在人在加集结呐喊吃了 93.9 万）；纯裸吃中位只剩 35%，交牌后中位 63%。
