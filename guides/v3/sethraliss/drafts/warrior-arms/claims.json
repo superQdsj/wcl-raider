@@ -1,0 +1,362 @@
+{
+ "boss1": [
+  {
+   "rule": 1,
+   "type": "不交",
+   "ability": [
+    "1310712"
+   ],
+   "source": "inspect-boss1-1310712-hit-bare-l100.txt",
+   "where": {
+    "cover": "纯裸吃",
+    "status": "hit",
+    "remaining_lt": 20
+   },
+   "n": 0,
+   "m": 85,
+   "min_hp": 37,
+   "links": [
+    "https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=480148&end=486148"
+   ]
+  },
+  {
+   "rule": 2,
+   "type": "必交",
+   "ability": [
+    "1288457"
+   ],
+   "source": "inspect-boss1-1288457-hit-bare.txt",
+   "where": {
+    "cover": "纯裸吃",
+    "remaining_lt": 20
+   },
+   "n": 3,
+   "m": 55,
+   "min_hp": 0,
+   "links": [
+    "https://www.warcraftlogs.com/reports/MVHjbrKhkRTBxvgz#fight=8&view=events&start=4651778&end=4657778",
+    "https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=482435&end=488435",
+    "https://www.warcraftlogs.com/reports/Xra2gck8z4dD1VvF#fight=1&view=events&start=9974065&end=9980065"
+   ]
+  },
+  {
+   "rule": 2,
+   "type": "必交",
+   "ability": [
+    "1288457"
+   ],
+   "source": "inspect-boss1-1288457-hit-l200.txt",
+   "where": {
+    "cover": "纯裸吃"
+   },
+   "quote": [
+    "| 仅被动或外减 | 32 | 0 | 0 | 27 | 21 | 23% / 45% |",
+    "| 有主动减伤 | 12 | 0 | 1 | 9 | 7 | 17% / 50% |"
+   ],
+   "links": [
+    "https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=13534412&end=13540412"
+   ],
+   "m": 55,
+   "min_hp": 0
+  },
+  {
+   "rule": 3,
+   "type": "贪输出",
+   "ability": [
+    "1288092"
+   ],
+   "source": "inspect-boss1-1288092-hit-bare.txt",
+   "where": {
+    "cover": "纯裸吃",
+    "remaining_lt": 20
+   },
+   "n": 0,
+   "m": 14,
+   "min_hp": 26,
+   "links": [
+    "https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=19409750&end=19415750"
+   ]
+  },
+  {
+   "rule": 4,
+   "type": "避坑",
+   "ability": [
+    "1314051"
+   ],
+   "source": "inspect-boss1-1314051.txt",
+   "quote": [
+    "命中 0 / 免疫 0 / 未中 69"
+   ]
+  }
+ ],
+ "boss2": [
+  {
+   "rule": 1,
+   "type": "不交",
+   "ability": [
+    "1300227"
+   ],
+   "source": "inspect-boss2-1300227-hit-bare-l100.txt",
+   "where": {
+    "cover": "纯裸吃",
+    "remaining_lt": 20
+   },
+   "n": 0,
+   "m": 31,
+   "min_hp": 23,
+   "links": [
+    "https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=3761751&end=3767751"
+   ]
+  },
+  {
+   "rule": 2,
+   "type": "交互",
+   "ability": [
+    "1293048"
+   ],
+   "source": "inspect-boss2-1293048-hit-l100.txt",
+   "quote": [
+    "| 纯裸吃 | 12 | 0 | 0 | 12 | 10 | 28% / 45% |",
+    "| 仅被动或外减 | 20 | 0 | 0 | 20 | 19 | 38% / 56% |",
+    "| 有主动减伤 | 4 | 0 | 0 | 4 | 2 | 38% / 62% |"
+   ]
+  },
+  {
+   "rule": 3,
+   "type": "避坑",
+   "ability": [
+    "264206"
+   ],
+   "source": "inspect-boss2-264206-l100.txt",
+   "quote": [
+    "命中 1 / 免疫 0 / 未中 30"
+   ]
+  }
+ ],
+ "boss3": [
+  {
+   "rule": 1,
+   "type": "不交",
+   "ability": [
+    "266923"
+   ],
+   "source": "inspect-boss3-266923-hit-l400.txt",
+   "where": {
+    "cover": "纯裸吃",
+    "remaining_lt": 20
+   },
+   "n": 4,
+   "m": 78,
+   "min_hp": 9,
+   "links": [
+    "https://www.warcraftlogs.com/reports/nmjZHJXQPgzMYr2w#fight=12&view=events&start=8069149&end=8075149",
+    "https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=9037943&end=9043943",
+    "https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=1509544&end=1515544"
+   ]
+  },
+  {
+   "rule": 2,
+   "type": "必交",
+   "ability": [
+    "1290531"
+   ],
+   "source": "inspect-boss3-1290531-hit-l400.txt",
+   "where": {
+    "cover": "纯裸吃",
+    "remaining_lt": 20
+   },
+   "n": 40,
+   "m": 117,
+   "min_hp": 6,
+   "links": [
+    "https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=14462704&end=14468704"
+   ]
+  },
+  {
+   "rule": 3,
+   "type": "交互",
+   "ability": [
+    "1290531"
+   ],
+   "source": "inspect-boss3-1290531-hit-l400.txt",
+   "quote": [
+    "| 仅被动或外减 | 18 | 0 | 0 | 18 | 14 | 29% / 37% |",
+    "| 有主动减伤 | 8 | 0 | 0 | 8 | 4 | 25% / 37% |",
+    "| 纯裸吃 | 117 | 0 | 40 | 117 | 87 | 6% / 24% |"
+   ]
+  },
+  {
+   "rule": 4,
+   "type": "避坑",
+   "ability": [
+    "1291815"
+   ],
+   "source": "inspect-boss3-1291815-l100.txt",
+   "quote": [
+    "命中 8 / 免疫 0 / 未中 22"
+   ]
+  }
+ ],
+ "boss4": [
+  {
+   "rule": 1,
+   "type": "必交",
+   "ability": [
+    "1302618"
+   ],
+   "source": "inspect-boss4-1302618-hit-l200.txt",
+   "where": {
+    "cover": "纯裸吃",
+    "remaining_lt": 20
+   },
+   "n": 2,
+   "m": 4,
+   "min_hp": 0,
+   "links": [
+    "https://www.warcraftlogs.com/reports/q6mAK3DwvBV2FtGT#fight=22&view=events&start=7587028&end=7593028",
+    "https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=2102142&end=2108142"
+   ]
+  },
+  {
+   "rule": 2,
+   "type": "交互",
+   "ability": [
+    "1302618"
+   ],
+   "source": "inspect-boss4-1302618-hit-l200.txt",
+   "quote": [
+    "| 仅被动或外减 | 18 | 0 | 0 | 18 | 13 | 22% / 30% |",
+    "| 有主动减伤 | 2 | 0 | 0 | 2 | 1 | 36% / 38% |"
+   ]
+  },
+  {
+   "rule": 3,
+   "type": "避坑",
+   "ability": [
+    "1312214"
+   ],
+   "source": "boss4.txt",
+   "links": [
+    "https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=20978266&end=20984266",
+    "https://www.warcraftlogs.com/reports/MVHjbrKhkRTBxvgz#fight=8&view=events&start=6103926&end=6109926"
+   ]
+  }
+ ],
+ "trash": [
+  {
+   "rule": 1,
+   "type": "必交",
+   "ability": [
+    "1293475"
+   ],
+   "source": "inspect-trash-1293475-hit-l400.txt",
+   "where": {
+    "cover": "纯裸吃",
+    "remaining_lt": 20
+   },
+   "n": 7,
+   "m": 11,
+   "min_hp": 6,
+   "links": [
+    "https://www.warcraftlogs.com/reports/nmjZHJXQPgzMYr2w#fight=12&view=events&start=7715965&end=7721965",
+    "https://www.warcraftlogs.com/reports/Xra2gck8z4dD1VvF#fight=1&view=events&start=10862011&end=10868011"
+   ]
+  },
+  {
+   "rule": 2,
+   "type": "必交",
+   "ability": [
+    "265966"
+   ],
+   "source": "inspect-trash-265966-hit-l400.txt",
+   "where": {
+    "cover": "纯裸吃",
+    "status": "hit",
+    "remaining_lt": 20
+   },
+   "n": 3,
+   "m": 5,
+   "min_hp": 13,
+   "links": [
+    "https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=19264933&end=19270933",
+    "https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=443742&end=449742"
+   ]
+  },
+  {
+   "rule": 3,
+   "type": "免疫",
+   "ability": [
+    "267483"
+   ],
+   "source": "inspect-trash-267483-l400.txt",
+   "quote": [
+    "命中 1 / 免疫 3 / 未中 0"
+   ],
+   "links": [
+    "https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=4257849&end=4263849",
+    "https://www.warcraftlogs.com/reports/rwyxM3Th9DFbqB8v#fight=17&view=events&start=5824800&end=5830800",
+    "https://www.warcraftlogs.com/reports/q6mAK3DwvBV2FtGT#fight=22&view=events&start=7340724&end=7346724",
+    "https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=5247293&end=5253293"
+   ]
+  },
+  {
+   "rule": 4,
+   "type": "不交",
+   "ability": [
+    "1303596"
+   ],
+   "source": "inspect-trash-1303596-hit-l400.txt",
+   "where": {
+    "cover": "纯裸吃",
+    "remaining_lt": 20
+   },
+   "n": 0,
+   "m": 66,
+   "min_hp": 28,
+   "links": [
+    "https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=5261758&end=5267758",
+    "https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=1770269&end=1776269"
+   ]
+  },
+  {
+   "rule": 5,
+   "type": "控断",
+   "ability": [
+    "1291262",
+    "1310683",
+    "1293307",
+    "268013"
+   ],
+   "source": "trash.txt",
+   "quote": [
+    "打断实锤（共 307 次，场均 20.5 次）"
+   ]
+  },
+  {
+   "rule": 6,
+   "type": "功能",
+   "ability": [
+    "1291399"
+   ],
+   "source": "inspect-trash-1291399-hit-l400.txt",
+   "quote": [
+    "| 纯裸吃 | 32 | 0 | 2 | 32 | 30 | 14% / 47% |",
+    "| 有主动减伤 | 34 | 0 | 2 | 33 | 16 | 10% / 44% |"
+   ],
+   "links": [
+    "https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=3713040&end=3719040"
+   ]
+  },
+  {
+   "rule": 7,
+   "type": "避坑",
+   "ability": [
+    "267483"
+   ],
+   "source": "inspect-trash-267483-l400.txt",
+   "links": [
+    "https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=5247293&end=5253293"
+   ]
+  }
+ ]
+}

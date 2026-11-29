@@ -38,7 +38,7 @@
 ```
 按 guides/tools/prompts/dps-guide-v3-orchestration.md 执行。
 参数：<spec>=XXX，<spec-slug>=XXX，<专精中文名>=XXX，<dungeon>=XXX，<副本名>=XXX，<副本英文名>=XXX。
-先只做阶段 1，到人工确认点停下，把 calibration.md（以及机制卡草稿，如果有）给我看。
+先只做阶段 1，到人工确认点停下，给我 calibration.md（以及机制卡草稿，如果有）的路径，不要贴内容。
 ```
 
 | 参数 | 含义 | 例子 |

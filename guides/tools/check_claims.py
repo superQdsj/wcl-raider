@@ -47,6 +47,8 @@ NEEDS_LINK = ('免疫', '清除', '打断', '驱散')    # 这几类结论必须
 
 URL_RE = re.compile(r'https://(?:www\.|cn\.)?warcraftlogs\.com/reports/[A-Za-z0-9]+[^\s)\]>]*')
 LABELED_RE = re.compile(r'\[(r\d{2})@[^\]]*\]\((' + URL_RE.pattern + r')\)')
+SHORTFALL_OK = ('不交', '必交')                  # 数据撑不住时可用「数据不足」行代替的标签
+SHORTFALL_RE = re.compile(r'^- \*数据不足（(不交|必交)）\*[：:](.+)$', re.M)
 RULE_RE = re.compile(r'^(\d+)\.\s+\*\*((?:【[^】]+】)+)', re.M)
 NUM_PATTERNS = [re.compile(p) for p in (
     r'(?:\d+|—)%→\d+%',             # 起手→剩血
@@ -300,8 +302,16 @@ def check_format(rep, name, text, kind, banned):
     lo, hi = RULES[kind]
     rep.ok(lo <= len(rules) <= hi, where, f'口诀 {len(rules)} 条', f'口诀 {len(rules)} 条，应为 {lo}–{hi}')
     tags = ''.join(t for t, _ in rules.values())
+    shortfalls = {m.group(1): m.group(2).strip() for m in SHORTFALL_RE.finditer(text)}
     for label, keys, level in TAGS[kind]:
-        rep.ok(any(k in tags for k in keys), where, f'标签覆盖【{label}】', f'缺标签【{label}】', level)
+        if any(k in tags for k in keys):
+            rep.add('PASS', where, f'标签覆盖【{label}】')
+        elif label in shortfalls and len(visible(shortfalls[label])) >= 15:
+            rep.add('INFO', where, f'【{label}】标为数据不足：{shortfalls[label][:60]}')
+        elif label in shortfalls:
+            rep.add('FAIL', where, f'【{label}】标为数据不足，但原因太短（至少 15 个可见字符，写清数据为什么撑不住）')
+        else:
+            rep.add(level, where, f'缺标签【{label}】' + ('（凑不出来时写 `- *数据不足（' + label + '）*：<原因>`）' if label in SHORTFALL_OK else ''))
     ev = [l for l in lines if l.startswith('- *实测背书')]
     lo, hi = EVIDENCE[kind]
     rep.ok(lo <= len(ev) <= hi, where, f'实测背书 {len(ev)} 行', f'实测背书 {len(ev)} 行，应为 {lo}–{hi}')

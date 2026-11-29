@@ -1,0 +1,67 @@
+$ python3 guides/tools/diag.py inspect --runs guides/v3/sethraliss/drafts/warrior-arms/runs.json --class guides/tools/classes/warrior-arms.json --boss 1 --ability 1288457 --only-hit --only-bare
+# 双向反查明细（Boss 1）：1288457（共 55 条，按最低剩血升序）
+- **全量统计**：命中 55 / 免疫 0 / 未中 0
+| 覆盖分组(仅命中) | 条数 | 死亡 | 剩血<20% | 起手≥80% | 有牌就绪 | 最低/中位剩血 |
+|---|---|---|---|---|---|---|
+| 纯裸吃 | 55 | 1 | 3 | 51 | 39 | 0% / 48% |
+- **纯裸吃最危 Top 3**：[r13@2:19.0](https://www.warcraftlogs.com/reports/MVHjbrKhkRTBxvgz#fight=8&view=events&start=4651778&end=4657778) 100%→0%(死) 615K [纯裸吃 | 就绪:全CD] ；[r03@0:11.7](https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=482435&end=488435) 73%→16% 1.09M [纯裸吃 | 就绪:全CD] ；[r14@0:46.8](https://www.warcraftlogs.com/reports/Xra2gck8z4dD1VvF#fight=1&view=events&start=9974065&end=9980065) 100%→17% 1.02M [纯裸吃 | 就绪:剑在人在]
+
+## 逐条明细
+| 样本@时间 | 玩家 | 技能键 | 状态 | 队中/deb | 伤害 | 起手→剩血 | 减伤/其他覆盖 | 就绪牌(*大牌) | ±2s叠伤 | 窗内抬血 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| [r13@2:19.0](https://www.warcraftlogs.com/reports/MVHjbrKhkRTBxvgz#fight=8&view=events&start=4651778&end=4657778) | 超大毛雷饱饱 | 阵风 | hit(死) | 1/1 | 615K | 100%→0% | 纯裸吃 | 全CD | 534K(蜿蜒打击) | 151K |
+| [r03@0:11.7](https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=482435&end=488435) | 暗夜白昼 | 阵风 | hit | 1/1 | 1.09M(吸25.6K) | 73%→16% | 纯裸吃 | 全CD | 475K(电闪雷鸣) | 2.00M |
+| [r14@0:46.8](https://www.warcraftlogs.com/reports/Xra2gck8z4dD1VvF#fight=1&view=events&start=9974065&end=9980065) | 鏖世美 | 阵风 | hit | 1/1 | 1.02M(吸66.6K) | 100%→17% | 纯裸吃 | 剑在人在 | 541K(箭雨) | 1.13M |
+| [r11@3:10.3](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=13823354&end=13829354) | 不睡午觉 | 阵风 | hit | 1/1 | 1.08M(吸21.2K) | 100%→23% | 纯裸吃 | 集结呐喊 | 无 | 1.03M |
+| [r14@4:07.7](https://www.warcraftlogs.com/reports/Xra2gck8z4dD1VvF#fight=1&view=events&start=10174997&end=10180997) | 鏖世美 | 阵风 | hit | 1/1 | 1.10M(吸2.36K) | 67%→26% | 纯裸吃 | 剑在人在/集结呐喊 | 无 | 1.13M |
+| [r07@2:16.1](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=3090916&end=3096916) | 小道老来俏 | 阵风 | hit | 1/1 | 1.05M(吸23.7K) | 84%→27% | 纯裸吃 | 全CD | 364K(箭雨) | 1.37M |
+| [r08@2:49.3](https://www.warcraftlogs.com/reports/rwyxM3Th9DFbqB8v#fight=17&view=events&start=5109635&end=5115635) | Engelwarrior | 阵风 | hit | 1/1 | 731K(吸287K) | 59%→32% | 纯裸吃 | 全CD | 440K(蜿蜒打击) | 1.34M |
+| [r02@2:05.7](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=5710644&end=5716644) | Crimsfeel | 阵风 | hit | 1/1 | 973K(吸94.0K) | 76%→32% | 纯裸吃 | 全CD | 无 | 1.23M |
+| [r11@3:51.5](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=13864611&end=13870611) | 不睡午觉 | 阵风 | hit | 1/1 | 1.05M(吸20.0K) | 93%→33% | 纯裸吃 | 集结呐喊 | 无 | 1.15M |
+| [r07@0:22.3](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=2977115&end=2983115) | 小道老来俏 | 阵风 | hit | 1/1 | 1.02M(吸51.1K) | 100%→33% | 纯裸吃 | 集结呐喊 | 无 | 1.07M |
+| [r04@1:18.5](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=19376730&end=19382730) | 自走土元素 | 阵风 | hit | 1/1 | 1.06M(吸39.0K) | 100%→34% | 纯裸吃 | 全CD | 无 | 1.11M |
+| [r06@2:22.6](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=3556857&end=3562857) | Timeovo | 阵风 | hit | 1/1 | 891K(吸122K) | 100%→37% | 纯裸吃 | 集结呐喊 | 无 | 956K |
+| [r03@3:57.4](https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=708100&end=714100) | 暗夜白昼 | 阵风 | hit | 1/1 | 959K(吸177K) | 95%→38% | 纯裸吃 | 集结呐喊 | 无 | 1.19M |
+| [r02@2:49.5](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=5754379&end=5760379) | Crimsfeel | 阵风 | hit | 1/1 | 1.02M(吸40.4K) | 100%→38% | 纯裸吃 | 集结呐喊 | 无 | 1.06M |
+| [r01@1:07.6](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=7927409&end=7933409) | Rosebankk | 阵风 | hit | 1/1 | 1.04M(吸24.3K) | 100%→38% | 纯裸吃 | 剑在人在 | 无 | 1.05M |
+| [r12@0:29.7](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=14802915&end=14808915) | 没事小红手丶 | 阵风 | hit | 1/1 | 1.00M(吸72.3K) | 100%→40% | 纯裸吃 | 集结呐喊 | 无 | 915K |
+| [r09@0:22.6](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=3944148&end=3950148) | 一戰成名 | 阵风 | hit | 1/1 | 1.03M(吸44.3K) | 100%→40% | 纯裸吃 | 全CD | 无 | 1.06M |
+| [r15@1:08.2](https://www.warcraftlogs.com/reports/nmjZHJXQPgzMYr2w#fight=12&view=events&start=6867326&end=6873326) | Grswarrior | 阵风 | hit | 1/1 | 1.01M(吸15.2K) | 100%→40% | 纯裸吃 | 剑在人在 | 无 | 769K |
+| [r15@0:26.1](https://www.warcraftlogs.com/reports/nmjZHJXQPgzMYr2w#fight=12&view=events&start=6825240&end=6831240) | Grswarrior | 阵风 | hit | 1/1 | 1.04M(吸40.1K) | 100%→40% | 纯裸吃 | 全CD | 无 | 769K |
+| [r13@3:33.6](https://www.warcraftlogs.com/reports/MVHjbrKhkRTBxvgz#fight=8&view=events&start=4726308&end=4732308) | 超大毛雷饱饱 | 阵风 | hit | 1/1 | 1.14M | 100%→42% | 纯裸吃 | 集结呐喊 | 无 | 1.07M |
+| [r06@2:46.2](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=3580498&end=3586498) | Timeovo | 阵风 | hit | 1/1 | 943K(吸30.4K) | 98%→45% | 纯裸吃 | 剑在人在/集结呐喊 | 无 | 967K |
+| [r14@2:53.2](https://www.warcraftlogs.com/reports/Xra2gck8z4dD1VvF#fight=1&view=events&start=10100509&end=10106509) | 鏖世美 | 阵风 | hit | 1/1 | 1.13M | 100%→46% | 纯裸吃 | 剑在人在/集结呐喊 | 无 | 1.10M |
+| [r13@0:22.4](https://www.warcraftlogs.com/reports/MVHjbrKhkRTBxvgz#fight=8&view=events&start=4535135&end=4541135) | 超大毛雷饱饱 | 阵风 | hit | 1/1 | 1.14M | 100%→46% | 纯裸吃 | 全CD | 无 | 1.14M |
+| [r12@1:36.5](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=14869693&end=14875693) | 没事小红手丶 | 阵风 | hit | 1/1 | 1.04M(吸39.2K) | 100%→46% | 纯裸吃 | 集结呐喊 | 无 | 1.09M |
+| [r14@2:19.1](https://www.warcraftlogs.com/reports/Xra2gck8z4dD1VvF#fight=1&view=events&start=10066413&end=10072413) | 鏖世美 | 阵风 | hit | 1/1 | 965K(吸106K) | 100%→46% | 纯裸吃 | 剑在人在 | 无 | 736K |
+| [r04@2:12.0](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=19430187&end=19436187) | 自走土元素 | 阵风 | hit | 1/1 | 1.10M(吸17.6K) | 100%→47% | 纯裸吃 | 全CD | 无 | 957K |
+| [r03@0:35.9](https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=506636&end=512636) | 暗夜白昼 | 阵风 | hit | 1/1 | 1.02M(吸40.3K) | 100%→47% | 纯裸吃 | 全CD | 无 | 1.06M |
+| [r13@3:02.8](https://www.warcraftlogs.com/reports/MVHjbrKhkRTBxvgz#fight=8&view=events&start=4695562&end=4701562) | 超大毛雷饱饱 | 阵风 | hit | 1/1 | 1.01M(吸106K) | 100%→48% | 纯裸吃 | 集结呐喊 | 无 | 1.12M |
+| [r09@1:58.4](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=4040018&end=4046018) | 一戰成名 | 阵风 | hit | 1/1 | 1.06M(吸21.8K) | 100%→48% | 纯裸吃 | 剑在人在 | 无 | 807K |
+| [r05@0:29.6](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=13394720&end=13400720) | Mjtwarrior | 阵风 | hit | 1/1 | 1.05M(吸36.6K) | 100%→49% | 纯裸吃 | 剑在人在 | 无 | 1.08M |
+| [r08@3:44.0](https://www.warcraftlogs.com/reports/rwyxM3Th9DFbqB8v#fight=17&view=events&start=5164329&end=5170329) | Engelwarrior | 阵风 | hit | 1/1 | 1.04M(吸36.7K) | 100%→50% | 纯裸吃 | 剑在人在/集结呐喊 | 无 | 1.08M |
+| [r14@3:13.8](https://www.warcraftlogs.com/reports/Xra2gck8z4dD1VvF#fight=1&view=events&start=10121130&end=10127130) | 鏖世美 | 阵风 | hit | 1/1 | 1.01M(吸40.8K) | 100%→51% | 纯裸吃 | 剑在人在/集结呐喊 | 无 | 1.05M |
+| [r14@1:11.1](https://www.warcraftlogs.com/reports/Xra2gck8z4dD1VvF#fight=1&view=events&start=9998386&end=10004386) | 鏖世美 | 阵风 | hit | 1/1 | 1.02M(吸175K) | 100%→51% | 纯裸吃 | 剑在人在 | 无 | 792K |
+| [r14@0:04.6](https://www.warcraftlogs.com/reports/Xra2gck8z4dD1VvF#fight=1&view=events&start=9931880&end=9937880) | 鏖世美 | 阵风 | hit | 1/1 | 918K(吸162K) | 100%→52% | 纯裸吃 | 全CD | 387K(狂风之力) | 1.54M |
+| [r11@2:05.9](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=13758919&end=13764919) | 不睡午觉 | 阵风 | hit | 1/1 | 1.08M(吸22.5K) | 100%→53% | 纯裸吃 | 剑在人在/集结呐喊 | 无 | 1.10M |
+| [r10@2:56.5](https://www.warcraftlogs.com/reports/q6mAK3DwvBV2FtGT#fight=22&view=events&start=6199892&end=6205892) | Genjibb | 阵风 | hit | 1/1 | 1.06M(吸52.4K) | 100%→54% | 纯裸吃 | 集结呐喊 | 无 | 1.05M |
+| [r12@1:25.6](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=14858797&end=14864797) | 没事小红手丶 | 阵风 | hit | 1/1 | 1.03M(吸58.6K) | 100%→54% | 纯裸吃 | 集结呐喊 | 无 | 864K |
+| [r01@0:22.6](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=7882344&end=7888344) | Rosebankk | 阵风 | hit | 1/1 | 1.02M(吸35.3K) | 100%→56% | 纯裸吃 | 剑在人在 | 无 | 916K |
+| [r08@2:22.5](https://www.warcraftlogs.com/reports/rwyxM3Th9DFbqB8v#fight=17&view=events&start=5082895&end=5088895) | Engelwarrior | 阵风 | hit | 1/1 | 992K(吸37.4K) | 100%→57% | 纯裸吃 | 全CD | 无 | 1.03M |
+| [r14@1:23.2](https://www.warcraftlogs.com/reports/Xra2gck8z4dD1VvF#fight=1&view=events&start=10010563&end=10016563) | 鏖世美 | 阵风 | hit | 1/1 | 909K(吸163K) | 100%→57% | 纯裸吃 | 剑在人在 | 无 | 1.07M |
+| [r04@0:29.9](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=19328134&end=19334134) | 自走土元素 | 阵风 | hit | 1/1 | 1.06M(吸35.2K) | 100%→57% | 纯裸吃 | 全CD | 无 | 1.06M |
+| [r03@1:11.1](https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=541800&end=547800) | 暗夜白昼 | 阵风 | hit | 1/1 | 1.00M(吸58.4K) | 100%→58% | 纯裸吃 | 剑在人在 | 无 | 1.06M |
+| [r13@1:24.4](https://www.warcraftlogs.com/reports/MVHjbrKhkRTBxvgz#fight=8&view=events&start=4597182&end=4603182) | 超大毛雷饱饱 | 阵风 | hit | 1/1 | 1.05M(吸40.9K) | 100%→58% | 纯裸吃 | 剑在人在 | 无 | 1.09M |
+| [r05@3:45.1](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=13590279&end=13596279) | Mjtwarrior | 阵风 | hit | 1/1 | 1.04M(吸40.6K) | 100%→58% | 纯裸吃 | 集结呐喊 | 无 | 1.30M |
+| [r02@1:04.1](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=5648989&end=5654989) | Crimsfeel | 阵风 | hit | 1/1 | 975K(吸41.1K) | 100%→59% | 纯裸吃 | 剑在人在 | 无 | 980K |
+| [r06@0:22.4](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=3436681&end=3442681) | Timeovo | 阵风 | hit | 1/1 | 1.08M(吸48.1K) | 100%→60% | 纯裸吃 | 集结呐喊 | 无 | 1.04M |
+| [r02@0:36.2](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=5621133&end=5627133) | Crimsfeel | 阵风 | hit | 1/1 | 1.02M(吸38.0K) | 100%→60% | 纯裸吃 | 全CD | 1.40M(暴风+锯齿冲锋) | 1.84M |
+| [r10@0:35.6](https://www.warcraftlogs.com/reports/q6mAK3DwvBV2FtGT#fight=22&view=events&start=6058989&end=6064989) | Genjibb | 阵风 | hit | 1/1 | 1.04M(吸68.9K) | 100%→61% | 纯裸吃 | 剑在人在 | 无 | 809K |
+| [r11@4:18.3](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=13891317&end=13897317) | 不睡午觉 | 阵风 | hit | 1/1 | 767K(吸106K) | 100%→62% | 纯裸吃 | 集结呐喊 | 无 | 719K |
+| [r14@0:19.3](https://www.warcraftlogs.com/reports/Xra2gck8z4dD1VvF#fight=1&view=events&start=9946567&end=9952567) | 鏖世美 | 阵风 | hit | 1/1 | 890K(吸202K) | 100%→63% | 纯裸吃 | 全CD | 无 | 941K |
+| [r15@2:06.4](https://www.warcraftlogs.com/reports/nmjZHJXQPgzMYr2w#fight=12&view=events&start=6925544&end=6931544) | Grswarrior | 阵风 | hit | 1/1 | 998K(吸39.2K) | 100%→64% | 纯裸吃 | 剑在人在 | 无 | 923K |
+| [r06@2:56.6](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=3590844&end=3596844) | Timeovo | 阵风 | hit | 1/1 | 968K(吸65.3K) | 100%→65% | 纯裸吃 | 剑在人在/集结呐喊 | 无 | 1.03M |
+| [r04@3:38.1](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=19516307&end=19522307) | 自走土元素 | 阵风 | hit | 1/1 | 669K(吸390K) | 100%→66% | 纯裸吃 | 集结呐喊 | 无 | 984K |
+| [r11@1:24.6](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=13717664&end=13723664) | 不睡午觉 | 阵风 | hit | 1/1 | 779K(吸343K) | 100%→79% | 纯裸吃 | 剑在人在/集结呐喊 | 无 | 1.08M |
+| [r06@3:36.6](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=3630896&end=3636896) | Timeovo | 阵风 | hit | 1/1 | 363K(吸668K) | 100%→86% | 纯裸吃 | 剑在人在/集结呐喊 | 无 | 1.03M |
+— WCL API (v1)：实时请求 0 次，缓存命中 196 次

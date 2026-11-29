@@ -1,0 +1,138 @@
+$ python3 guides/tools/diag.py inspect --runs guides/v3/sethraliss/drafts/warrior-arms/runs.json --class guides/tools/classes/warrior-arms.json --trash --ability 1293475 --only-hit --limit 400
+# 双向反查明细（全本小怪）：1293475（共 123 条，按最低剩血升序）
+- **全量统计**：命中 123 / 免疫 0 / 未中 0
+| 覆盖分组(仅命中) | 条数 | 死亡 | 剩血<20% | 起手≥80% | 有牌就绪 | 最低/中位剩血 |
+|---|---|---|---|---|---|---|
+| 纯裸吃 | 11 | 0 | 8 | 11 | 4 | 6% / 19% |
+| 有主动减伤 | 36 | 0 | 3 | 35 | 16 | 8% / 41% |
+| 仅被动或外减 | 76 | 0 | 11 | 74 | 48 | 6% / 34% |
+- **纯裸吃最危 Top 3**：[r15@16:39.2](https://www.warcraftlogs.com/reports/nmjZHJXQPgzMYr2w#fight=12&view=events&start=7715965&end=7721965) 100%→6% 941K [纯裸吃 | 就绪:剑在人在/集结呐喊] ；[r14@18:14.9](https://www.warcraftlogs.com/reports/Xra2gck8z4dD1VvF#fight=1&view=events&start=10919057&end=10925057) 100%→8% 916K [纯裸吃 | 就绪:全CD] ；[r14@17:41.8](https://www.warcraftlogs.com/reports/Xra2gck8z4dD1VvF#fight=1&view=events&start=10885874&end=10891874) 100%→11% 888K [纯裸吃 | 就绪:全CD]
+- **非裸吃最危 Top 2（反例核查）**：[r11@17:33.6](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=14604530&end=14610530) 100%→6% 937K [被动:法术反射+被动:石像形态+外减:反魔法领域 | 就绪:集结呐喊] ；[r07@18:15.9](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=3974466&end=3980466) 77%→6% 708K [被动:法术反射 | 就绪:全CD]
+
+## 逐条明细
+| 样本@时间 | 玩家 | 技能键 | 状态 | 队中/deb | 伤害 | 起手→剩血 | 减伤/其他覆盖 | 就绪牌(*大牌) | ±2s叠伤 | 窗内抬血 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| [r15@16:39.2](https://www.warcraftlogs.com/reports/nmjZHJXQPgzMYr2w#fight=12&view=events&start=7715965&end=7721965) | Grswarrior | 暴怒云气 · 释放电荷 | hit | 1/0 | 941K(吸21.7K) | 100%→6% | 纯裸吃 | 剑在人在/集结呐喊 | 无 | — |
+| [r11@17:33.6](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=14604530&end=14610530) | 不睡午觉 | 暴怒云气 · 释放电荷 | hit | 1/0 | 937K | 100%→6% | 被动:法术反射+被动:石像形态+外减:反魔法领域 | 集结呐喊 | 无 | — |
+| [r07@18:15.9](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=3974466&end=3980466) | 小道老来俏 | 暴怒云气 · 释放电荷 | hit | 1/0 | 708K | 77%→6% | 被动:法术反射 | 全CD | 251K(火花步) | — |
+| [r09@17:21.1](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=4872026&end=4878026) | 一戰成名 | 暴怒云气 · 释放电荷 | hit | 1/0 | 638K | 71%→7% | 被动:法术反射 | 全CD | 318K(火花步) | — |
+| [r14@18:14.9](https://www.warcraftlogs.com/reports/Xra2gck8z4dD1VvF#fight=1&view=events&start=10919057&end=10925057) | 鏖世美 | 暴怒云气 · 释放电荷 | hit | 1/0 | 916K | 100%→8% | 纯裸吃 | 全CD | 无 | — |
+| [r14@17:17.9](https://www.warcraftlogs.com/reports/Xra2gck8z4dD1VvF#fight=1&view=events&start=10862011&end=10868011) | 鏖世美 | 暴怒云气 · 释放电荷 | hit | 1/0 | 1.07M | 100%→8% | 集结呐喊 | 全CD | 无 | — |
+| [r13@16:22.3](https://www.warcraftlogs.com/reports/MVHjbrKhkRTBxvgz#fight=8&view=events&start=5413815&end=5419815) | 超大毛雷饱饱 | 暴怒云气 · 释放电荷 | hit | 1/0 | 906K | 100%→9% | 被动:法术反射 | 集结呐喊 | 无 | — |
+| [r14@17:41.8](https://www.warcraftlogs.com/reports/Xra2gck8z4dD1VvF#fight=1&view=events&start=10885874&end=10891874) | 鏖世美 | 暴怒云气 · 释放电荷 | hit | 1/0 | 888K | 100%→11% | 纯裸吃 | 全CD | 无 | — |
+| [r06@16:34.7](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=4299035&end=4305035) | Timeovo | 暴怒云气 · 释放电荷 | hit | 1/0 | 788K(吸11.9K) | 78%→11% | 集结呐喊 | 全CD | 400K(闪电箭) | — |
+| [r07@17:13.2](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=3911750&end=3917750) | 小道老来俏 | 暴怒云气 · 释放电荷 | hit | 1/0 | 890K(吸118K) | 100%→11% | 纯裸吃 | 全CD | 无 | — |
+| [r05@18:14.9](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=14338416&end=14344416) | Mjtwarrior | 暴怒云气 · 释放电荷 | hit | 1/0 | 837K | 100%→15% | 被动:法术反射 | 全CD | 无 | — |
+| [r04@16:26.0](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=20174261&end=20180261) | 自走土元素 | 暴怒云气 · 释放电荷 | hit | 1/0 | 836K | 100%→16% | 被动:法术反射 | 集结呐喊 | 无 | — |
+| [r15@18:59.2](https://www.warcraftlogs.com/reports/nmjZHJXQPgzMYr2w#fight=12&view=events&start=7855966&end=7861966) | Grswarrior | 暴怒云气 · 释放电荷 | hit | 1/0 | 829K | 100%→17% | 被动:法术反射 | 剑在人在 | 无 | — |
+| [r08@16:26.9](https://www.warcraftlogs.com/reports/rwyxM3Th9DFbqB8v#fight=17&view=events&start=5853431&end=5859431) | Engelwarrior | 暴怒云气 · 释放电荷 | hit | 1/0 | 828K | 100%→17% | 被动:法术反射 | 集结呐喊 | 无 | — |
+| [r02@16:20.4](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=6462199&end=6468199) | Crimsfeel | 暴怒云气 · 释放电荷 | hit | 1/0 | 783K | 100%→18% | 被动:法术反射 | 剑在人在/集结呐喊 | 无 | — |
+| [r15@18:31.3](https://www.warcraftlogs.com/reports/nmjZHJXQPgzMYr2w#fight=12&view=events&start=7828021&end=7834021) | Grswarrior | 暴怒云气 · 释放电荷 | hit | 1/0 | 819K | 100%→18% | 被动:法术反射 | 全CD | 无 | — |
+| [r10@18:49.9](https://www.warcraftlogs.com/reports/q6mAK3DwvBV2FtGT#fight=22&view=events&start=7047274&end=7053274) | Genjibb | 暴怒云气 · 释放电荷 | hit | 1/0 | 896K | 100%→18% | 纯裸吃 | 全CD | 无 | — |
+| [r09@16:58.4](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=4849351&end=4855351) | 一戰成名 | 暴怒云气 · 释放电荷 | hit | 1/0 | 809K(吸40.4K) | 100%→19% | 纯裸吃 | 全CD | 无 | — |
+| [r07@18:43.9](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=4002415&end=4008415) | 小道老来俏 | 暴怒云气 · 释放电荷 | hit | 1/0 | 810K | 100%→19% | 被动:法术反射 | 剑在人在 | 无 | — |
+| [r03@16:21.4](https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=1345575&end=1351575) | 暗夜白昼 | 暴怒云气 · 释放电荷 | hit | 1/0 | 807K(吸77.2K) | 100%→19% | 纯裸吃 | 集结呐喊 | 无 | — |
+| [r10@17:29.0](https://www.warcraftlogs.com/reports/q6mAK3DwvBV2FtGT#fight=22&view=events&start=6966327&end=6972327) | Genjibb | 暴怒云气 · 释放电荷 | hit | 1/0 | 879K(吸12.9K) | 100%→20% | 纯裸吃 | 全CD | 无 | — |
+| [r01@17:46.7](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=8815894&end=8821894) | Rosebankk | 暴怒云气 · 释放电荷 | hit | 1/0 | 938K | 100%→20% | 集结呐喊+被动:法术反射 | 全CD | 无 | — |
+| [r08@16:54.8](https://www.warcraftlogs.com/reports/rwyxM3Th9DFbqB8v#fight=17&view=events&start=5881337&end=5887337) | Engelwarrior | 暴怒云气 · 释放电荷 | hit | 1/0 | 934K(吸41.1K) | 100%→20% | 集结呐喊 | 全CD | 无 | — |
+| [r08@18:16.1](https://www.warcraftlogs.com/reports/rwyxM3Th9DFbqB8v#fight=17&view=events&start=5962618&end=5968618) | Engelwarrior | 暴怒云气 · 释放电荷 | hit | 1/0 | 798K | 100%→20% | 被动:法术反射 | 剑在人在 | 无 | — |
+| [r08@16:48.8](https://www.warcraftlogs.com/reports/rwyxM3Th9DFbqB8v#fight=17&view=events&start=5875263&end=5881263) | Engelwarrior | 暴怒云气 · 释放电荷 | hit | 1/0 | 933K | 100%→20% | 集结呐喊 | 全CD | 无 | — |
+| [r11@18:27.0](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=14657965&end=14663965) | 不睡午觉 | 暴怒云气 · 释放电荷 | hit | 1/0 | 794K | 100%→21% | 被动:法术反射 | 集结呐喊 | 无 | — |
+| [r13@15:53.2](https://www.warcraftlogs.com/reports/MVHjbrKhkRTBxvgz#fight=8&view=events&start=5384667&end=5390667) | 超大毛雷饱饱 | 暴怒云气 · 释放电荷 | hit | 1/0 | 780K | 100%→22% | 被动:法术反射 | 剑在人在/集结呐喊 | 无 | — |
+| [r04@15:56.9](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=20145147&end=20151147) | 自走土元素 | 暴怒云气 · 释放电荷 | hit | 1/0 | 769K | 100%→23% | 被动:法术反射 | 剑在人在/集结呐喊 | 无 | — |
+| [r01@18:15.8](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=8845031&end=8851031) | Rosebankk | 暴怒云气 · 释放电荷 | hit | 1/0 | 764K | 100%→24% | 被动:法术反射 | 剑在人在 | 无 | — |
+| [r09@18:24.7](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=4935587&end=4941587) | 一戰成名 | 暴怒云气 · 释放电荷 | hit | 1/0 | 761K | 100%→24% | 被动:法术反射 | 剑在人在 | 无 | — |
+| [r08@17:22.8](https://www.warcraftlogs.com/reports/rwyxM3Th9DFbqB8v#fight=17&view=events&start=5909274&end=5915274) | Engelwarrior | 暴怒云气 · 释放电荷 | hit | 1/0 | 756K(吸171K) | 100%→24% | 被动:法术反射 | 全CD | 无 | — |
+| [r09@17:54.7](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=4905640&end=4911640) | 一戰成名 | 暴怒云气 · 释放电荷 | hit | 1/0 | 754K | 100%→25% | 被动:法术反射 | 全CD | 无 | — |
+| [r15@17:30.2](https://www.warcraftlogs.com/reports/nmjZHJXQPgzMYr2w#fight=12&view=events&start=7766940&end=7772940) | Grswarrior | 暴怒云气 · 释放电荷 | hit | 1/0 | 880K | 100%→25% | 集结呐喊+被动:法术反射 | 全CD | 无 | — |
+| [r04@17:23.1](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=20231335&end=20237335) | 自走土元素 | 暴怒云气 · 释放电荷 | hit | 1/0 | 740K | 100%→26% | 被动:法术反射 | 全CD | 无 | — |
+| [r03@16:40.4](https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=1364563&end=1370563) | 暗夜白昼 | 暴怒云气 · 释放电荷 | hit | 1/0 | 713K(吸1.69K) | 97%→26% | 被动:法术反射 | 集结呐喊 | 186K(灌能传导) | — |
+| [r05@17:15.8](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=14279307&end=14285307) | Mjtwarrior | 暴怒云气 · 释放电荷 | hit | 1/0 | 812K(吸17.0K) | 97%→27% | 集结呐喊+被动:石像形态 | 全CD | 323K(灌能传导) | — |
+| [r02@16:37.0](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=6478813&end=6484813) | Crimsfeel | 暴怒云气 · 释放电荷 | hit | 1/0 | 530K(吸122K) | 83%→27% | 剑在人在 | 集结呐喊 | 264K(闪电箭) | — |
+| [r03@17:38.3](https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=1422400&end=1428400) | 暗夜白昼 | 暴怒云气 · 释放电荷 | hit | 1/0 | 723K(吸60.0K) | 100%→28% | 被动:法术反射 | 集结呐喊 | 无 | — |
+| [r07@16:28.3](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=3866801&end=3872801) | 小道老来俏 | 暴怒云气 · 释放电荷 | hit | 1/0 | 718K(吸210K) | 100%→28% | 纯裸吃 | 剑在人在/集结呐喊 | 无 | — |
+| [r02@18:05.1](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=6566931&end=6572931) | Crimsfeel | 暴怒云气 · 释放电荷 | hit | 1/0 | 676K | 100%→29% | 被动:法术反射 | 全CD | 无 | — |
+| [r15@18:04.2](https://www.warcraftlogs.com/reports/nmjZHJXQPgzMYr2w#fight=12&view=events&start=7800931&end=7806931) | Grswarrior | 暴怒云气 · 释放电荷 | hit | 1/0 | 709K(吸25.4K) | 100%→29% | 外减:反魔法领域 | 全CD | 无 | — |
+| [r12@17:32.3](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=15715183&end=15721183) | 没事小红手丶 | 暴怒云气 · 释放电荷 | hit | 1/0 | 702K(吸21.9K) | 100%→30% | 被动:法术反射 | 全CD | 无 | — |
+| [r06@18:18.7](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=4403075&end=4409075) | Timeovo | 暴怒云气 · 释放电荷 | hit | 1/0 | 699K(吸60.2K) | 100%→30% | 被动:法术反射 | 剑在人在 | 412K(灌能传导) | — |
+| [r11@16:36.1](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=14547095&end=14553095) | 不睡午觉 | 暴怒云气 · 释放电荷 | hit | 1/0 | 694K(吸123K) | 100%→31% | 被动:防御姿态 | 剑在人在/集结呐喊 | 无 | — |
+| [r10@16:23.5](https://www.warcraftlogs.com/reports/q6mAK3DwvBV2FtGT#fight=22&view=events&start=6900874&end=6906874) | Genjibb | 暴怒云气 · 释放电荷 | hit | 1/0 | 762K | 100%→31% | 被动:法术反射 | 剑在人在 | 无 | — |
+| [r14@16:54.8](https://www.warcraftlogs.com/reports/Xra2gck8z4dD1VvF#fight=1&view=events&start=10838927&end=10844927) | 鏖世美 | 暴怒云气 · 释放电荷 | hit | 1/0 | 688K(吸102K) | 100%→31% | 纯裸吃 | 集结呐喊 | 无 | — |
+| [r09@16:35.4](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=4826290&end=4832290) | 一戰成名 | 暴怒云气 · 释放电荷 | hit | 1/0 | 689K(吸23.4K) | 100%→31% | 剑在人在 | 全CD | 无 | — |
+| [r01@17:16.3](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=8785554&end=8791554) | Rosebankk | 暴怒云气 · 释放电荷 | hit | 1/0 | 689K(吸122K) | 100%→31% | 被动:防御姿态 | 集结呐喊 | 无 | — |
+| [r09@18:52.5](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=4963453&end=4969453) | 一戰成名 | 暴怒云气 · 释放电荷 | hit | 1/0 | 680K(吸120K) | 100%→32% | 被动:防御姿态+被动:法术反射 | 剑在人在 | 无 | — |
+| [r09@16:52.8](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=4843676&end=4849676) | 一戰成名 | 暴怒云气 · 释放电荷 | hit | 1/0 | 680K(吸20.0K) | 100%→32% | 被动:法术反射 | 全CD | 无 | — |
+| [r02@18:34.2](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=6596054&end=6602054) | Crimsfeel | 暴怒云气 · 释放电荷 | hit | 1/0 | 647K | 100%→32% | 剑在人在 | 全CD | 258K(火花步) | — |
+| [r04@15:40.0](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=20128181&end=20134181) | 自走土元素 | 暴怒云气 · 释放电荷 | hit | 1/0 | 679K(吸120K) | 100%→32% | 被动:防御姿态 | 剑在人在/集结呐喊 | 无 | — |
+| [r05@16:27.2](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=14230701&end=14236701) | Mjtwarrior | 暴怒云气 · 释放电荷 | hit | 1/0 | 665K(吸124K) | 100%→33% | 被动:法术反射 | 剑在人在/集结呐喊 | 无 | — |
+| [r12@16:36.5](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=15659327&end=15665327) | 没事小红手丶 | 暴怒云气 · 释放电荷 | hit | 1/0 | 781K | 100%→33% | 集结呐喊+被动:法术反射 | 全CD | 无 | — |
+| [r14@16:24.5](https://www.warcraftlogs.com/reports/Xra2gck8z4dD1VvF#fight=1&view=events&start=10808569&end=10814569) | 鏖世美 | 暴怒云气 · 释放电荷 | hit | 1/0 | 662K(吸117K) | 100%→33% | 被动:防御姿态 | 剑在人在/集结呐喊 | 无 | — |
+| [r15@17:08.3](https://www.warcraftlogs.com/reports/nmjZHJXQPgzMYr2w#fight=12&view=events&start=7745096&end=7751096) | Grswarrior | 暴怒云气 · 释放电荷 | hit | 1/0 | 667K | 100%→33% | 剑在人在 | 集结呐喊 | 无 | — |
+| [r05@17:24.3](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=14287799&end=14293799) | Mjtwarrior | 暴怒云气 · 释放电荷 | hit | 1/0 | 772K(吸3.10K) | 100%→33% | 集结呐喊+被动:法术反射 | 全CD | 无 | — |
+| [r13@17:19.4](https://www.warcraftlogs.com/reports/MVHjbrKhkRTBxvgz#fight=8&view=events&start=5470868&end=5476868) | 超大毛雷饱饱 | 暴怒云气 · 释放电荷 | hit | 1/0 | 664K | 100%→33% | 被动:法术反射+外减:反魔法领域 | 全CD | 无 | — |
+| [r08@17:47.0](https://www.warcraftlogs.com/reports/rwyxM3Th9DFbqB8v#fight=17&view=events&start=5933528&end=5939528) | Engelwarrior | 暴怒云气 · 释放电荷 | hit | 1/0 | 665K(吸203K) | 100%→33% | 被动:法术反射 | 全CD | 无 | — |
+| [r01@16:58.6](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=8767773&end=8773773) | Rosebankk | 暴怒云气 · 释放电荷 | hit | 1/0 | 665K(吸17.7K) | 100%→34% | 被动:法术反射+外减:反魔法领域 | 集结呐喊 | 无 | — |
+| [r06@16:50.9](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=4315233&end=4321233) | Timeovo | 暴怒云气 · 释放电荷 | hit | 1/0 | 664K(吸60.2K) | 100%→34% | 被动:法术反射 | 全CD | 无 | — |
+| [r12@17:53.4](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=15736294&end=15742294) | 没事小红手丶 | 暴怒云气 · 释放电荷 | hit | 1/0 | 660K(吸117K) | 100%→34% | 被动:防御姿态 | 全CD | 无 | — |
+| [r09@16:05.5](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=4796421&end=4802421) | 一戰成名 | 暴怒云气 · 释放电荷 | hit | 1/0 | 658K(吸141K) | 100%→34% | 被动:防御姿态 | 剑在人在/集结呐喊 | 无 | — |
+| [r04@16:37.8](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=20185996&end=20191996) | 自走土元素 | 暴怒云气 · 释放电荷 | hit | 1/0 | 653K(吸115K) | 100%→35% | 被动:防御姿态 | 集结呐喊 | 无 | — |
+| [r06@17:13.9](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=4338290&end=4344290) | Timeovo | 暴怒云气 · 释放电荷 | hit | 1/0 | 652K(吸60.2K) | 100%→35% | 被动:法术反射 | 全CD | 无 | — |
+| [r11@17:44.1](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=14615055&end=14621055) | 不睡午觉 | 暴怒云气 · 释放电荷 | hit | 1/0 | 648K(吸136K) | 100%→35% | 被动:防御姿态 | 集结呐喊 | 无 | — |
+| [r05@16:56.3](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=14259837&end=14265837) | Mjtwarrior | 暴怒云气 · 释放电荷 | hit | 1/0 | 640K(吸18.8K) | 100%→35% | 被动:法术反射 | 集结呐喊 | 无 | — |
+| [r13@18:09.6](https://www.warcraftlogs.com/reports/MVHjbrKhkRTBxvgz#fight=8&view=events&start=5521083&end=5527083) | 超大毛雷饱饱 | 暴怒云气 · 释放电荷 | hit | 1/0 | 644K(吸142K) | 100%→35% | 被动:法术反射 | 剑在人在 | 无 | — |
+| [r04@17:05.7](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=20213941&end=20219941) | 自走土元素 | 暴怒云气 · 释放电荷 | hit | 1/0 | 755K(吸133K) | 100%→35% | 集结呐喊+被动:防御姿态 | 全CD | 无 | — |
+| [r12@17:04.4](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=15687268&end=15693268) | 没事小红手丶 | 暴怒云气 · 释放电荷 | hit | 1/0 | 643K(吸236K) | 100%→36% | 被动:防御姿态 | 全CD | 无 | — |
+| [r10@17:49.6](https://www.warcraftlogs.com/reports/q6mAK3DwvBV2FtGT#fight=22&view=events&start=6986978&end=6992978) | Genjibb | 暴怒云气 · 释放电荷 | hit | 1/0 | 706K(吸12.3K) | 100%→36% | 被动:法术反射 | 全CD | 无 | — |
+| [r01@16:01.6](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=8710774&end=8716774) | Rosebankk | 暴怒云气 · 释放电荷 | hit | 1/0 | 643K(吸141K) | 100%→36% | 被动:防御姿态 | 剑在人在/集结呐喊 | 无 | — |
+| [r02@16:51.1](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=6492929&end=6498929) | Crimsfeel | 暴怒云气 · 释放电荷 | hit | 1/0 | 707K | 100%→37% | 集结呐喊+被动:法术反射+被动:石像形态 | 全CD | 无 | — |
+| [r13@16:10.2](https://www.warcraftlogs.com/reports/MVHjbrKhkRTBxvgz#fight=8&view=events&start=5401661&end=5407661) | 超大毛雷饱饱 | 暴怒云气 · 释放电荷 | hit | 1/0 | 630K(吸51.2K) | 100%→37% | 剑在人在 | 集结呐喊 | 无 | — |
+| [r06@16:21.7](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=4286095&end=4292095) | Timeovo | 暴怒云气 · 释放电荷 | hit | 1/0 | 632K(吸77.3K) | 100%→37% | 被动:法术反射 | 集结呐喊 | 无 | — |
+| [r06@17:50.8](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=4375127&end=4381127) | Timeovo | 暴怒云气 · 释放电荷 | hit | 1/0 | 632K(吸82.1K) | 100%→37% | 被动:法术反射 | 全CD | 无 | — |
+| [r05@16:46.6](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=14250119&end=14256119) | Mjtwarrior | 暴怒云气 · 释放电荷 | hit | 1/0 | 621K | 100%→37% | 剑在人在 | 集结呐喊 | 无 | — |
+| [r05@18:45.2](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=14368779&end=14374779) | Mjtwarrior | 暴怒云气 · 释放电荷 | hit | 1/0 | 618K | 100%→38% | 被动:法术反射 | 剑在人在 | 无 | — |
+| [r07@17:41.1](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=3939653&end=3945653) | 小道老来俏 | 暴怒云气 · 释放电荷 | hit | 1/0 | 618K(吸191K) | 100%→38% | 纯裸吃 | 全CD | 无 | — |
+| [r11@18:01.5](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=14632435&end=14638435) | 不睡午觉 | 暴怒云气 · 释放电荷 | hit | 1/0 | 608K(吸18.5K) | 100%→39% | 被动:法术反射 | 集结呐喊 | 无 | — |
+| [r13@16:51.5](https://www.warcraftlogs.com/reports/MVHjbrKhkRTBxvgz#fight=8&view=events&start=5442973&end=5448973) | 超大毛雷饱饱 | 暴怒云气 · 释放电荷 | hit | 1/0 | 697K(吸197K) | 100%→40% | 集结呐喊+被动:防御姿态 | 全CD | 无 | — |
+| [r15@19:27.1](https://www.warcraftlogs.com/reports/nmjZHJXQPgzMYr2w#fight=12&view=events&start=7883883&end=7889883) | Grswarrior | 暴怒云气 · 释放电荷 | hit | 1/0 | 595K(吸105K) | 100%→41% | 被动:防御姿态+被动:法术反射 | 剑在人在 | 无 | — |
+| [r01@16:48.4](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=8757645&end=8763645) | Rosebankk | 暴怒云气 · 释放电荷 | hit | 1/0 | 594K(吸105K) | 100%→41% | 被动:防御姿态 | 集结呐喊 | 无 | — |
+| [r12@16:23.9](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=15646777&end=15652777) | 没事小红手丶 | 暴怒云气 · 释放电荷 | hit | 1/0 | 586K(吸17.2K) | 100%→41% | 剑在人在 | 集结呐喊 | 无 | — |
+| [r02@17:06.1](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=6507870&end=6513870) | Crimsfeel | 暴怒云气 · 释放电荷 | hit | 1/0 | 555K(吸238K) | 100%→42% | 外减:牺牲祝福 | 全CD | 无 | — |
+| [r02@17:14.2](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=6515970&end=6521970) | Crimsfeel | 暴怒云气 · 释放电荷 | hit | 1/0 | 545K(吸274K) | 100%→43% | 外减:牺牲祝福 | 全CD | 无 | — |
+| [r03@17:08.3](https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=1392476&end=1398476) | 暗夜白昼 | 暴怒云气 · 释放电荷 | hit | 1/0 | 566K(吸60.0K) | 100%→43% | 被动:法术反射 | 集结呐喊 | 无 | — |
+| [r14@16:37.4](https://www.warcraftlogs.com/reports/Xra2gck8z4dD1VvF#fight=1&view=events&start=10821497&end=10827497) | 鏖世美 | 暴怒云气 · 释放电荷 | hit | 1/0 | 561K(吸17.0K) | 100%→43% | 剑在人在 | 集结呐喊 | 无 | — |
+| [r06@16:05.5](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=4269876&end=4275876) | Timeovo | 暴怒云气 · 释放电荷 | hit | 1/0 | 517K(吸225K) | 95%→44% | 剑在人在+被动:防御姿态+外减:牺牲祝福 | 集结呐喊 | 无 | — |
+| [r14@17:06.6](https://www.warcraftlogs.com/reports/Xra2gck8z4dD1VvF#fight=1&view=events&start=10850703&end=10856703) | 鏖世美 | 暴怒云气 · 释放电荷 | hit | 1/0 | 650K(吸275K) | 100%→44% | 集结呐喊 | 全CD | 无 | — |
+| [r03@18:06.2](https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=1450341&end=1456341) | 暗夜白昼 | 暴怒云气 · 释放电荷 | hit | 1/0 | 558K(吸241K) | 100%→44% | 被动:法术反射 | 剑在人在/集结呐喊 | 无 | — |
+| [r07@17:25.0](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=3923492&end=3929492) | 小道老来俏 | 暴怒云气 · 释放电荷 | hit | 1/0 | 553K(吸66.5K) | 100%→45% | 被动:法术反射+外减:反魔法领域 | 全CD | 无 | — |
+| [r04@17:53.5](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=20261710&end=20267710) | 自走土元素 | 暴怒云气 · 释放电荷 | hit | 1/0 | 551K(吸97.2K) | 100%→45% | 被动:防御姿态+外减:反魔法领域 | 全CD | 无 | — |
+| [r03@15:52.7](https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=1316878&end=1322878) | 暗夜白昼 | 暴怒云气 · 释放电荷 | hit | 1/0 | 546K(吸168K) | 100%→45% | 被动:法术反射 | 剑在人在/集结呐喊 | 无 | — |
+| [r03@16:49.3](https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=1373486&end=1379486) | 暗夜白昼 | 暴怒云气 · 释放电荷 | hit | 1/0 | 542K(吸145K) | 100%→46% | 被动:防御姿态 | 集结呐喊 | 无 | — |
+| [r06@15:51.3](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=4255718&end=4261718) | Timeovo | 暴怒云气 · 释放电荷 | hit | 1/0 | 542K(吸186K) | 100%→46% | 被动:法术反射 | 剑在人在/集结呐喊 | 无 | — |
+| [r10@16:53.8](https://www.warcraftlogs.com/reports/q6mAK3DwvBV2FtGT#fight=22&view=events&start=6931137&end=6937137) | Genjibb | 暴怒云气 · 释放电荷 | hit | 1/0 | 543K | 96%→46% | 被动:法术反射+外减:灵魂链接 | 剑在人在 | 无 | — |
+| [r15@17:01.0](https://www.warcraftlogs.com/reports/nmjZHJXQPgzMYr2w#fight=12&view=events&start=7737803&end=7743803) | Grswarrior | 暴怒云气 · 释放电荷 | hit | 1/0 | 530K | 100%→47% | 剑在人在+被动:法术反射 | 集结呐喊 | 无 | — |
+| [r01@16:19.3](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=8728517&end=8734517) | Rosebankk | 暴怒云气 · 释放电荷 | hit | 1/0 | 524K(吸142K) | 100%→48% | 剑在人在 | 集结呐喊 | 无 | — |
+| [r03@16:11.3](https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=1335438&end=1341438) | 暗夜白昼 | 暴怒云气 · 释放电荷 | hit | 1/0 | 508K(吸57.3K) | 100%→49% | 剑在人在 | 集结呐喊 | 无 | — |
+| [r01@16:30.6](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=8739824&end=8745824) | Rosebankk | 暴怒云气 · 释放电荷 | hit | 1/0 | 499K(吸214K) | 100%→50% | 被动:法术反射+外减:牺牲祝福 | 集结呐喊 | 733K(灌能传导) | — |
+| [r10@16:51.3](https://www.warcraftlogs.com/reports/q6mAK3DwvBV2FtGT#fight=22&view=events&start=6928697&end=6934697) | Genjibb | 暴怒云气 · 释放电荷 | hit | 1/0 | 539K | 100%→51% | 被动:法术反射+外减:灵魂链接 | 剑在人在 | 无 | — |
+| [r10@17:21.7](https://www.warcraftlogs.com/reports/q6mAK3DwvBV2FtGT#fight=22&view=events&start=6959034&end=6965034) | Genjibb | 暴怒云气 · 释放电荷 | hit | 1/0 | 532K | 100%→51% | 剑在人在+被动:法术反射 | 全CD | 179K(灌能传导) | — |
+| [r11@17:06.4](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=14577417&end=14583417) | 不睡午觉 | 暴怒云气 · 释放电荷 | hit | 1/0 | 485K(吸23.1K) | 100%→52% | 剑在人在+被动:法术反射 | 集结呐喊 | 无 | — |
+| [r05@17:43.7](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=14307198&end=14313198) | Mjtwarrior | 暴怒云气 · 释放电荷 | hit | 1/0 | 477K(吸244K) | 100%→52% | 被动:防御姿态 | 全CD | 无 | — |
+| [r15@17:36.2](https://www.warcraftlogs.com/reports/nmjZHJXQPgzMYr2w#fight=12&view=events&start=7772992&end=7778992) | Grswarrior | 暴怒云气 · 释放电荷 | hit | 1/0 | 551K(吸138K) | 100%→53% | 集结呐喊+被动:防御姿态 | 全CD | 无 | — |
+| [r02@17:34.4](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=6536180&end=6542180) | Crimsfeel | 暴怒云气 · 释放电荷 | hit | 1/0 | 442K(吸354K) | 100%→54% | 被动:法术反射 | 全CD | 无 | — |
+| [r13@16:40.5](https://www.warcraftlogs.com/reports/MVHjbrKhkRTBxvgz#fight=8&view=events&start=5432049&end=5438049) | 超大毛雷饱饱 | 暴怒云气 · 释放电荷 | hit | 1/0 | 535K(吸253K) | 100%→54% | 集结呐喊+被动:防御姿态 | 全CD | 无 | — |
+| [r11@18:56.9](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=14687919&end=14693919) | 不睡午觉 | 暴怒云气 · 释放电荷 | hit | 1/0 | 422K(吸272K) | 100%→58% | 被动:防御姿态+被动:法术反射 | 剑在人在/集结呐喊 | 无 | — |
+| [r10@18:22.0](https://www.warcraftlogs.com/reports/q6mAK3DwvBV2FtGT#fight=22&view=events&start=7019364&end=7025364) | Genjibb | 暴怒云气 · 释放电荷 | hit | 1/0 | 533K(吸382K) | 100%→58% | 集结呐喊 | 全CD | 无 | — |
+| [r12@16:06.5](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=15629406&end=15635406) | 没事小红手丶 | 暴怒云气 · 释放电荷 | hit | 1/0 | 414K(吸322K) | 100%→59% | 被动:法术反射 | 剑在人在/集结呐喊 | 无 | — |
+| [r08@15:57.8](https://www.warcraftlogs.com/reports/rwyxM3Th9DFbqB8v#fight=17&view=events&start=5824336&end=5830336) | Engelwarrior | 暴怒云气 · 释放电荷 | hit | 1/0 | 405K(吸240K) | 100%→60% | 被动:防御姿态+被动:法术反射 | 剑在人在/集结呐喊 | 无 | — |
+| [r07@16:44.1](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=3882577&end=3888577) | 小道老来俏 | 暴怒云气 · 释放电荷 | hit | 1/0 | 404K(吸183K) | 100%→60% | 剑在人在 | 集结呐喊 | 无 | — |
+| [r12@16:53.1](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=15675930&end=15681930) | 没事小红手丶 | 暴怒云气 · 释放电荷 | hit | 1/0 | 386K(吸384K) | 100%→61% | 被动:防御姿态 | 全CD | 无 | — |
+| [r12@18:24.2](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=15767035&end=15773035) | 没事小红手丶 | 暴怒云气 · 释放电荷 | hit | 1/0 | 383K(吸373K) | 100%→62% | 被动:法术反射 | 剑在人在 | 无 | — |
+| [r15@17:58.1](https://www.warcraftlogs.com/reports/nmjZHJXQPgzMYr2w#fight=12&view=events&start=7794844&end=7800844) | Grswarrior | 暴怒云气 · 释放电荷 | hit | 1/0 | 372K(吸393K) | 100%→63% | 被动:法术反射 | 全CD | 无 | — |
+| [r13@17:39.6](https://www.warcraftlogs.com/reports/MVHjbrKhkRTBxvgz#fight=8&view=events&start=5491116&end=5497116) | 超大毛雷饱饱 | 暴怒云气 · 释放电荷 | hit | 1/0 | 336K(吸454K) | 100%→66% | 被动:防御姿态 | 全CD | 无 | — |
+| [r14@18:44.9](https://www.warcraftlogs.com/reports/Xra2gck8z4dD1VvF#fight=1&view=events&start=10949022&end=10955022) | 鏖世美 | 暴怒云气 · 释放电荷 | hit | 1/0 | 332K(吸455K) | 100%→67% | 被动:法术反射 | 剑在人在 | 无 | — |
+| [r09@16:23.7](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=4814577&end=4820577) | 一戰成名 | 暴怒云气 · 释放电荷 | hit | 1/0 | 371K(吸371K) | 100%→68% | 集结呐喊+被动:法术反射 | 剑在人在 | 无 | — |
+| [r08@16:19.6](https://www.warcraftlogs.com/reports/rwyxM3Th9DFbqB8v#fight=17&view=events&start=5846140&end=5852140) | Engelwarrior | 暴怒云气 · 释放电荷 | hit | 1/0 | 312K(吸312K) | 100%→69% | 剑在人在 | 集结呐喊 | 172K(灌能传导) | — |
+| [r04@16:09.9](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=20158104&end=20164104) | 自走土元素 | 暴怒云气 · 释放电荷 | hit | 1/0 | 280K(吸346K) | 100%→72% | 剑在人在 | 集结呐喊 | 无 | — |
+| [r07@16:57.0](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=3895535&end=3901535) | 小道老来俏 | 暴怒云气 · 释放电荷 | hit | 1/0 | 290K(吸349K) | 100%→75% | 集结呐喊+被动:法术反射 | 全CD | 无 | — |
+| [r11@17:04.4](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=14575397&end=14581397) | 不睡午觉 | 暴怒云气 · 释放电荷 | hit | 1/0 | 205K(吸300K) | 100%→80% | 剑在人在+被动:法术反射 | 集结呐喊 | 无 | — |
+— WCL API (v1)：实时请求 1 次，缓存命中 195 次；v1 限额剩余 799/800 次

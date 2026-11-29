@@ -1,0 +1,32 @@
+$ python3 guides/tools/diag.py inspect --runs guides/v3/sethraliss/drafts/warrior-arms/runs.json --class guides/tools/classes/warrior-arms.json --boss 2 --ability 1289602 --only-hit --limit 100
+# 双向反查明细（Boss 2）：1289602（共 17 条，按最低剩血升序）
+- **全量统计**：命中 17 / 免疫 0 / 未中 0
+| 覆盖分组(仅命中) | 条数 | 死亡 | 剩血<20% | 起手≥80% | 有牌就绪 | 最低/中位剩血 |
+|---|---|---|---|---|---|---|
+| 纯裸吃 | 6 | 0 | 0 | 6 | 6 | 27% / 44% |
+| 有主动减伤 | 3 | 0 | 0 | 3 | 2 | 43% / 52% |
+| 仅被动或外减 | 8 | 0 | 0 | 7 | 7 | 28% / 53% |
+- **纯裸吃最危 Top 3**：[r15@3:51.9](https://www.warcraftlogs.com/reports/nmjZHJXQPgzMYr2w#fight=12&view=events&start=7685213&end=7691213) 100%→27% 1.98M [纯裸吃 | 就绪:剑在人在/集结呐喊] ；[r13@3:40.1](https://www.warcraftlogs.com/reports/MVHjbrKhkRTBxvgz#fight=8&view=events&start=5366302&end=5372302) 100%→40% 1.56M [纯裸吃 | 就绪:剑在人在/集结呐喊] ；[r05@0:28.6](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=13992793&end=13998793) 100%→44% 1.39M [纯裸吃 | 就绪:集结呐喊]
+- **非裸吃最危 Top 2（反例核查）**：[r07@3:45.7](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=3836280&end=3842280) 100%→28% 1.43M [被动:法术反射 | 就绪:剑在人在/集结呐喊] ；[r05@2:09.5](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=14093758&end=14099758) 100%→43% 1.60M [被动:法术反射 | 就绪:集结呐喊]
+
+## 逐条明细
+| 样本@时间 | 玩家 | 技能键 | 状态 | 队中/deb | 伤害 | 起手→剩血 | 减伤/其他覆盖 | 就绪牌(*大牌) | ±2s叠伤 | 窗内抬血 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| [r15@3:51.9](https://www.warcraftlogs.com/reports/nmjZHJXQPgzMYr2w#fight=12&view=events&start=7685213&end=7691213) | Grswarrior | 雷霆喷吐 | hit | 2/2 | 1.98M(吸41.5K) | 100%→27% | 纯裸吃 | 剑在人在/集结呐喊 | 无 | 1.46M |
+| [r07@3:45.7](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=3836280&end=3842280) | 小道老来俏 | 雷霆喷吐 | hit | 2/2 | 1.43M(吸178K) | 100%→28% | 被动:法术反射 | 剑在人在/集结呐喊 | 无 | 1.51M |
+| [r13@3:40.1](https://www.warcraftlogs.com/reports/MVHjbrKhkRTBxvgz#fight=8&view=events&start=5366302&end=5372302) | 超大毛雷饱饱 | 雷霆喷吐 | hit | 2/2 | 1.56M(吸106K) | 100%→40% | 纯裸吃 | 剑在人在/集结呐喊 | 无 | 1.31M |
+| [r05@2:09.5](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=14093758&end=14099758) | Mjtwarrior | 雷霆喷吐 | hit | 2/2 | 1.60M(吸40.3K) | 100%→43% | 被动:法术反射 | 集结呐喊 | 无 | 1.62M |
+| [r12@2:11.6](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=15512922&end=15518922) | 没事小红手丶 | 雷霆喷吐 | hit | 2/2 | 1.09M(吸324K) | 100%→43% | 剑在人在 | 全CD | 无 | 1.33M |
+| [r05@0:28.6](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=13992793&end=13998793) | Mjtwarrior | 雷霆喷吐 | hit | 2/2 | 1.39M(吸312K) | 100%→44% | 纯裸吃 | 集结呐喊 | 无 | 1.60M |
+| [r13@2:03.8](https://www.warcraftlogs.com/reports/MVHjbrKhkRTBxvgz#fight=8&view=events&start=5269983&end=5275983) | 超大毛雷饱饱 | 雷霆喷吐 | hit | 2/2 | 1.95M(吸132K) | 100%→44% | 纯裸吃 | 剑在人在/集结呐喊 | 无 | 2.08M |
+| [r08@3:49.3](https://www.warcraftlogs.com/reports/rwyxM3Th9DFbqB8v#fight=17&view=events&start=5797669&end=5803669) | Engelwarrior | 雷霆喷吐 | hit | 2/2 | 1.70M(吸239K) | 100%→46% | 纯裸吃 | 剑在人在/集结呐喊 | 无 | 1.68M |
+| [r15@2:08.3](https://www.warcraftlogs.com/reports/nmjZHJXQPgzMYr2w#fight=12&view=events&start=7581613&end=7587613) | Grswarrior | 雷霆喷吐 | hit | 2/2 | 1.78M(吸198K) | 100%→48% | 纯裸吃 | 集结呐喊 | 无 | 1.60M |
+| [r04@2:05.6](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=20006848&end=20012848) | 自走土元素 | 雷霆喷吐 | hit | 2/2 | 1.21M(吸413K) | 100%→48% | 被动:法术反射 | 剑在人在/集结呐喊 | 无 | 1.63M |
+| [r10@2:15.3](https://www.warcraftlogs.com/reports/q6mAK3DwvBV2FtGT#fight=22&view=events&start=6770539&end=6776539) | Genjibb | 雷霆喷吐 | hit | 2/2 | 1.18M | 100%→52% | 剑在人在+被动:法术反射 | 集结呐喊 | 无 | 926K |
+| [r06@3:42.3](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=4232293&end=4238293) | Timeovo | 雷霆喷吐 | hit | 2/2 | 1.44M(吸107K) | 100%→53% | 被动:法术反射 | 剑在人在/集结呐喊 | 无 | 1.34M |
+| [r05@3:49.6](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=14193836&end=14199836) | Mjtwarrior | 雷霆喷吐 | hit | 2/2 | 1.51M(吸213K) | 100%→53% | 被动:法术反射 | 剑在人在/集结呐喊 | 无 | 1.72M |
+| [r11@3:52.2](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=14525235&end=14531235) | 不睡午觉 | 雷霆喷吐 | hit | 2/2 | 1.49M(吸236K) | 100%→56% | 被动:法术反射 | 集结呐喊 | 无 | 1.38M |
+| [r15@0:28.5](https://www.warcraftlogs.com/reports/nmjZHJXQPgzMYr2w#fight=12&view=events&start=7481880&end=7487880) | Grswarrior | 雷霆喷吐 | hit | 2/2 | 1.32M(吸117K) | 100%→57% | 剑在人在 | 集结呐喊 | 无 | 1.25M |
+| [r07@2:06.6](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=3737186&end=3743186) | 小道老来俏 | 雷霆喷吐 | hit | 3/2 | 1.51M(吸84.9K) | 100%→57% | 被动:法术反射 | 剑在人在/集结呐喊 | 无 | 1.39M |
+| [r11@0:28.5](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=14321586&end=14327586) | 不睡午觉 | 雷霆喷吐 | hit | 2/2 | 997K(吸709K) | —→57% | 被动:防御姿态+被动:法术反射 | 全CD | 无 | 1.65M |
+— WCL API (v1)：实时请求 0 次，缓存命中 196 次

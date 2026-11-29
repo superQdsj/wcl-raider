@@ -1,0 +1,89 @@
+$ python3 guides/tools/diag.py inspect --runs guides/v3/sethraliss/drafts/warrior-arms/runs.json --class guides/tools/classes/warrior-arms.json --trash --ability 1303596 --only-hit --limit 400
+# 双向反查明细（全本小怪）：1303596（共 74 条，按最低剩血升序）
+- **全量统计**：命中 74 / 免疫 0 / 未中 0（命中缺血线 55 条）
+| 覆盖分组(仅命中) | 条数 | 死亡 | 剩血<20% | 起手≥80% | 有牌就绪 | 最低/中位剩血 |
+|---|---|---|---|---|---|---|
+| 纯裸吃 | 66 | 0 | 0 | 18 | 50 | 28% / 69% |
+| 有主动减伤 | 5 | 0 | 0 | 1 | 3 | 78% / 78% |
+| 仅被动或外减 | 3 | 0 | 0 | 0 | 2 | — / — |
+- **纯裸吃最危 Top 3**：[r09@23:50.9](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=5261758&end=5267758) 100%→28% 857K [纯裸吃 | 就绪:剑在人在] ；[r03@24:33.9](https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=1838027&end=1844027) 100%→40% 889K [纯裸吃 | 就绪:剑在人在] ；[r05@23:49.7](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=14673188&end=14679188) 88%→40% 621K [纯裸吃 | 就绪:全CD]
+- **非裸吃最危 Top 2（反例核查）**：[r02@24:57.9](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=6979692&end=6985692) 100%→78% 429K [剑在人在 | 就绪:集结呐喊] ；[r02@23:47.2](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=6908998&end=6914998) —→— 0 [被动:法术反射 | 就绪:集结呐喊]
+
+## 逐条明细
+| 样本@时间 | 玩家 | 技能键 | 状态 | 队中/deb | 伤害 | 起手→剩血 | 减伤/其他覆盖 | 就绪牌(*大牌) | ±2s叠伤 | 窗内抬血 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| [r09@23:50.9](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=5261758&end=5267758) | 一戰成名 | 塞塔里斯之眼 · 能量虹吸 | hit | 1/1 | 857K(吸37.4K) | 100%→28% | 纯裸吃 | 剑在人在 | 无 | — |
+| [r03@24:33.9](https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=1838027&end=1844027) | 暗夜白昼 | 塞塔里斯之眼 · 能量虹吸 | hit | 1/1 | 889K | 100%→40% | 纯裸吃 | 剑在人在 | 无 | — |
+| [r05@23:49.7](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=14673188&end=14679188) | Mjtwarrior | 塞塔里斯之眼 · 能量虹吸 | hit | 1/1 | 621K | 88%→40% | 纯裸吃 | 全CD | 无 | — |
+| [r03@23:26.1](https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=1770269&end=1776269) | 暗夜白昼 | 塞塔里斯之眼 · 能量虹吸 | hit | 1/1 | 1.11M(吸37.3K) | 100%→45% | 纯裸吃 | 全CD | 无 | — |
+| [r09@24:20.0](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=5290951&end=5296951) | 一戰成名 | 塞塔里斯之眼 · 能量虹吸 | hit | 1/1 | 535K(吸40.5K) | 100%→52% | 纯裸吃 | 剑在人在 | 无 | — |
+| [r04@23:12.3](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=20580476&end=20586476) | 自走土元素 | 塞塔里斯之眼 · 能量虹吸 | hit | 1/1 | 609K(吸18.5K) | 100%→52% | 纯裸吃 | 剑在人在/集结呐喊 | 无 | — |
+| [r12@23:48.9](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=16091786&end=16097786) | 没事小红手丶 | 塞塔里斯之眼 · 能量虹吸 | hit | 1/1 | 511K(吸80.3K) | 100%→55% | 纯裸吃 | 剑在人在 | 无 | — |
+| [r02@23:43.8](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=6905597&end=6911597) | Crimsfeel | 塞塔里斯之眼 · 能量虹吸 | hit | 1/1 | 505K(吸18.1K) | 100%→59% | 纯裸吃 | 集结呐喊 | 475K(蚀骨践踏) | — |
+| [r07@24:28.2](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=4346751&end=4352751) | 小道老来俏 | 塞塔里斯之眼 · 能量虹吸 | hit | 1/1 | 309K | 100%→69% | 纯裸吃 | 剑在人在 | 无 | — |
+| [r08@25:27.3](https://www.warcraftlogs.com/reports/rwyxM3Th9DFbqB8v#fight=17&view=events&start=6393802&end=6399802) | Engelwarrior | 塞塔里斯之眼 · 能量虹吸 | hit | 1/1 | 307K | 100%→69% | 纯裸吃 | 全CD | 无 | — |
+| [r15@25:32.8](https://www.warcraftlogs.com/reports/nmjZHJXQPgzMYr2w#fight=12&view=events&start=8249575&end=8255575) | Grswarrior | 塞塔里斯之眼 · 能量虹吸 | hit | 1/1 | 305K | 100%→69% | 纯裸吃 | 剑在人在/集结呐喊 | 无 | — |
+| [r03@25:06.1](https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=1870219&end=1876219) | 暗夜白昼 | 塞塔里斯之眼 · 能量虹吸 | hit | 1/1 | 296K | 100%→70% | 纯裸吃 | 剑在人在 | 无 | — |
+| [r12@25:24.5](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=16187383&end=16193383) | 没事小红手丶 | 塞塔里斯之眼 · 能量虹吸 | hit | 1/1 | 247K(吸16.0K) | 95%→71% | 纯裸吃 | 集结呐喊 | 804K(蚀骨践踏) | — |
+| [r10@25:03.9](https://www.warcraftlogs.com/reports/q6mAK3DwvBV2FtGT#fight=22&view=events&start=7421309&end=7427309) | Genjibb | 塞塔里斯之眼 · 能量虹吸 | hit | 1/1 | 254K(吸27.4K) | 100%→75% | 纯裸吃 | 全CD | 无 | — |
+| [r03@24:40.1](https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=1844218&end=1850218) | 暗夜白昼 | 塞塔里斯之眼 · 能量虹吸 | hit | 1/1 | 230K(吸36.4K) | 100%→77% | 纯裸吃 | 剑在人在 | 无 | — |
+| [r02@24:57.9](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=6979692&end=6985692) | Crimsfeel | 塞塔里斯之眼 · 能量虹吸 | hit | 1/1 | 429K | 100%→78% | 剑在人在 | 集结呐喊 | 无 | — |
+| [r14@23:56.1](https://www.warcraftlogs.com/reports/Xra2gck8z4dD1VvF#fight=1&view=events&start=11260220&end=11266220) | 鏖世美 | 塞塔里斯之眼 · 能量虹吸 | hit | 1/1 | 223K(吸59.6K) | 100%→78% | 纯裸吃 | 集结呐喊 | 无 | — |
+| [r12@25:11.9](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=16174781&end=16180781) | 没事小红手丶 | 塞塔里斯之眼 · 能量虹吸 | hit | 1/1 | 117K(吸177K) | 100%→88% | 纯裸吃 | 全CD | 无 | — |
+| [r03@23:58.9](https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=1803077&end=1809077) | 暗夜白昼 | 塞塔里斯之眼 · 能量虹吸 | hit | 1/1 | 61.7K(吸250K) | 100%→94% | 纯裸吃 | 剑在人在 | 无 | — |
+| [r01@23:34.6](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=9163864&end=9169864) | Rosebankk | 塞塔里斯之眼 · 能量虹吸 | hit | 1/1 | 0 | —→— | 纯裸吃 | 全CD | 无 | — |
+| [r02@23:33.2](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=6894992&end=6900992) | Crimsfeel | 塞塔里斯之眼 · 能量虹吸 | hit | 1/1 | 0 | —→— | 纯裸吃 | 集结呐喊 | 无 | — |
+| [r02@23:41.8](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=6903586&end=6909586) | Crimsfeel | 塞塔里斯之眼 · 能量虹吸 | hit | 1/1 | 0 | —→— | 纯裸吃 | 集结呐喊 | 无 | — |
+| [r02@23:47.2](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=6908998&end=6914998) | Crimsfeel | 塞塔里斯之眼 · 能量虹吸 | hit | 1/1 | 0 | —→— | 被动:法术反射 | 集结呐喊 | 无 | — |
+| [r02@24:47.9](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=6969686&end=6975686) | Crimsfeel | 塞塔里斯之眼 · 能量虹吸 | hit | 1/1 | 0 | —→— | 纯裸吃 | 剑在人在/集结呐喊 | 无 | — |
+| [r02@24:49.5](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=6971293&end=6977293) | Crimsfeel | 塞塔里斯之眼 · 能量虹吸 | hit | 1/1 | 0 | —→— | 纯裸吃 | 剑在人在/集结呐喊 | 无 | — |
+| [r02@24:53.7](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=6975483&end=6981483) | Crimsfeel | 塞塔里斯之眼 · 能量虹吸 | hit | 1/1 | 0 | —→— | 纯裸吃 | 剑在人在/集结呐喊 | 无 | — |
+| [r02@24:56.1](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=6977883&end=6983883) | Crimsfeel | 塞塔里斯之眼 · 能量虹吸 | hit | 1/1 | 0 | —→— | 剑在人在 | 集结呐喊 | 无 | — |
+| [r02@25:00.5](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=6982298&end=6988298) | Crimsfeel | 塞塔里斯之眼 · 能量虹吸 | hit | 1/1 | 0 | —→— | 剑在人在 | 集结呐喊 | 无 | — |
+| [r02@25:22.1](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=7003888&end=7009888) | Crimsfeel | 塞塔里斯之眼 · 能量虹吸 | hit | 1/1 | 0 | —→— | 纯裸吃 | 集结呐喊 | 无 | — |
+| [r03@23:24.5](https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=1768659&end=1774659) | 暗夜白昼 | 塞塔里斯之眼 · 能量虹吸 | hit | 1/1 | 0 | —→— | 纯裸吃 | 全CD | 无 | — |
+| [r03@23:35.7](https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=1779868&end=1785868) | 暗夜白昼 | 塞塔里斯之眼 · 能量虹吸 | hit | 1/1 | 0 | —→— | 纯裸吃 | 剑在人在 | 无 | — |
+| [r03@24:28.9](https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=1833025&end=1839025) | 暗夜白昼 | 塞塔里斯之眼 · 能量虹吸 | hit | 1/1 | 0 | —→— | 纯裸吃 | 剑在人在 | 无 | — |
+| [r03@24:54.7](https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=1858817&end=1864817) | 暗夜白昼 | 塞塔里斯之眼 · 能量虹吸 | hit | 1/1 | 0 | —→— | 纯裸吃 | 剑在人在 | 无 | — |
+| [r03@25:06.9](https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=1871028&end=1877028) | 暗夜白昼 | 塞塔里斯之眼 · 能量虹吸 | hit | 1/1 | 0 | —→— | 纯裸吃 | 剑在人在 | 无 | — |
+| [r03@25:08.3](https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=1872415&end=1878415) | 暗夜白昼 | 塞塔里斯之眼 · 能量虹吸 | hit | 1/1 | 0 | —→— | 纯裸吃 | 剑在人在 | 无 | — |
+| [r04@23:08.9](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=20577068&end=20583068) | 自走土元素 | 塞塔里斯之眼 · 能量虹吸 | hit | 1/1 | 0 | —→— | 纯裸吃 | 剑在人在/集结呐喊 | 无 | — |
+| [r04@24:22.7](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=20650938&end=20656938) | 自走土元素 | 塞塔里斯之眼 · 能量虹吸 | hit | 1/1 | 0 | —→— | 纯裸吃 | 剑在人在/集结呐喊 | 无 | — |
+| [r04@24:25.3](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=20653539&end=20659539) | 自走土元素 | 塞塔里斯之眼 · 能量虹吸 | hit | 1/1 | 0 | —→— | 纯裸吃 | 剑在人在/集结呐喊 | 无 | — |
+| [r05@23:55.8](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=14679384&end=14685384) | Mjtwarrior | 塞塔里斯之眼 · 能量虹吸 | hit | 1/1 | 0 | —→— | 纯裸吃 | 全CD | 无 | — |
+| [r05@23:56.7](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=14680196&end=14686196) | Mjtwarrior | 塞塔里斯之眼 · 能量虹吸 | hit | 1/1 | 0 | —→— | 纯裸吃 | 全CD | 无 | — |
+| [r05@23:57.4](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=14680980&end=14686980) | Mjtwarrior | 塞塔里斯之眼 · 能量虹吸 | hit | 1/1 | 0 | —→— | 纯裸吃 | 全CD | 无 | — |
+| [r05@24:08.6](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=14692186&end=14698186) | Mjtwarrior | 塞塔里斯之眼 · 能量虹吸 | hit | 1/1 | 0 | —→— | 被动:法术反射 | 全CD | 无 | — |
+| [r05@24:59.0](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=14742500&end=14748500) | Mjtwarrior | 塞塔里斯之眼 · 能量虹吸 | hit | 1/1 | 0 | —→— | 纯裸吃 | 剑在人在 | 无 | — |
+| [r05@25:20.4](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=14763918&end=14769918) | Mjtwarrior | 塞塔里斯之眼 · 能量虹吸 | hit | 1/1 | 0 | —→— | 纯裸吃 | 剑在人在 | 无 | — |
+| [r06@23:39.6](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=4724023&end=4730023) | Timeovo | 塞塔里斯之眼 · 能量虹吸 | hit | 1/1 | 0 | —→— | 纯裸吃 | 集结呐喊 | 无 | — |
+| [r06@23:44.7](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=4729028&end=4735028) | Timeovo | 塞塔里斯之眼 · 能量虹吸 | hit | 1/1 | 0 | —→— | 纯裸吃 | 集结呐喊 | 无 | — |
+| [r06@24:52.1](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=4796470&end=4802470) | Timeovo | 塞塔里斯之眼 · 能量虹吸 | hit | 1/1 | 0 | —→— | 纯裸吃 | 剑在人在/集结呐喊 | 无 | — |
+| [r06@24:52.7](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=4797065&end=4803065) | Timeovo | 塞塔里斯之眼 · 能量虹吸 | hit | 1/1 | 0 | —→— | 纯裸吃 | 剑在人在/集结呐喊 | 无 | — |
+| [r06@24:55.1](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=4799474&end=4805474) | Timeovo | 塞塔里斯之眼 · 能量虹吸 | hit | 1/1 | 0 | —→— | 纯裸吃 | 剑在人在/集结呐喊 | 无 | — |
+| [r07@24:05.8](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=4324343&end=4330343) | 小道老来俏 | 塞塔里斯之眼 · 能量虹吸 | hit | 1/1 | 0(吸293K) | —→— | 纯裸吃 | 剑在人在 | 无 | — |
+| [r07@24:59.6](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=4378132&end=4384132) | 小道老来俏 | 塞塔里斯之眼 · 能量虹吸 | hit | 1/1 | 0 | —→— | 纯裸吃 | 集结呐喊 | 无 | — |
+| [r07@25:32.6](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=4411142&end=4417142) | 小道老来俏 | 塞塔里斯之眼 · 能量虹吸 | hit | 1/1 | 0 | —→— | 纯裸吃 | 全CD | 无 | — |
+| [r08@23:34.0](https://www.warcraftlogs.com/reports/rwyxM3Th9DFbqB8v#fight=17&view=events&start=6280532&end=6286532) | Engelwarrior | 塞塔里斯之眼 · 能量虹吸 | hit | 1/1 | 0 | —→— | 纯裸吃 | 剑在人在 | 无 | — |
+| [r08@24:51.5](https://www.warcraftlogs.com/reports/rwyxM3Th9DFbqB8v#fight=17&view=events&start=6358009&end=6364009) | Engelwarrior | 塞塔里斯之眼 · 能量虹吸 | hit | 1/1 | 0 | —→— | 纯裸吃 | 剑在人在 | 无 | — |
+| [r08@24:56.1](https://www.warcraftlogs.com/reports/rwyxM3Th9DFbqB8v#fight=17&view=events&start=6362614&end=6368614) | Engelwarrior | 塞塔里斯之眼 · 能量虹吸 | hit | 1/1 | 0 | —→— | 纯裸吃 | 剑在人在 | 无 | — |
+| [r09@23:48.6](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=5259542&end=5265542) | 一戰成名 | 塞塔里斯之眼 · 能量虹吸 | hit | 1/1 | 0 | —→— | 纯裸吃 | 剑在人在 | 无 | — |
+| [r09@24:57.6](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=5328471&end=5334471) | 一戰成名 | 塞塔里斯之眼 · 能量虹吸 | hit | 1/1 | 0 | —→— | 纯裸吃 | 全CD | 无 | — |
+| [r10@24:03.3](https://www.warcraftlogs.com/reports/q6mAK3DwvBV2FtGT#fight=22&view=events&start=7360638&end=7366638) | Genjibb | 塞塔里斯之眼 · 能量虹吸 | hit | 1/1 | 0 | —→— | 纯裸吃 | 全CD | 无 | — |
+| [r12@23:53.1](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=16095969&end=16101969) | 没事小红手丶 | 塞塔里斯之眼 · 能量虹吸 | hit | 1/1 | 0 | —→— | 纯裸吃 | 剑在人在 | 无 | — |
+| [r12@25:04.5](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=16167375&end=16173375) | 没事小红手丶 | 塞塔里斯之眼 · 能量虹吸 | hit | 1/1 | 0 | —→— | 纯裸吃 | 全CD | 无 | — |
+| [r12@25:12.5](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=16175373&end=16181373) | 没事小红手丶 | 塞塔里斯之眼 · 能量虹吸 | hit | 1/1 | 0 | —→— | 纯裸吃 | 全CD | 无 | — |
+| [r12@25:27.3](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=16190174&end=16196174) | 没事小红手丶 | 塞塔里斯之眼 · 能量虹吸 | hit | 1/1 | 0 | —→— | 纯裸吃 | 集结呐喊 | 无 | — |
+| [r13@23:29.9](https://www.warcraftlogs.com/reports/MVHjbrKhkRTBxvgz#fight=8&view=events&start=5841388&end=5847388) | 超大毛雷饱饱 | 塞塔里斯之眼 · 能量虹吸 | hit | 1/1 | 0 | —→— | 纯裸吃 | 剑在人在/集结呐喊 | 无 | — |
+| [r13@24:28.0](https://www.warcraftlogs.com/reports/MVHjbrKhkRTBxvgz#fight=8&view=events&start=5899517&end=5905517) | 超大毛雷饱饱 | 塞塔里斯之眼 · 能量虹吸 | hit | 1/1 | 0 | —→— | 纯裸吃 | 集结呐喊 | 无 | — |
+| [r14@23:53.1](https://www.warcraftlogs.com/reports/Xra2gck8z4dD1VvF#fight=1&view=events&start=11257223&end=11263223) | 鏖世美 | 塞塔里斯之眼 · 能量虹吸 | hit | 1/1 | 0 | —→— | 纯裸吃 | 集结呐喊 | 无 | — |
+| [r14@23:56.9](https://www.warcraftlogs.com/reports/Xra2gck8z4dD1VvF#fight=1&view=events&start=11261015&end=11267015) | 鏖世美 | 塞塔里斯之眼 · 能量虹吸 | hit | 1/1 | 0 | —→— | 纯裸吃 | 集结呐喊 | 无 | — |
+| [r14@24:03.5](https://www.warcraftlogs.com/reports/Xra2gck8z4dD1VvF#fight=1&view=events&start=11267613&end=11273613) | 鏖世美 | 塞塔里斯之眼 · 能量虹吸 | hit | 1/1 | 0 | —→— | 纯裸吃 | 集结呐喊 | 无 | — |
+| [r14@24:23.1](https://www.warcraftlogs.com/reports/Xra2gck8z4dD1VvF#fight=1&view=events&start=11287214&end=11293214) | 鏖世美 | 塞塔里斯之眼 · 能量虹吸 | hit | 1/1 | 0 | —→— | 纯裸吃 | 集结呐喊 | 无 | — |
+| [r14@25:18.8](https://www.warcraftlogs.com/reports/Xra2gck8z4dD1VvF#fight=1&view=events&start=11342882&end=11348882) | 鏖世美 | 塞塔里斯之眼 · 能量虹吸 | hit | 1/1 | 0 | —→— | 纯裸吃 | 剑在人在 | 无 | — |
+| [r14@25:20.8](https://www.warcraftlogs.com/reports/Xra2gck8z4dD1VvF#fight=1&view=events&start=11344883&end=11350883) | 鏖世美 | 塞塔里斯之眼 · 能量虹吸 | hit | 1/1 | 0(吸297K) | —→— | 纯裸吃 | 剑在人在 | 无 | — |
+| [r15@24:34.8](https://www.warcraftlogs.com/reports/nmjZHJXQPgzMYr2w#fight=12&view=events&start=8191608&end=8197608) | Grswarrior | 塞塔里斯之眼 · 能量虹吸 | hit | 1/1 | 0 | —→— | 纯裸吃 | 全CD | 无 | — |
+| [r15@25:40.8](https://www.warcraftlogs.com/reports/nmjZHJXQPgzMYr2w#fight=12&view=events&start=8257575&end=8263575) | Grswarrior | 塞塔里斯之眼 · 能量虹吸 | hit | 1/1 | 0 | —→— | 被动:法术反射 | 剑在人在/集结呐喊 | 无 | — |
+| [r15@25:54.0](https://www.warcraftlogs.com/reports/nmjZHJXQPgzMYr2w#fight=12&view=events&start=8270777&end=8276777) | Grswarrior | 塞塔里斯之眼 · 能量虹吸 | hit | 1/1 | 0 | —→— | 集结呐喊 | 全CD | 无 | — |
+| [r15@25:55.8](https://www.warcraftlogs.com/reports/nmjZHJXQPgzMYr2w#fight=12&view=events&start=8272558&end=8278558) | Grswarrior | 塞塔里斯之眼 · 能量虹吸 | hit | 1/1 | 0 | —→— | 集结呐喊 | 全CD | 无 | — |
+— WCL API (v1)：实时请求 0 次，缓存命中 196 次

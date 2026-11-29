@@ -1,0 +1,158 @@
+$ python3 guides/tools/diag.py inspect --runs guides/v3/sethraliss/drafts/warrior-arms/runs.json --class guides/tools/classes/warrior-arms.json --boss 3 --ability 1290531 --only-hit --limit 400
+# 双向反查明细（Boss 3）：1290531（共 143 条，按最低剩血升序）
+- **全量统计**：命中 143 / 免疫 0 / 未中 0
+| 覆盖分组(仅命中) | 条数 | 死亡 | 剩血<20% | 起手≥80% | 有牌就绪 | 最低/中位剩血 |
+|---|---|---|---|---|---|---|
+| 纯裸吃 | 117 | 0 | 40 | 117 | 87 | 6% / 24% |
+| 有主动减伤 | 8 | 0 | 0 | 8 | 4 | 25% / 37% |
+| 仅被动或外减 | 18 | 0 | 0 | 18 | 14 | 29% / 37% |
+- **纯裸吃最危 Top 3**：[r05@0:46.5](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=14462704&end=14468704) 100%→6% 930K [纯裸吃 | 就绪:剑在人在/集结呐喊] ；[r13@2:42.2](https://www.warcraftlogs.com/reports/MVHjbrKhkRTBxvgz#fight=8&view=events&start=5724284&end=5730284) 100%→6% 937K [纯裸吃 | 就绪:集结呐喊] ；[r13@3:05.3](https://www.warcraftlogs.com/reports/MVHjbrKhkRTBxvgz#fight=8&view=events&start=5747371&end=5753371) 100%→6% 937K [纯裸吃 | 就绪:集结呐喊]
+- **非裸吃最危 Top 2（反例核查）**：[r02@1:10.2](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=6703691&end=6709691) 100%→25% 836K [集结呐喊 | 就绪:剑在人在] ；[r11@1:55.9](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=14845442&end=14851442) 99%→25% 867K [集结呐喊 | 就绪:全CD]
+
+## 逐条明细
+| 样本@时间 | 玩家 | 技能键 | 状态 | 队中/deb | 伤害 | 起手→剩血 | 减伤/其他覆盖 | 就绪牌(*大牌) | ±2s叠伤 | 窗内抬血 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| [r05@0:46.5](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=14462704&end=14468704) | Mjtwarrior | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 930K | 100%→6% | 纯裸吃 | 剑在人在/集结呐喊 | 无 | 367K |
+| [r13@2:42.2](https://www.warcraftlogs.com/reports/MVHjbrKhkRTBxvgz#fight=8&view=events&start=5724284&end=5730284) | 超大毛雷饱饱 | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 937K | 100%→6% | 纯裸吃 | 集结呐喊 | 无 | 216K |
+| [r13@3:05.3](https://www.warcraftlogs.com/reports/MVHjbrKhkRTBxvgz#fight=8&view=events&start=5747371&end=5753371) | 超大毛雷饱饱 | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 937K | 100%→6% | 纯裸吃 | 集结呐喊 | 无 | 242K |
+| [r02@3:28.6](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=6842157&end=6848157) | Crimsfeel | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 890K | 100%→7% | 纯裸吃 | 全CD | 无 | 495K |
+| [r13@0:46.8](https://www.warcraftlogs.com/reports/MVHjbrKhkRTBxvgz#fight=8&view=events&start=5608921&end=5614921) | 超大毛雷饱饱 | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 931K | 100%→7% | 纯裸吃 | 剑在人在 | 无 | 27.9K |
+| [r13@1:33.0](https://www.warcraftlogs.com/reports/MVHjbrKhkRTBxvgz#fight=8&view=events&start=5655107&end=5661107) | 超大毛雷饱饱 | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 931K | 100%→7% | 纯裸吃 | 剑在人在/集结呐喊 | 无 | 275K |
+| [r13@1:56.1](https://www.warcraftlogs.com/reports/MVHjbrKhkRTBxvgz#fight=8&view=events&start=5678143&end=5684143) | 超大毛雷饱饱 | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 931K | 100%→7% | 纯裸吃 | 剑在人在/集结呐喊 | 无 | 226K |
+| [r04@2:41.9](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=20470935&end=20476935) | 自走土元素 | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 909K(吸20.0K) | 100%→9% | 纯裸吃 | 集结呐喊 | 无 | 509K |
+| [r01@0:45.8](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=8939008&end=8945008) | Rosebankk | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 909K | 100%→9% | 纯裸吃 | 剑在人在 | 无 | 600K |
+| [r01@1:08.5](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=8961694&end=8967694) | Rosebankk | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 909K | 100%→9% | 纯裸吃 | 全CD | 无 | 581K |
+| [r01@2:41.2](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=9054414&end=9060414) | Rosebankk | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 909K | 100%→9% | 纯裸吃 | 集结呐喊 | 无 | 535K |
+| [r03@0:23.8](https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=1524809&end=1530809) | 暗夜白昼 | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 903K | 100%→10% | 纯裸吃 | 集结呐喊 | 无 | 903K |
+| [r03@1:56.0](https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=1617052&end=1623052) | 暗夜白昼 | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 903K | 100%→10% | 纯裸吃 | 集结呐喊 | 无 | 533K |
+| [r05@1:09.5](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=14485761&end=14491761) | Mjtwarrior | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 888K | 100%→10% | 纯裸吃 | 剑在人在/集结呐喊 | 无 | 366K |
+| [r04@1:32.7](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=20401678&end=20407678) | 自走土元素 | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 892K(吸43.2K) | 100%→11% | 纯裸吃 | 集结呐喊 | 无 | 90.7K |
+| [r01@1:55.0](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=9008250&end=9014250) | Rosebankk | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 887K(吸22.5K) | 100%→11% | 纯裸吃 | 集结呐喊 | 无 | 909K |
+| [r02@2:19.4](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=6772905&end=6778905) | Crimsfeel | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 843K(吸2.40K) | 100%→12% | 纯裸吃 | 全CD | 无 | 845K |
+| [r06@0:30.0](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=4483669&end=4489669) | Timeovo | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 886K(吸78.5K) | 100%→12% | 纯裸吃 | 集结呐喊 | 无 | 144K |
+| [r13@0:23.8](https://www.warcraftlogs.com/reports/MVHjbrKhkRTBxvgz#fight=8&view=events&start=5585857&end=5591857) | 超大毛雷饱饱 | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 878K(吸6.18K) | 100%→12% | 纯裸吃 | 剑在人在 | 无 | 189K |
+| [r13@3:50.2](https://www.warcraftlogs.com/reports/MVHjbrKhkRTBxvgz#fight=8&view=events&start=5792279&end=5798279) | 超大毛雷饱饱 | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 875K | 100%→12% | 纯裸吃 | 集结呐喊 | 无 | 139K |
+| [r04@0:46.6](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=20355584&end=20361584) | 自走土元素 | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 866K(吸63.3K) | 100%→13% | 纯裸吃 | 全CD | 无 | 376K |
+| [r04@3:28.1](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=20517060&end=20523060) | 自走土元素 | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 865K(吸64.0K) | 100%→13% | 纯裸吃 | 集结呐喊 | 无 | 512K |
+| [r03@1:10.0](https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=1570981&end=1576981) | 暗夜白昼 | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 863K | 100%→14% | 纯裸吃 | 集结呐喊 | 无 | 476K |
+| [r12@1:32.6](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=15913958&end=15919958) | 没事小红手丶 | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 856K(吸20.0K) | 100%→14% | 纯裸吃 | 集结呐喊 | 无 | 333K |
+| [r01@1:32.0](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=8985197&end=8991197) | Rosebankk | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 850K(吸23.4K) | 100%→15% | 纯裸吃 | 全CD | 无 | 814K |
+| [r12@3:51.1](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=16052449&end=16058449) | 没事小红手丶 | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 836K(吸40.0K) | 100%→16% | 纯裸吃 | 剑在人在 | 无 | 797K |
+| [r13@3:28.2](https://www.warcraftlogs.com/reports/MVHjbrKhkRTBxvgz#fight=8&view=events&start=5770283&end=5776283) | 超大毛雷饱饱 | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 832K(吸99.3K) | 100%→17% | 纯裸吃 | 集结呐喊 | 无 | 228K |
+| [r06@0:53.0](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=4506727&end=4512727) | Timeovo | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 833K(吸20.1K) | 100%→17% | 纯裸吃 | 集结呐喊 | 无 | 155K |
+| [r08@3:27.8](https://www.warcraftlogs.com/reports/rwyxM3Th9DFbqB8v#fight=17&view=events&start=6207672&end=6213672) | Engelwarrior | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 829K(吸22.4K) | 100%→17% | 纯裸吃 | 集结呐喊 | 无 | 175K |
+| [r02@0:24.0](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=6657492&end=6663492) | Crimsfeel | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 788K(吸57.2K) | 100%→17% | 纯裸吃 | 全CD | 无 | 130K |
+| [r11@1:09.7](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=14799274&end=14805274) | 不睡午觉 | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 826K(吸40.0K) | 100%→17% | 纯裸吃 | 剑在人在/集结呐喊 | 无 | 226K |
+| [r03@1:33.0](https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=1594026&end=1600026) | 暗夜白昼 | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 819K(吸90.2K) | 100%→18% | 纯裸吃 | 集结呐喊 | 无 | 593K |
+| [r08@3:04.7](https://www.warcraftlogs.com/reports/rwyxM3Th9DFbqB8v#fight=17&view=events&start=6184636&end=6190636) | Engelwarrior | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 814K | 100%→19% | 纯裸吃 | 集结呐喊 | 无 | 676K |
+| [r13@2:19.2](https://www.warcraftlogs.com/reports/MVHjbrKhkRTBxvgz#fight=8&view=events&start=5701255&end=5707255) | 超大毛雷饱饱 | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 812K(吸72.5K) | 100%→19% | 纯裸吃 | 集结呐喊 | 无 | 399K |
+| [r15@1:33.0](https://www.warcraftlogs.com/reports/nmjZHJXQPgzMYr2w#fight=12&view=events&start=8006549&end=8012549) | Grswarrior | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 810K(吸20.0K) | 100%→19% | 纯裸吃 | 剑在人在/集结呐喊 | 无 | 603K |
+| [r04@3:51.1](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=20540123&end=20546123) | 自走土元素 | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 809K(吸19.0K) | 100%→19% | 纯裸吃 | 集结呐喊 | 无 | 289K |
+| [r08@1:32.5](https://www.warcraftlogs.com/reports/rwyxM3Th9DFbqB8v#fight=17&view=events&start=6092406&end=6098406) | Engelwarrior | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 809K(吸43.0K) | 100%→19% | 纯裸吃 | 集结呐喊 | 无 | 401K |
+| [r14@0:46.9](https://www.warcraftlogs.com/reports/Xra2gck8z4dD1VvF#fight=1&view=events&start=11024655&end=11030655) | 鏖世美 | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 803K(吸39.7K) | 100%→19% | 纯裸吃 | 剑在人在 | 无 | 843K |
+| [r15@3:28.3](https://www.warcraftlogs.com/reports/nmjZHJXQPgzMYr2w#fight=12&view=events&start=8121800&end=8127800) | Grswarrior | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 808K(吸21.9K) | 100%→19% | 纯裸吃 | 全CD | 无 | 383K |
+| [r11@3:51.2](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=14960726&end=14966726) | 不睡午觉 | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 806K(吸60.0K) | 100%→19% | 纯裸吃 | 全CD | 无 | 535K |
+| [r11@0:46.6](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=14776188&end=14782188) | 不睡午觉 | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 799K(吸62.5K) | 100%→20% | 纯裸吃 | 剑在人在/集结呐喊 | 无 | 173K |
+| [r06@2:48.5](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=4622179&end=4628179) | Timeovo | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 801K(吸60.2K) | 100%→20% | 纯裸吃 | 集结呐喊 | 无 | 204K |
+| [r01@2:18.1](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=9031363&end=9037363) | Rosebankk | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 800K(吸18.8K) | 100%→20% | 纯裸吃 | 集结呐喊 | 无 | 779K |
+| [r06@1:39.2](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=4552932&end=4558932) | Timeovo | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 797K(吸60.2K) | 100%→20% | 纯裸吃 | 集结呐喊 | 无 | 858K |
+| [r10@3:28.5](https://www.warcraftlogs.com/reports/q6mAK3DwvBV2FtGT#fight=22&view=events&start=7308344&end=7314344) | Genjibb | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 869K(吸12.9K) | 100%→21% | 纯裸吃 | 全CD | 无 | 295K |
+| [r06@2:25.4](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=4599092&end=4605092) | Timeovo | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 792K(吸60.2K) | 100%→21% | 纯裸吃 | 集结呐喊 | 无 | 171K |
+| [r02@1:33.2](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=6726763&end=6732763) | Crimsfeel | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 747K(吸152K) | 100%→22% | 纯裸吃 | 剑在人在 | 无 | 239K |
+| [r11@3:28.1](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=14937664&end=14943664) | 不睡午觉 | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 781K(吸84.9K) | 100%→22% | 纯裸吃 | 全CD | 无 | 220K |
+| [r01@3:04.3](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=9077478&end=9083478) | Rosebankk | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 782K | 100%→22% | 纯裸吃 | 剑在人在/集结呐喊 | 无 | 381K |
+| [r04@2:18.9](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=20447859&end=20453859) | 自走土元素 | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 778K(吸105K) | 100%→22% | 纯裸吃 | 集结呐喊 | 无 | 718K |
+| [r09@3:04.2](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=5184061&end=5190061) | 一戰成名 | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 776K(吸42.9K) | 100%→22% | 纯裸吃 | 全CD | 无 | 196K |
+| [r10@2:42.4](https://www.warcraftlogs.com/reports/q6mAK3DwvBV2FtGT#fight=22&view=events&start=7262251&end=7268251) | Genjibb | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 848K(吸12.6K) | 100%→23% | 纯裸吃 | 剑在人在/集结呐喊 | 无 | 147K |
+| [r02@3:05.5](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=6819029&end=6825029) | Crimsfeel | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 733K(吸60.3K) | 100%→23% | 纯裸吃 | 全CD | 无 | 794K |
+| [r10@0:47.0](https://www.warcraftlogs.com/reports/q6mAK3DwvBV2FtGT#fight=22&view=events&start=7146856&end=7152856) | Genjibb | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 842K(吸12.0K) | 100%→23% | 纯裸吃 | 剑在人在 | 无 | 199K |
+| [r06@3:57.7](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=4691365&end=4697365) | Timeovo | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 768K(吸41.7K) | 100%→23% | 纯裸吃 | 集结呐喊 | 无 | 191K |
+| [r15@2:19.1](https://www.warcraftlogs.com/reports/nmjZHJXQPgzMYr2w#fight=12&view=events&start=8052640&end=8058640) | Grswarrior | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 765K(吸22.1K) | 100%→23% | 纯裸吃 | 剑在人在 | 无 | 526K |
+| [r06@1:16.2](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=4529842&end=4535842) | Timeovo | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 767K(吸85.8K) | 100%→24% | 纯裸吃 | 集结呐喊 | 无 | 335K |
+| [r14@3:28.3](https://www.warcraftlogs.com/reports/Xra2gck8z4dD1VvF#fight=1&view=events&start=11186091&end=11192091) | 鏖世美 | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 759K(吸81.3K) | 100%→24% | 纯裸吃 | 全CD | 无 | 349K |
+| [r10@1:56.3](https://www.warcraftlogs.com/reports/q6mAK3DwvBV2FtGT#fight=22&view=events&start=7216118&end=7222118) | Genjibb | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 832K(吸27.7K) | 100%→24% | 纯裸吃 | 集结呐喊 | 无 | 210K |
+| [r10@1:33.2](https://www.warcraftlogs.com/reports/q6mAK3DwvBV2FtGT#fight=22&view=events&start=7193050&end=7199050) | Genjibb | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 831K(吸28.6K) | 100%→24% | 纯裸吃 | 全CD | 无 | 264K |
+| [r02@1:10.2](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=6703691&end=6709691) | Crimsfeel | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 836K | 100%→25% | 集结呐喊 | 剑在人在 | 无 | 308K |
+| [r11@1:55.9](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=14845442&end=14851442) | 不睡午觉 | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 867K | 99%→25% | 集结呐喊 | 全CD | 无 | 240K |
+| [r06@2:02.3](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=4576007&end=4582007) | Timeovo | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 750K(吸60.2K) | 100%→25% | 纯裸吃 | 集结呐喊 | 无 | 420K |
+| [r02@2:42.4](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=6795971&end=6801971) | Crimsfeel | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 709K(吸175K) | 100%→26% | 纯裸吃 | 全CD | 无 | 574K |
+| [r13@1:09.9](https://www.warcraftlogs.com/reports/MVHjbrKhkRTBxvgz#fight=8&view=events&start=5632007&end=5638007) | 超大毛雷饱饱 | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 740K(吸80.1K) | 100%→26% | 纯裸吃 | 剑在人在/集结呐喊 | 无 | 295K |
+| [r09@1:08.9](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=5068735&end=5074735) | 一戰成名 | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 741K(吸40.0K) | 100%→26% | 纯裸吃 | 集结呐喊 | 无 | 165K |
+| [r02@1:56.3](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=6749844&end=6755844) | Crimsfeel | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 704K(吸96.4K) | 100%→26% | 纯裸吃 | 全CD | 无 | 394K |
+| [r05@0:23.4](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=14439626&end=14445626) | Mjtwarrior | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 730K(吸60.5K) | 100%→26% | 纯裸吃 | 剑在人在 | 无 | 391K |
+| [r08@0:46.4](https://www.warcraftlogs.com/reports/rwyxM3Th9DFbqB8v#fight=17&view=events&start=6046353&end=6052353) | Engelwarrior | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 736K(吸39.6K) | 100%→26% | 纯裸吃 | 全CD | 无 | 118K |
+| [r12@0:23.4](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=15844723&end=15850723) | 没事小红手丶 | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 728K(吸104K) | 100%→27% | 纯裸吃 | 集结呐喊 | 无 | 605K |
+| [r15@3:05.2](https://www.warcraftlogs.com/reports/nmjZHJXQPgzMYr2w#fight=12&view=events&start=8098758&end=8104758) | Grswarrior | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 728K(吸135K) | 100%→27% | 纯裸吃 | 全CD | 无 | 613K |
+| [r10@0:24.0](https://www.warcraftlogs.com/reports/q6mAK3DwvBV2FtGT#fight=22&view=events&start=7123796&end=7129796) | Genjibb | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 799K(吸12.6K) | 100%→27% | 纯裸吃 | 剑在人在 | 无 | 201K |
+| [r08@2:18.6](https://www.warcraftlogs.com/reports/rwyxM3Th9DFbqB8v#fight=17&view=events&start=6138545&end=6144545) | Engelwarrior | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 727K(吸82.5K) | 100%→27% | 纯裸吃 | 剑在人在/集结呐喊 | 无 | 809K |
+| [r14@3:05.2](https://www.warcraftlogs.com/reports/Xra2gck8z4dD1VvF#fight=1&view=events&start=11163000&end=11169000) | 鏖世美 | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 717K(吸123K) | 100%→28% | 纯裸吃 | 全CD | 无 | 580K |
+| [r10@1:10.1](https://www.warcraftlogs.com/reports/q6mAK3DwvBV2FtGT#fight=22&view=events&start=7169939&end=7175939) | Genjibb | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 791K(吸25.9K) | 100%→28% | 纯裸吃 | 全CD | 无 | 183K |
+| [r14@2:19.1](https://www.warcraftlogs.com/reports/Xra2gck8z4dD1VvF#fight=1&view=events&start=11116871&end=11122871) | 鏖世美 | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 710K(吸82.9K) | 100%→28% | 纯裸吃 | 全CD | 无 | 702K |
+| [r05@2:18.8](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=14555027&end=14561027) | Mjtwarrior | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 707K(吸34.9K) | 100%→29% | 纯裸吃 | 集结呐喊 | 无 | 644K |
+| [r07@3:51.2](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=4280214&end=4286214) | 小道老来俏 | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 715K | 100%→29% | 被动:法术反射 | 剑在人在 | 无 | 93.1K |
+| [r01@0:23.5](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=8916669&end=8922669) | Rosebankk | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 713K(吸112K) | 100%→29% | 纯裸吃 | 剑在人在 | 无 | 398K |
+| [r12@0:46.5](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=15867820&end=15873820) | 没事小红手丶 | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 711K(吸36.7K) | 100%→29% | 纯裸吃 | 集结呐喊 | 无 | 379K |
+| [r06@3:34.6](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=4668306&end=4674306) | Timeovo | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 712K(吸60.1K) | 100%→29% | 纯裸吃 | 集结呐喊 | 无 | 469K |
+| [r15@0:23.7](https://www.warcraftlogs.com/reports/nmjZHJXQPgzMYr2w#fight=12&view=events&start=7937277&end=7943277) | Grswarrior | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 708K(吸71.4K) | 100%→29% | 纯裸吃 | 剑在人在 | 无 | 726K |
+| [r04@1:09.6](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=20378636&end=20384636) | 自走土元素 | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 702K(吸178K) | 100%→30% | 纯裸吃 | 全CD | 无 | 579K |
+| [r15@0:46.8](https://www.warcraftlogs.com/reports/nmjZHJXQPgzMYr2w#fight=12&view=events&start=7960347&end=7966347) | Grswarrior | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 701K(吸37.7K) | 100%→30% | 纯裸吃 | 剑在人在/集结呐喊 | 无 | 365K |
+| [r05@1:32.7](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=14508877&end=14514877) | Mjtwarrior | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 691K(吸100K) | 100%→30% | 纯裸吃 | 集结呐喊 | 无 | 791K |
+| [r15@2:42.2](https://www.warcraftlogs.com/reports/nmjZHJXQPgzMYr2w#fight=12&view=events&start=8075734&end=8081734) | Grswarrior | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 693K(吸92.7K) | 100%→31% | 纯裸吃 | 剑在人在 | 无 | 190K |
+| [r03@2:19.2](https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=1640174&end=1646174) | 暗夜白昼 | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 690K | 100%→31% | 被动:法术反射 | 剑在人在/集结呐喊 | 无 | 690K |
+| [r05@3:05.0](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=14601198&end=14607198) | Mjtwarrior | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 681K(吸21.5K) | 100%→31% | 被动:法术反射 | 集结呐喊 | 无 | 397K |
+| [r09@1:32.0](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=5091813&end=5097813) | 一戰成名 | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 686K(吸42.2K) | 100%→31% | 纯裸吃 | 集结呐喊 | 无 | 728K |
+| [r12@2:41.8](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=15983192&end=15989192) | 没事小红手丶 | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 684K(吸60.0K) | 100%→32% | 纯裸吃 | 集结呐喊 | 无 | 140K |
+| [r09@0:23.5](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=5023351&end=5029351) | 一戰成名 | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 679K(吸57.2K) | 100%→32% | 纯裸吃 | 集结呐喊 | 无 | 143K |
+| [r14@2:42.2](https://www.warcraftlogs.com/reports/Xra2gck8z4dD1VvF#fight=1&view=events&start=11139950&end=11145950) | 鏖世美 | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 673K(吸162K) | 100%→32% | 纯裸吃 | 全CD | 无 | 778K |
+| [r07@0:23.4](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=4072461&end=4078461) | 小道老来俏 | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 678K | 100%→32% | 被动:法术反射 | 剑在人在 | 无 | 237K |
+| [r02@0:47.0](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=6680587&end=6686587) | Crimsfeel | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 644K(吸116K) | 100%→32% | 纯裸吃 | 集结呐喊 | 无 | 754K |
+| [r11@1:32.8](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=14822364&end=14828364) | 不睡午觉 | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 673K(吸203K) | 100%→33% | 纯裸吃 | 集结呐喊 | 无 | 320K |
+| [r04@3:05.0](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=20493997&end=20499997) | 自走土元素 | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 673K(吸201K) | 100%→33% | 纯裸吃 | 集结呐喊 | 无 | 306K |
+| [r15@3:51.3](https://www.warcraftlogs.com/reports/nmjZHJXQPgzMYr2w#fight=12&view=events&start=8144873&end=8150873) | Grswarrior | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 665K(吸122K) | 100%→34% | 纯裸吃 | 全CD | 无 | 291K |
+| [r05@3:28.1](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=14624282&end=14630282) | Mjtwarrior | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 653K(吸17.0K) | 100%→34% | 被动:法术反射 | 剑在人在 | 无 | 85.8K |
+| [r09@3:26.9](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=5206688&end=5212688) | 一戰成名 | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 658K(吸78.9K) | 100%→34% | 纯裸吃 | 全CD | 无 | 172K |
+| [r03@3:05.3](https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=1686288&end=1692288) | 暗夜白昼 | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 657K(吸20.0K) | 100%→34% | 被动:法术反射 | 集结呐喊 | 无 | 309K |
+| [r08@2:41.7](https://www.warcraftlogs.com/reports/rwyxM3Th9DFbqB8v#fight=17&view=events&start=6161580&end=6167580) | Engelwarrior | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 652K(吸76.7K) | 100%→35% | 纯裸吃 | 集结呐喊 | 无 | 642K |
+| [r01@3:26.9](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=9100109&end=9106109) | Rosebankk | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 764K(吸18.4K) | 100%→35% | 集结呐喊 | 剑在人在 | 无 | 149K |
+| [r07@1:09.7](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=4118679&end=4124679) | 小道老来俏 | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 652K(吸22.2K) | 100%→35% | 被动:法术反射 | 剑在人在/集结呐喊 | 无 | 158K |
+| [r04@1:55.8](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=20424781&end=20430781) | 自走土元素 | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 647K(吸186K) | 100%→35% | 纯裸吃 | 集结呐喊 | 无 | 638K |
+| [r07@3:05.1](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=4234098&end=4240098) | 小道老来俏 | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 647K | 100%→35% | 被动:法术反射 | 全CD | 无 | 82.2K |
+| [r08@1:55.6](https://www.warcraftlogs.com/reports/rwyxM3Th9DFbqB8v#fight=17&view=events&start=6115466&end=6121466) | Engelwarrior | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 644K(吸213K) | 100%→36% | 纯裸吃 | 集结呐喊 | 无 | 372K |
+| [r09@1:55.1](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=5114933&end=5120933) | 一戰成名 | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 643K(吸184K) | 100%→36% | 纯裸吃 | 集结呐喊 | 无 | 248K |
+| [r11@2:42.0](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=14891547&end=14897547) | 不睡午觉 | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 641K(吸143K) | 100%→36% | 纯裸吃 | 全CD | 无 | 260K |
+| [r07@1:55.9](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=4164872&end=4170872) | 小道老来俏 | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 642K(吸71.8K) | 100%→36% | 被动:法术反射 | 集结呐喊 | 无 | 195K |
+| [r10@2:19.4](https://www.warcraftlogs.com/reports/q6mAK3DwvBV2FtGT#fight=22&view=events&start=7239210&end=7245210) | Genjibb | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 700K(吸26.4K) | 100%→36% | 纯裸吃 | 集结呐喊 | 无 | 128K |
+| [r15@1:56.1](https://www.warcraftlogs.com/reports/nmjZHJXQPgzMYr2w#fight=12&view=events&start=8029593&end=8035593) | Grswarrior | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 743K(吸39.2K) | 100%→37% | 集结呐喊 | 剑在人在 | 无 | 586K |
+| [r11@2:18.9](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=14868516&end=14874516) | 不睡午觉 | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 631K(吸75.7K) | 100%→37% | 纯裸吃 | 全CD | 无 | 242K |
+| [r14@1:33.0](https://www.warcraftlogs.com/reports/Xra2gck8z4dD1VvF#fight=1&view=events&start=11070753&end=11076753) | 鏖世美 | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 730K(吸114K) | 100%→37% | 集结呐喊 | 剑在人在 | 无 | 356K |
+| [r14@1:56.0](https://www.warcraftlogs.com/reports/Xra2gck8z4dD1VvF#fight=1&view=events&start=11093789&end=11099789) | 鏖世美 | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 616K(吸219K) | 100%→38% | 纯裸吃 | 剑在人在 | 无 | 663K |
+| [r03@3:28.3](https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=1709321&end=1715321) | 暗夜白昼 | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 618K | 100%→38% | 被动:法术反射 | 集结呐喊 | 无 | 530K |
+| [r05@1:55.7](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=14531966&end=14537966) | Mjtwarrior | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 611K(吸180K) | 100%→38% | 被动:防御姿态 | 集结呐喊 | 无 | 607K |
+| [r09@0:45.9](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=5045685&end=5051685) | 一戰成名 | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 615K(吸246K) | 100%→38% | 纯裸吃 | 集结呐喊 | 无 | 394K |
+| [r12@1:55.7](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=15937033&end=15943033) | 没事小红手丶 | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 615K(吸220K) | 100%→39% | 纯裸吃 | 剑在人在/集结呐喊 | 无 | 836K |
+| [r12@3:28.0](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=16029357&end=16035357) | 没事小红手丶 | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 613K(吸178K) | 100%→39% | 纯裸吃 | 全CD | 无 | 257K |
+| [r06@3:11.5](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=4645227&end=4651227) | Timeovo | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 613K(吸83.2K) | 100%→39% | 纯裸吃 | 集结呐喊 | 无 | 268K |
+| [r03@2:42.2](https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=1663204&end=1669204) | 暗夜白昼 | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 611K(吸42.5K) | 100%→39% | 被动:法术反射 | 剑在人在/集结呐喊 | 无 | 336K |
+| [r12@2:18.7](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=15960116&end=15966116) | 没事小红手丶 | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 606K(吸142K) | 100%→39% | 纯裸吃 | 集结呐喊 | 无 | 677K |
+| [r12@1:09.5](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=15890891&end=15896891) | 没事小红手丶 | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 603K(吸111K) | 100%→40% | 纯裸吃 | 集结呐喊 | 无 | 691K |
+| [r04@0:23.5](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=20332477&end=20338477) | 自走土元素 | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 599K(吸192K) | 100%→40% | 纯裸吃 | 剑在人在 | 无 | 243K |
+| [r11@0:23.5](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=14753099&end=14759099) | 不睡午觉 | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 598K(吸226K) | 100%→40% | 纯裸吃 | 剑在人在/集结呐喊 | 无 | 320K |
+| [r10@3:05.5](https://www.warcraftlogs.com/reports/q6mAK3DwvBV2FtGT#fight=22&view=events&start=7285301&end=7291301) | Genjibb | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 764K(吸29.1K) | 100%→41% | 集结呐喊 | 全CD | 无 | 229K |
+| [r09@2:18.2](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=5137980&end=5143980) | 一戰成名 | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 587K(吸206K) | 100%→41% | 纯裸吃 | 集结呐喊 | 无 | 290K |
+| [r09@2:41.2](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=5161019&end=5167019) | 一戰成名 | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 676K(吸41.8K) | 100%→42% | 集结呐喊 | 全CD | 无 | 167K |
+| [r07@3:28.1](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=4257147&end=4263147) | 小道老来俏 | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 575K(吸139K) | 100%→43% | 被动:法术反射 | 全CD | 无 | 199K |
+| [r05@2:41.9](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=14578092&end=14584092) | Mjtwarrior | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 552K(吸85.0K) | 100%→44% | 被动:法术反射 | 集结呐喊 | 无 | 561K |
+| [r08@0:23.4](https://www.warcraftlogs.com/reports/rwyxM3Th9DFbqB8v#fight=17&view=events&start=6023318&end=6029318) | Engelwarrior | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 536K(吸281K) | 100%→46% | 纯裸吃 | 全CD | 无 | 653K |
+| [r07@2:18.9](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=4187952&end=4193952) | 小道老来俏 | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 521K(吸158K) | 100%→48% | 被动:法术反射 | 全CD | 无 | 254K |
+| [r11@3:05.1](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=14914623&end=14920623) | 不睡午觉 | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 499K(吸235K) | 100%→50% | 纯裸吃 | 全CD | 无 | 371K |
+| [r07@1:32.8](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=4141791&end=4147791) | 小道老来俏 | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 497K(吸153K) | 100%→50% | 被动:法术反射 | 剑在人在/集结呐喊 | 无 | 602K |
+| [r12@3:04.9](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=16006276&end=16012276) | 没事小红手丶 | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 577K(吸211K) | 100%→51% | 集结呐喊 | 全CD | 无 | 724K |
+| [r08@1:09.5](https://www.warcraftlogs.com/reports/rwyxM3Th9DFbqB8v#fight=17&view=events&start=6069387&end=6075387) | Engelwarrior | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 493K(吸276K) | 100%→51% | 纯裸吃 | 集结呐喊 | 无 | 344K |
+| [r15@1:09.9](https://www.warcraftlogs.com/reports/nmjZHJXQPgzMYr2w#fight=12&view=events&start=7983432&end=7989432) | Grswarrior | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 488K(吸259K) | 100%→51% | 纯裸吃 | 剑在人在/集结呐喊 | 无 | 721K |
+| [r14@3:51.4](https://www.warcraftlogs.com/reports/Xra2gck8z4dD1VvF#fight=1&view=events&start=11209166&end=11215166) | 鏖世美 | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 473K(吸255K) | 100%→52% | 纯裸吃 | 剑在人在 | 无 | 346K |
+| [r14@0:23.8](https://www.warcraftlogs.com/reports/Xra2gck8z4dD1VvF#fight=1&view=events&start=11001590&end=11007590) | 鏖世美 | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 382K(吸297K) | 100%→62% | 纯裸吃 | 剑在人在 | 无 | 592K |
+| [r14@1:09.9](https://www.warcraftlogs.com/reports/Xra2gck8z4dD1VvF#fight=1&view=events&start=11047703&end=11053703) | 鏖世美 | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 371K(吸350K) | 100%→63% | 纯裸吃 | 剑在人在/集结呐喊 | 无 | 491K |
+| [r07@2:42.0](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=4211008&end=4217008) | 小道老来俏 | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 359K(吸359K) | 100%→64% | 被动:法术反射 | 全CD | 无 | 462K |
+| [r03@0:46.9](https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=1547893&end=1553893) | 暗夜白昼 | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 357K(吸460K) | 100%→64% | 纯裸吃 | 集结呐喊 | 无 | 537K |
+| [r07@0:46.6](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=4095576&end=4101576) | 小道老来俏 | [小怪:加瓦兹特] 诱导 | hit | 5/0 | 355K(吸355K) | 100%→65% | 被动:法术反射 | 剑在人在/集结呐喊 | 无 | 394K |
+— WCL API (v1)：实时请求 0 次，缓存命中 196 次

@@ -62,7 +62,7 @@ EXTERNAL_DEF_BUFF_IDS: Dict[int, str] = {
     204018: "破咒祝福",
 }
 # 仅当施放者不是本人时才算“外部”的技能 ID（避免与本人自施放重复计）
-EXTERNAL_ONLY_IF_OTHER_SOURCE = {6940, 1022, 204018}
+EXTERNAL_ONLY_IF_OTHER_SOURCE = {6940, 1022, 204018, 97462, 97463}
 
 # WCL hitType 中表示完全免疫 / 抵抗 / 躲闪 / 招架 / 未命中的值
 IMMUNE_HIT_TYPES = {7, 8, 9, 10, 11, 14, 15, 16, 17}
@@ -79,7 +79,7 @@ class SkillDef:
     buff: List[int] = field(default_factory=list)
     dur_ms: float = 8000.0
     cd_ms: float = 60000.0
-    tier: str = "normal"  # normal / major / utility
+    tier: str = "normal"  # normal / major / cover（只算承伤覆盖，不进就绪分母）/ utility
     cleanse_immune: bool = False
     blocked_by_debuff: List[int] = field(default_factory=list)
 
@@ -1692,7 +1692,7 @@ def format_one_screen(
     out.append("\n## ② 手牌预算账")
     for sk in defs:
         st = cd_stats[sk.cast]
-        tier_tag = "常规" if sk.tier == "normal" else "大牌"
+        tier_tag = {"normal": "常规", "cover": "覆盖"}.get(sk.tier, "大牌")
         zero_tag = " 【全本0次主动施放，已从分母排除（被动盾归入其他覆盖）】" if st["total_dungeon_casts"] == 0 else ""
         out.append(
             f"- **{sk.name}**（{tier_tag}）：实际CD {st['cd_note']} | "
@@ -1709,7 +1709,8 @@ def format_one_screen(
     out.append(
         f"- 分母口径：常规减伤 = `{'、'.join(s.name for s in active_norm) or '无'}`；"
         f"大牌免疫 = `{'、'.join(s.name for s in active_maj) or '无'}`"
-        + (f"（全本 0 次主动施放已排除：{'、'.join(s.name for s in zero_cast_defs)}）" if zero_cast_defs else "")
+        + (f"（全本 0 次主动施放已排除：{'、'.join(s.name for s in zero_cast_defs if s.tier != 'cover')}）" if any(s.tier != 'cover' for s in zero_cast_defs) else "")
+        + (f"（仅计承伤覆盖、不计就绪分母：{'、'.join(s.name for s in zero_cast_defs if s.tier == 'cover')}）" if any(s.tier == 'cover' for s in zero_cast_defs) else "")
     )
 
     # ---- ③ 正例 vs 反例对照 ----
@@ -1854,7 +1855,7 @@ def run_boss_load(
     # 按全本 0 次主动施放过滤（避免简单 Boss 没人交牌被误踢出分母）；被过滤项转入 passive_defs 隔离被动盾
     active_norm = [s for s in defs if s.tier == "normal" and cd_stats[s.cast]["total_dungeon_casts"] > 0]
     active_maj = [s for s in defs if s.tier == "major" and cd_stats[s.cast]["total_dungeon_casts"] > 0]
-    zero_cast_defs = [s for s in defs if cd_stats[s.cast]["total_dungeon_casts"] == 0]
+    zero_cast_defs = [s for s in defs if s.tier == "cover" or cd_stats[s.cast]["total_dungeon_casts"] == 0]
 
     metas, waves = build_enemy_waves(packs, active_norm, active_maj, zero_cast_defs, eff_cd, hp_is_post)
     return (
@@ -2335,7 +2336,7 @@ def run_trash_load(
 
     active_norm = [s for s in defs if s.tier == "normal" and cd_stats[s.cast]["total_dungeon_casts"] > 0]
     active_maj = [s for s in defs if s.tier == "major" and cd_stats[s.cast]["total_dungeon_casts"] > 0]
-    zero_cast_defs = [s for s in defs if cd_stats[s.cast]["total_dungeon_casts"] == 0]
+    zero_cast_defs = [s for s in defs if s.tier == "cover" or cd_stats[s.cast]["total_dungeon_casts"] == 0]
 
     metas, waves = build_trash_waves(packs, active_norm, active_maj, zero_cast_defs, eff_cd, hp_is_post)
     return (
@@ -2444,7 +2445,7 @@ def format_trash_screen(
     out.append("\n## ② 小怪手牌与控断预算账")
     for sk in defs:
         st = cd_stats[sk.cast]
-        tier_tag = "常规" if sk.tier == "normal" else "大牌"
+        tier_tag = {"normal": "常规", "cover": "覆盖"}.get(sk.tier, "大牌")
         zero_tag = " 【全本0次主动施放，已排除分母（被动盾归入其他覆盖）】" if st["total_dungeon_casts"] == 0 else ""
         out.append(
             f"- **{sk.name}**（{tier_tag}）：实际CD {st['cd_note']} | "

@@ -1,0 +1,43 @@
+$ python3 guides/tools/diag.py inspect --runs guides/v3/sethraliss/drafts/warrior-arms/runs.json --class guides/tools/classes/warrior-arms.json --boss 2 --ability 264206 --limit 100
+# 双向反查明细（Boss 2）：264206（共 31 条，按最低剩血升序）
+- **全量统计**：命中 1 / 免疫 0 / 未中 30
+| 覆盖分组(仅命中) | 条数 | 死亡 | 剩血<20% | 起手≥80% | 有牌就绪 | 最低/中位剩血 |
+|---|---|---|---|---|---|---|
+| 纯裸吃 | 1 | 1 | 1 | 0 | 1 | 0% / 0% |
+- **纯裸吃最危 Top 3**：[r09@2:43.6](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=4702578&end=4708578) 72%→0%(死) 723K [纯裸吃 | 就绪:剑在人在/集结呐喊]
+
+## 逐条明细
+| 样本@时间 | 玩家 | 技能键 | 状态 | 队中/deb | 伤害 | 起手→剩血 | 减伤/其他覆盖 | 就绪牌(*大牌) | ±2s叠伤 | 窗内抬血 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| [r09@2:43.6](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=4702578&end=4708578) | 一戰成名 | 钻地 | hit(死) | 2/1 | 723K | 72%→0% | 纯裸吃 | 剑在人在/集结呐喊 | 203K(钻地之震) | 17.5K |
+| [r01@0:52.0](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=8511064&end=8517064) | Rosebankk | 钻地 | dodged | 0/0 | 0 | —→— | 纯裸吃 | 全CD | 无 | — |
+| [r01@2:32.5](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=8611554&end=8617554) | Rosebankk | 钻地 | dodged | 0/0 | 0 | —→— | 纯裸吃 | 剑在人在/集结呐喊 | 无 | — |
+| [r02@0:52.0](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=6264962&end=6270962) | Crimsfeel | 钻地 | dodged | 0/0 | 0 | —→— | 纯裸吃 | 集结呐喊 | 无 | — |
+| [r02@2:31.3](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=6364212&end=6370212) | Crimsfeel | 钻地 | dodged | 0/0 | 0 | —→— | 纯裸吃 | 剑在人在/集结呐喊 | 无 | — |
+| [r03@0:52.0](https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=1124441&end=1130441) | 暗夜白昼 | 钻地 | dodged | 0/0 | 0 | —→— | 纯裸吃 | 全CD | 无 | — |
+| [r03@2:36.6](https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=1228993&end=1234993) | 暗夜白昼 | 钻地 | dodged | 0/0 | 0 | —→— | 纯裸吃 | 剑在人在/集结呐喊 | 无 | — |
+| [r04@0:52.0](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=19933292&end=19939292) | 自走土元素 | 钻地 | dodged | 0/0 | 0 | —→— | 纯裸吃 | 集结呐喊 | 无 | — |
+| [r04@2:29.1](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=20030340&end=20036340) | 自走土元素 | 钻地 | dodged | 0/0 | 0 | —→— | 纯裸吃 | 集结呐喊 | 无 | — |
+| [r05@0:52.0](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=14016274&end=14022274) | Mjtwarrior | 钻地 | dodged | 0/0 | 0 | —→— | 纯裸吃 | 集结呐喊 | 无 | — |
+| [r05@2:33.0](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=14117255&end=14123255) | Mjtwarrior | 钻地 | dodged | 0/0 | 0 | —→— | 纯裸吃 | 集结呐喊 | 无 | — |
+| [r05@4:10.1](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=14214328&end=14220328) | Mjtwarrior | 钻地 | dodged | 0/0 | 0 | —→— | 纯裸吃 | 剑在人在/集结呐喊 | 无 | — |
+| [r06@0:52.0](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=4061976&end=4067976) | Timeovo | 钻地 | dodged | 0/0 | 0 | —→— | 纯裸吃 | 剑在人在/集结呐喊 | 无 | — |
+| [r06@2:29.4](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=4159350&end=4165350) | Timeovo | 钻地 | dodged | 0/0 | 0 | —→— | 纯裸吃 | 剑在人在/集结呐喊 | 无 | — |
+| [r07@0:52.0](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=3662616&end=3668616) | 小道老来俏 | 钻地 | dodged | 0/0 | 0 | —→— | 纯裸吃 | 集结呐喊 | 无 | — |
+| [r07@2:30.1](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=3760660&end=3766660) | 小道老来俏 | 钻地 | dodged | 0/0 | 0 | —→— | 纯裸吃 | 剑在人在/集结呐喊 | 无 | — |
+| [r08@0:52.0](https://www.warcraftlogs.com/reports/rwyxM3Th9DFbqB8v#fight=17&view=events&start=5620402&end=5626402) | Engelwarrior | 钻地 | dodged | 0/0 | 0 | —→— | 纯裸吃 | 集结呐喊 | 无 | — |
+| [r08@2:35.0](https://www.warcraftlogs.com/reports/rwyxM3Th9DFbqB8v#fight=17&view=events&start=5723387&end=5729387) | Engelwarrior | 钻地 | dodged | 0/0 | 0 | —→— | 纯裸吃 | 剑在人在/集结呐喊 | 无 | — |
+| [r09@0:52.0](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=4591031&end=4597031) | 一戰成名 | 钻地 | dodged | 0/0 | 0 | —→— | 纯裸吃 | 集结呐喊 | 无 | — |
+| [r10@0:52.0](https://www.warcraftlogs.com/reports/q6mAK3DwvBV2FtGT#fight=22&view=events&start=6687190&end=6693190) | Genjibb | 钻地 | dodged | 0/0 | 0 | —→— | 纯裸吃 | 剑在人在/集结呐喊 | 无 | — |
+| [r10@2:38.8](https://www.warcraftlogs.com/reports/q6mAK3DwvBV2FtGT#fight=22&view=events&start=6794022&end=6800022) | Genjibb | 钻地 | dodged | 0/0 | 0 | —→— | 纯裸吃 | 集结呐喊 | 无 | — |
+| [r11@0:52.0](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=14345077&end=14351077) | 不睡午觉 | 钻地 | dodged | 0/0 | 0 | —→— | 纯裸吃 | 全CD | 无 | — |
+| [r11@2:34.6](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=14447685&end=14453685) | 不睡午觉 | 钻地 | dodged | 0/0 | 0 | —→— | 纯裸吃 | 集结呐喊 | 无 | — |
+| [r12@0:52.0](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=15433372&end=15439372) | 没事小红手丶 | 钻地 | dodged | 0/0 | 0 | —→— | 纯裸吃 | 剑在人在 | 无 | — |
+| [r12@2:35.0](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=15536404&end=15542404) | 没事小红手丶 | 钻地 | dodged | 0/0 | 0 | —→— | 纯裸吃 | 全CD | 无 | — |
+| [r13@0:52.0](https://www.warcraftlogs.com/reports/MVHjbrKhkRTBxvgz#fight=8&view=events&start=5198158&end=5204158) | 超大毛雷饱饱 | 钻地 | dodged | 0/0 | 0 | —→— | 纯裸吃 | 集结呐喊 | 无 | — |
+| [r13@2:27.3](https://www.warcraftlogs.com/reports/MVHjbrKhkRTBxvgz#fight=8&view=events&start=5293491&end=5299491) | 超大毛雷饱饱 | 钻地 | dodged | 1/0 | 0 | —→— | 纯裸吃 | 剑在人在/集结呐喊 | 无 | — |
+| [r14@0:52.0](https://www.warcraftlogs.com/reports/Xra2gck8z4dD1VvF#fight=1&view=events&start=10592864&end=10598864) | 鏖世美 | 钻地 | dodged | 0/0 | 0 | —→— | 纯裸吃 | 集结呐喊 | 无 | — |
+| [r14@2:31.9](https://www.warcraftlogs.com/reports/Xra2gck8z4dD1VvF#fight=1&view=events&start=10692779&end=10698779) | 鏖世美 | 钻地 | dodged | 0/0 | 0 | —→— | 纯裸吃 | 剑在人在/集结呐喊 | 无 | — |
+| [r15@0:52.0](https://www.warcraftlogs.com/reports/nmjZHJXQPgzMYr2w#fight=12&view=events&start=7505382&end=7511382) | Grswarrior | 钻地 | dodged | 0/0 | 0 | —→— | 纯裸吃 | 集结呐喊 | 无 | — |
+| [r15@2:31.8](https://www.warcraftlogs.com/reports/nmjZHJXQPgzMYr2w#fight=12&view=events&start=7605097&end=7611097) | Grswarrior | 钻地 | dodged | 0/0 | 0 | —→— | 纯裸吃 | 剑在人在/集结呐喊 | 无 | — |
+— WCL API (v1)：实时请求 0 次，缓存命中 196 次

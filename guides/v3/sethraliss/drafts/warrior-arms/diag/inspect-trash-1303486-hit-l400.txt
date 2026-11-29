@@ -1,0 +1,97 @@
+$ python3 guides/tools/diag.py inspect --runs guides/v3/sethraliss/drafts/warrior-arms/runs.json --class guides/tools/classes/warrior-arms.json --trash --ability 1303486 --only-hit --limit 400
+# 双向反查明细（全本小怪）：1303486（共 82 条，按最低剩血升序）
+- **全量统计**：命中 82 / 免疫 0 / 未中 0
+| 覆盖分组(仅命中) | 条数 | 死亡 | 剩血<20% | 起手≥80% | 有牌就绪 | 最低/中位剩血 |
+|---|---|---|---|---|---|---|
+| 纯裸吃 | 5 | 0 | 0 | 5 | 4 | 24% / 32% |
+| 有主动减伤 | 22 | 0 | 2 | 20 | 4 | 10% / 52% |
+| 仅被动或外减 | 55 | 0 | 1 | 55 | 35 | 13% / 41% |
+- **纯裸吃最危 Top 3**：[r12@26:11.4](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=16234313&end=16240313) 100%→24% 2.46M [纯裸吃 | 就绪:剑在人在] ；[r05@25:12.6](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=14756126&end=14762126) 100%→25% 2.71M [纯裸吃 | 就绪:剑在人在] ；[r06@23:55.2](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=4739622&end=4745622) 100%→32% 2.17M [纯裸吃 | 就绪:剑在人在/集结呐喊]
+- **非裸吃最危 Top 2（反例核查）**：[r07@25:12.8](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=4391308&end=4397308) 61%→10% 680K [集结呐喊+被动:防御姿态 | 就绪:全CD] ；[r09@24:28.2](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=5299084&end=5305084) 58%→12% 1.90M [剑在人在+被动:法术反射 | 就绪:全CD]
+
+## 逐条明细
+| 样本@时间 | 玩家 | 技能键 | 状态 | 队中/deb | 伤害 | 起手→剩血 | 减伤/其他覆盖 | 就绪牌(*大牌) | ±2s叠伤 | 窗内抬血 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| [r07@25:12.8](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=4391308&end=4397308) | 小道老来俏 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 680K(吸112K) | 61%→10% | 集结呐喊+被动:防御姿态 | 全CD | 无 | — |
+| [r09@24:28.2](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=5299084&end=5305084) | 一戰成名 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 1.90M(吸45.5K) | 58%→12% | 剑在人在+被动:法术反射 | 全CD | 无 | — |
+| [r01@25:15.4](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=9264585&end=9270585) | Rosebankk | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.08M(吸305K) | 100%→13% | 被动:法术反射 | 全CD | 无 | — |
+| [r02@26:00.4](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=7042253&end=7048253) | Crimsfeel | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.56M(吸27.2K) | 100%→22% | 被动:法术反射 | 集结呐喊 | 无 | — |
+| [r11@25:05.8](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=15056772&end=15062772) | 不睡午觉 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 1.95M(吸72.3K) | 100%→23% | 剑在人在+被动:法术反射 | 全CD | 无 | — |
+| [r15@26:38.6](https://www.warcraftlogs.com/reports/nmjZHJXQPgzMYr2w#fight=12&view=events&start=8315410&end=8321410) | Grswarrior | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.44M(吸21.8K) | 100%→24% | 被动:法术反射 | 全CD | 无 | — |
+| [r07@24:09.6](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=4328129&end=4334129) | 小道老来俏 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.20M(吸62.3K) | 100%→24% | 被动:法术反射 | 剑在人在 | 无 | — |
+| [r07@25:03.1](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=4381589&end=4387589) | 小道老来俏 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.44M(吸17.8K) | 100%→24% | 集结呐喊+被动:法术反射+被动:防御姿态 | 全CD | 无 | — |
+| [r12@25:43.5](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=16206385&end=16212385) | 没事小红手丶 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.21M(吸94.9K) | 100%→24% | 集结呐喊+被动:法术反射 | 全CD | 无 | — |
+| [r12@26:11.4](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=16234313&end=16240313) | 没事小红手丶 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.46M(吸76.9K) | 100%→24% | 纯裸吃 | 剑在人在 | 无 | — |
+| [r05@25:41.7](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=14785273&end=14791273) | Mjtwarrior | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.37M(吸95.8K) | 100%→25% | 被动:法术反射 | 全CD | 无 | — |
+| [r05@25:12.6](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=14756126&end=14762126) | Mjtwarrior | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.71M(吸80.5K) | 100%→25% | 纯裸吃 | 剑在人在 | 无 | — |
+| [r15@25:13.6](https://www.warcraftlogs.com/reports/nmjZHJXQPgzMYr2w#fight=12&view=events&start=8230395&end=8236395) | Grswarrior | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 1.85M(吸463K) | 100%→28% | 被动:法术反射 | 剑在人在/集结呐喊 | 无 | — |
+| [r02@24:14.3](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=6936149&end=6942149) | Crimsfeel | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.15M(吸48.7K) | 100%→29% | 被动:法术反射 | 集结呐喊 | 无 | — |
+| [r10@25:17.7](https://www.warcraftlogs.com/reports/q6mAK3DwvBV2FtGT#fight=22&view=events&start=7435053&end=7441053) | Genjibb | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 1.75M(吸89.0K) | 100%→31% | 被动:法术反射+外减:反魔法领域+外减:灵魂链接 | 全CD | 无 | — |
+| [r04@25:07.8](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=20696008&end=20702008) | 自走土元素 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 1.94M(吸445K) | 100%→32% | 被动:法术反射 | 剑在人在/集结呐喊 | 无 | — |
+| [r02@24:41.1](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=6962872&end=6968872) | Crimsfeel | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.27M(吸65.1K) | 100%→32% | 被动:法术反射 | 剑在人在/集结呐喊 | 无 | — |
+| [r06@23:55.2](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=4739622&end=4745622) | Timeovo | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.17M(吸110K) | 100%→32% | 纯裸吃 | 剑在人在/集结呐喊 | 无 | — |
+| [r04@23:53.4](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=20621605&end=20627605) | 自走土元素 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 1.97M(吸464K) | 100%→33% | 被动:法术反射 | 剑在人在/集结呐喊 | 无 | — |
+| [r01@24:08.2](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=9197429&end=9203429) | Rosebankk | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.39M(吸39.9K) | 100%→33% | 纯裸吃 | 全CD | 无 | — |
+| [r06@24:23.1](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=4767519&end=4773519) | Timeovo | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.15M(吸93.2K) | 100%→34% | 被动:法术反射 | 剑在人在/集结呐喊 | 无 | — |
+| [r02@26:27.2](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=7068990&end=7074990) | Crimsfeel | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.34M(吸19.2K) | 100%→35% | 被动:法术反射 | 集结呐喊 | 无 | — |
+| [r15@26:11.9](https://www.warcraftlogs.com/reports/nmjZHJXQPgzMYr2w#fight=12&view=events&start=8288707&end=8294707) | Grswarrior | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.16M(吸54.4K) | 100%→35% | 被动:法术反射 | 全CD | 无 | — |
+| [r13@25:15.1](https://www.warcraftlogs.com/reports/MVHjbrKhkRTBxvgz#fight=8&view=events&start=5946633&end=5952633) | 超大毛雷饱饱 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.26M(吸239K) | 100%→35% | 被动:法术反射 | 集结呐喊 | 无 | — |
+| [r08@24:12.9](https://www.warcraftlogs.com/reports/rwyxM3Th9DFbqB8v#fight=17&view=events&start=6319362&end=6325362) | Engelwarrior | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.28M(吸98.4K) | 98%→35% | 被动:法术反射 | 剑在人在 | 无 | — |
+| [r07@25:42.0](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=4420502&end=4426502) | 小道老来俏 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.25M(吸58.5K) | 100%→37% | 被动:法术反射 | 全CD | 无 | — |
+| [r08@25:37.0](https://www.warcraftlogs.com/reports/rwyxM3Th9DFbqB8v#fight=17&view=events&start=6403552&end=6409552) | Engelwarrior | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.18M(吸422K) | 100%→37% | 被动:法术反射 | 全CD | 无 | — |
+| [r02@25:32.5](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=7014298&end=7020298) | Crimsfeel | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.28M(吸39.4K) | 100%→38% | 被动:法术反射 | 集结呐喊 | 无 | — |
+| [r15@25:41.5](https://www.warcraftlogs.com/reports/nmjZHJXQPgzMYr2w#fight=12&view=events&start=8258312&end=8264312) | Grswarrior | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 905K(吸43.2K) | 100%→38% | 剑在人在+集结呐喊+被动:法术反射 | 全CD | 无 | — |
+| [r11@26:13.8](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=15124788&end=15130788) | 不睡午觉 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.30M(吸102K) | 100%→39% | 被动:法术反射 | 全CD | 无 | — |
+| [r13@25:43.0](https://www.warcraftlogs.com/reports/MVHjbrKhkRTBxvgz#fight=8&view=events&start=5974530&end=5980530) | 超大毛雷饱饱 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.02M(吸430K) | 100%→39% | 被动:法术反射 | 剑在人在/集结呐喊 | 无 | — |
+| [r05@26:41.2](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=14844743&end=14850743) | Mjtwarrior | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.45M(吸221K) | 100%→39% | 被动:法术反射 | 集结呐喊 | 无 | — |
+| [r07@26:11.1](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=4449654&end=4455654) | 小道老来俏 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.21M(吸57.8K) | 100%→40% | 被动:法术反射 | 全CD | 无 | — |
+| [r03@23:41.0](https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=1785101&end=1791101) | 暗夜白昼 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.42M(吸94.1K) | 100%→41% | 被动:法术反射 | 剑在人在 | 无 | — |
+| [r13@24:47.2](https://www.warcraftlogs.com/reports/MVHjbrKhkRTBxvgz#fight=8&view=events&start=5918716&end=5924716) | 超大毛雷饱饱 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.27M(吸53.0K) | 100%→41% | 被动:法术反射 | 集结呐喊 | 无 | — |
+| [r05@24:34.4](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=14717951&end=14723951) | Mjtwarrior | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.21M(吸428K) | 100%→41% | 被动:法术反射 | 全CD | 无 | — |
+| [r04@23:25.5](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=20593677&end=20599677) | 自走土元素 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 1.80M(吸385K) | 100%→41% | 被动:法术反射 | 剑在人在/集结呐喊 | 无 | — |
+| [r04@24:38.7](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=20666903&end=20672903) | 自走土元素 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.47M(吸38.3K) | 100%→41% | 被动:法术反射 | 剑在人在/集结呐喊 | 无 | — |
+| [r03@24:09.6](https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=1813784&end=1819784) | 暗夜白昼 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.09M(吸259K) | 100%→41% | 被动:法术反射 | 剑在人在 | 无 | — |
+| [r01@25:44.1](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=9293291&end=9299291) | Rosebankk | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.81M(吸126K) | 100%→42% | 集结呐喊 | 全CD | 无 | — |
+| [r09@25:38.2](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=5369128&end=5375128) | 一戰成名 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.13M(吸18.9K) | 100%→42% | 被动:法术反射 | 集结呐喊 | 无 | — |
+| [r03@25:38.6](https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=1902758&end=1908758) | 暗夜白昼 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.23M(吸45.6K) | 100%→42% | 被动:法术反射 | 剑在人在 | 无 | — |
+| [r14@24:38.7](https://www.warcraftlogs.com/reports/Xra2gck8z4dD1VvF#fight=1&view=events&start=11302822&end=11308822) | 鏖世美 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.24M(吸58.2K) | 100%→42% | 集结呐喊+被动:法术反射 | 全CD | 无 | — |
+| [r08@24:40.8](https://www.warcraftlogs.com/reports/rwyxM3Th9DFbqB8v#fight=17&view=events&start=6347283&end=6353283) | Engelwarrior | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.16M(吸60.4K) | 100%→42% | 被动:法术反射 | 剑在人在 | 无 | — |
+| [r15@24:46.9](https://www.warcraftlogs.com/reports/nmjZHJXQPgzMYr2w#fight=12&view=events&start=8203627&end=8209627) | Grswarrior | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 1.81M(吸410K) | 100%→42% | 被动:法术反射 | 剑在人在/集结呐喊 | 无 | — |
+| [r03@25:11.9](https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=1876052&end=1882052) | 暗夜白昼 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.05M(吸150K) | 100%→43% | 被动:法术反射 | 剑在人在 | 无 | — |
+| [r11@26:41.8](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=15152732&end=15158732) | 不睡午觉 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 1.80M(吸511K) | 100%→44% | 被动:法术反射 | 全CD | 无 | — |
+| [r08@26:03.8](https://www.warcraftlogs.com/reports/rwyxM3Th9DFbqB8v#fight=17&view=events&start=6430287&end=6436287) | Engelwarrior | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 1.93M(吸500K) | 100%→44% | 被动:防御姿态 | 集结呐喊 | 32.4K(Falling) | — |
+| [r01@23:41.5](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=9170678&end=9176678) | Rosebankk | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.30M(吸72.4K) | 100%→44% | 被动:法术反射 | 全CD | 无 | — |
+| [r09@25:09.9](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=5340779&end=5346779) | 一戰成名 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.36M(吸39.1K) | 100%→45% | 被动:法术反射 | 集结呐喊 | 无 | — |
+| [r01@24:48.6](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=9237869&end=9243869) | Rosebankk | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.39M(吸154K) | 100%→45% | 被动:防御姿态 | 全CD | 无 | — |
+| [r11@25:45.9](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=15096865&end=15102865) | 不睡午觉 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.13M(吸91.7K) | 100%→46% | 被动:法术反射 | 全CD | 无 | — |
+| [r10@25:46.8](https://www.warcraftlogs.com/reports/q6mAK3DwvBV2FtGT#fight=22&view=events&start=7464163&end=7470163) | Genjibb | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 1.76M(吸554K) | 100%→47% | 被动:法术反射 | 全CD | 无 | — |
+| [r14@26:21.5](https://www.warcraftlogs.com/reports/Xra2gck8z4dD1VvF#fight=1&view=events&start=11405616&end=11411616) | 鏖世美 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.11M(吸141K) | 100%→47% | 被动:法术反射 | 全CD | 无 | — |
+| [r03@24:45.2](https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=1849369&end=1855369) | 暗夜白昼 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.12M(吸66.3K) | 100%→47% | 被动:法术反射 | 剑在人在 | 无 | — |
+| [r12@24:31.0](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=16133890&end=16139890) | 没事小红手丶 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.29M(吸180K) | 100%→48% | 被动:法术反射 | 全CD | 无 | — |
+| [r06@25:30.7](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=4835104&end=4841104) | Timeovo | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 1.66M(吸496K) | 100%→49% | 被动:法术反射 | 集结呐喊 | 无 | — |
+| [r01@24:37.7](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=9226931&end=9232931) | Rosebankk | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 1.81M(吸96.1K) | 100%→49% | 剑在人在+被动:法术反射 | 全CD | 无 | — |
+| [r09@26:05.0](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=5395864&end=5401864) | 一戰成名 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 1.34M(吸947K) | 100%→50% | 被动:法术反射 | 集结呐喊 | 无 | — |
+| [r02@23:46.4](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=6908236&end=6914236) | Crimsfeel | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 1.97M(吸23.8K) | 100%→50% | 被动:法术反射 | 集结呐喊 | 223K(能量虹吸) | — |
+| [r02@25:03.4](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=6985167&end=6991167) | Crimsfeel | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 1.79M(吸425K) | 100%→51% | 剑在人在+被动:法术反射 | 集结呐喊 | 无 | — |
+| [r13@24:02.3](https://www.warcraftlogs.com/reports/MVHjbrKhkRTBxvgz#fight=8&view=events&start=5873772&end=5879772) | 超大毛雷饱饱 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.20M(吸193K) | 100%→52% | 被动:法术反射 | 集结呐喊 | 无 | — |
+| [r13@23:35.5](https://www.warcraftlogs.com/reports/MVHjbrKhkRTBxvgz#fight=8&view=events&start=5847043&end=5853043) | 超大毛雷饱饱 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 1.75M(吸60.6K) | 100%→52% | 剑在人在 | 集结呐喊 | 无 | — |
+| [r14@25:25.7](https://www.warcraftlogs.com/reports/Xra2gck8z4dD1VvF#fight=1&view=events&start=11349804&end=11355804) | 鏖世美 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 1.45M(吸167K) | 100%→52% | 剑在人在+被动:法术反射+外减:反魔法领域 | 全CD | 无 | — |
+| [r09@24:01.5](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=5272355&end=5278355) | 一戰成名 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.01M(吸429K) | 100%→53% | 纯裸吃 | 剑在人在 | 无 | — |
+| [r12@25:16.8](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=16179663&end=16185663) | 没事小红手丶 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.08M(吸407K) | 100%→53% | 被动:法术反射 | 集结呐喊 | 247K(能量虹吸) | — |
+| [r10@24:10.6](https://www.warcraftlogs.com/reports/q6mAK3DwvBV2FtGT#fight=22&view=events&start=7367930&end=7373930) | Genjibb | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.13M(吸12.2K) | 100%→53% | 被动:法术反射 | 全CD | 无 | — |
+| [r15@25:45.2](https://www.warcraftlogs.com/reports/nmjZHJXQPgzMYr2w#fight=12&view=events&start=8261967&end=8267967) | Grswarrior | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.42M(吸114K) | 100%→55% | 剑在人在+集结呐喊+被动:法术反射 | 全CD | 无 | — |
+| [r10@24:36.4](https://www.warcraftlogs.com/reports/q6mAK3DwvBV2FtGT#fight=22&view=events&start=7393803&end=7399803) | Genjibb | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 1.67M(吸103K) | 100%→55% | 剑在人在+被动:法术反射 | 全CD | 无 | — |
+| [r14@25:52.4](https://www.warcraftlogs.com/reports/Xra2gck8z4dD1VvF#fight=1&view=events&start=11376522&end=11382522) | 鏖世美 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 1.91M(吸90.5K) | 100%→56% | 被动:法术反射 | 全CD | 无 | — |
+| [r11@24:39.1](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=15030078&end=15036078) | 不睡午觉 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 1.50M(吸558K) | 100%→56% | 集结呐喊+被动:法术反射 | 全CD | 无 | — |
+| [r08@25:09.1](https://www.warcraftlogs.com/reports/rwyxM3Th9DFbqB8v#fight=17&view=events&start=6375625&end=6381625) | Engelwarrior | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 1.72M(吸156K) | 100%→58% | 剑在人在+被动:法术反射 | 全CD | 无 | — |
+| [r05@24:05.3](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=14688794&end=14694794) | Mjtwarrior | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 1.30M(吸786K) | 100%→58% | 被动:法术反射 | 全CD | 无 | — |
+| [r08@23:45.0](https://www.warcraftlogs.com/reports/rwyxM3Th9DFbqB8v#fight=17&view=events&start=6291494&end=6297494) | Engelwarrior | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 1.73M(吸433K) | 100%→59% | 被动:法术反射 | 剑在人在 | 无 | — |
+| [r09@26:32.8](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=5423752&end=5429752) | 一戰成名 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 1.72M(吸23.0K) | 100%→63% | 剑在人在+集结呐喊+被动:法术反射 | 全CD | 无 | — |
+| [r12@24:04.4](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=16107216&end=16113216) | 没事小红手丶 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 1.54M(吸105K) | 100%→64% | 剑在人在 | 全CD | 无 | — |
+| [r05@26:10.9](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=14814408&end=14820408) | Mjtwarrior | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 1.72M(吸790K) | 100%→64% | 被动:法术反射 | 集结呐喊 | 无 | — |
+| [r06@25:03.2](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=4807573&end=4813573) | Timeovo | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 1.72M(吸120K) | 100%→66% | 剑在人在+被动:法术反射 | 集结呐喊 | 无 | — |
+| [r10@26:41.4](https://www.warcraftlogs.com/reports/q6mAK3DwvBV2FtGT#fight=22&view=events&start=7518803&end=7524803) | Genjibb | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 1.71M(吸12.2K) | 100%→67% | 剑在人在+集结呐喊+被动:法术反射 | 全CD | 无 | — |
+| [r04@25:34.5](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=20722707&end=20728707) | 自走土元素 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 1.92M(吸363K) | 100%→67% | 剑在人在 | 集结呐喊 | 无 | — |
+| [r14@24:10.8](https://www.warcraftlogs.com/reports/Xra2gck8z4dD1VvF#fight=1&view=events&start=11274874&end=11280874) | 鏖世美 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 1.27M(吸477K) | 100%→69% | 被动:法术反射 | 集结呐喊 | 无 | — |
+| [r07@24:36.3](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=4354817&end=4360817) | 小道老来俏 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 1.18M(吸838K) | 100%→77% | 剑在人在 | 全CD | 无 | — |
+— WCL API (v1)：实时请求 0 次，缓存命中 196 次

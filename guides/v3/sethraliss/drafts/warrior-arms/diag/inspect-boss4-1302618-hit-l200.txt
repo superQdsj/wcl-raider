@@ -1,0 +1,39 @@
+$ python3 guides/tools/diag.py inspect --runs guides/v3/sethraliss/drafts/warrior-arms/runs.json --class guides/tools/classes/warrior-arms.json --boss 4 --ability 1302618 --only-hit --limit 200
+# 双向反查明细（Boss 4）：1302618（共 24 条，按最低剩血升序）
+- **全量统计**：命中 24 / 免疫 0 / 未中 0
+| 覆盖分组(仅命中) | 条数 | 死亡 | 剩血<20% | 起手≥80% | 有牌就绪 | 最低/中位剩血 |
+|---|---|---|---|---|---|---|
+| 纯裸吃 | 4 | 1 | 2 | 4 | 2 | 0% / 27% |
+| 有主动减伤 | 2 | 0 | 0 | 2 | 1 | 36% / 38% |
+| 仅被动或外减 | 18 | 0 | 0 | 18 | 13 | 22% / 30% |
+- **纯裸吃最危 Top 3**：[r10@0:23.1](https://www.warcraftlogs.com/reports/q6mAK3DwvBV2FtGT#fight=22&view=events&start=7587028&end=7593028) 100%→0%(死) 1.71M [纯裸吃 | 就绪:全CD] ；[r03@2:04.0](https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=2102142&end=2108142) 86%→8% 2.56M [纯裸吃 | 就绪:集结呐喊] ；[r14@2:07.6](https://www.warcraftlogs.com/reports/Xra2gck8z4dD1VvF#fight=1&view=events&start=11615214&end=11621214) 100%→46% 1.18M [纯裸吃 | 就绪:全CD]
+- **非裸吃最危 Top 2（反例核查）**：[r13@2:05.3](https://www.warcraftlogs.com/reports/MVHjbrKhkRTBxvgz#fight=8&view=events&start=6172269&end=6178269) 100%→22% 1.88M [被动:防御姿态 | 就绪:集结呐喊] ；[r13@0:12.0](https://www.warcraftlogs.com/reports/MVHjbrKhkRTBxvgz#fight=8&view=events&start=6058954&end=6064954) 100%→22% 1.95M [被动:防御姿态 | 就绪:剑在人在/集结呐喊]
+
+## 逐条明细
+| 样本@时间 | 玩家 | 技能键 | 状态 | 队中/deb | 伤害 | 起手→剩血 | 减伤/其他覆盖 | 就绪牌(*大牌) | ±2s叠伤 | 窗内抬血 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| [r10@0:23.1](https://www.warcraftlogs.com/reports/q6mAK3DwvBV2FtGT#fight=22&view=events&start=7587028&end=7593028) | Genjibb | [小怪:堕落的守护者] 邪恶冲锋 | hit(死) | 1/1 | 1.71M(吸12.3K) | 100%→0% | 纯裸吃 | 全CD | 无 | 628K |
+| [r03@2:04.0](https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=2102142&end=2108142) | 暗夜白昼 | [小怪:堕落的守护者] 邪恶冲锋 | hit | 1/1 | 2.56M(吸83.7K) | 86%→8% | 纯裸吃 | 集结呐喊 | 无 | 2.65M |
+| [r13@2:05.3](https://www.warcraftlogs.com/reports/MVHjbrKhkRTBxvgz#fight=8&view=events&start=6172269&end=6178269) | 超大毛雷饱饱 | [小怪:堕落的守护者] 邪恶冲锋 | hit | 1/1 | 1.88M(吸534K) | 100%→22% | 被动:防御姿态 | 集结呐喊 | 无 | 2.26M |
+| [r13@0:12.0](https://www.warcraftlogs.com/reports/MVHjbrKhkRTBxvgz#fight=8&view=events&start=6058954&end=6064954) | 超大毛雷饱饱 | [小怪:堕落的守护者] 邪恶冲锋 | hit | 1/1 | 1.95M(吸576K) | 100%→22% | 被动:防御姿态 | 剑在人在/集结呐喊 | 无 | 2.48M |
+| [r05@0:12.1](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=14909636&end=14915636) | Mjtwarrior | [小怪:堕落的守护者] 邪恶冲锋 | hit | 1/1 | 2.11M(吸258K) | 100%→25% | 被动:防御姿态 | 剑在人在/集结呐喊 | 无 | 2.37M |
+| [r02@2:01.7](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=7232288&end=7238288) | Crimsfeel | [小怪:堕落的守护者] 邪恶冲锋 | hit | 1/1 | 1.98M(吸327K) | 100%→25% | 被动:防御姿态 | 集结呐喊 | 无 | 2.21M |
+| [r15@2:17.2](https://www.warcraftlogs.com/reports/nmjZHJXQPgzMYr2w#fight=12&view=events&start=8540201&end=8546201) | Grswarrior | [小怪:堕落的守护者] 邪恶冲锋 | hit | 1/1 | 2.28M(吸183K) | 100%→26% | 被动:防御姿态 | 全CD | 无 | 2.46M |
+| [r02@0:22.9](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=7133512&end=7139512) | Crimsfeel | [小怪:堕落的守护者] 邪恶冲锋 | hit | 1/1 | 2.32M(吸44.0K) | 100%→26% | 被动:法术反射 | 剑在人在/集结呐喊 | 无 | 2.31M |
+| [r10@2:19.8](https://www.warcraftlogs.com/reports/q6mAK3DwvBV2FtGT#fight=22&view=events&start=7703756&end=7709756) | Genjibb | [小怪:堕落的守护者] 邪恶冲锋 | hit | 1/1 | 1.41M(吸1.34M) | 100%→26% | 外减:牺牲祝福 | 剑在人在/集结呐喊 | 无 | 2.13M |
+| [r15@2:06.5](https://www.warcraftlogs.com/reports/nmjZHJXQPgzMYr2w#fight=12&view=events&start=8529470&end=8535470) | Grswarrior | [小怪:堕落的守护者] 邪恶冲锋 | hit | 1/1 | 2.33M(吸63.8K) | 100%→27% | 被动:法术反射 | 全CD | 无 | 2.36M |
+| [r09@2:17.4](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=5594259&end=5600259) | 一戰成名 | [小怪:堕落的守护者] 邪恶冲锋 | hit | 1/1 | 2.32M(吸109K) | 100%→30% | 被动:法术反射 | 剑在人在 | 无 | 2.38M |
+| [r01@1:55.4](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=9473733&end=9479733) | Rosebankk | [小怪:堕落的守护者] 邪恶冲锋 | hit | 1/1 | 2.16M(吸234K) | 100%→30% | 被动:防御姿态 | 全CD | 无 | 2.19M |
+| [r09@0:23.0](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=5479914&end=5485914) | 一戰成名 | [小怪:堕落的守护者] 邪恶冲锋 | hit | 1/1 | 2.08M(吸267K) | 100%→33% | 被动:防御姿态 | 全CD | 无 | 2.16M |
+| [r03@1:53.9](https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=2091969&end=2097969) | 暗夜白昼 | [小怪:堕落的守护者] 邪恶冲锋 | hit | 1/1 | 1.71M(吸182K) | 100%→36% | 剑在人在+被动:法术反射 | 集结呐喊 | 无 | 1.75M |
+| [r10@3:49.7](https://www.warcraftlogs.com/reports/q6mAK3DwvBV2FtGT#fight=22&view=events&start=7793557&end=7799557) | Genjibb | [小怪:堕落的守护者] 邪恶冲锋 | hit | 1/1 | 1.13M | 100%→38% | 被动:法术反射+被动:防御姿态 | 全CD | 无 | 636K |
+| [r06@1:58.1](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=5045641&end=5051641) | Timeovo | [小怪:堕落的守护者] 邪恶冲锋 | hit | 1/1 | 1.88M(吸354K) | 100%→38% | 被动:法术反射 | 剑在人在/集结呐喊 | 无 | 2.08M |
+| [r12@2:30.0](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=16458048&end=16464048) | 没事小红手丶 | [小怪:堕落的守护者] 邪恶冲锋 | hit | 1/1 | 1.52M(吸594K) | 100%→40% | 剑在人在+集结呐喊+被动:防御姿态+外减:牺牲祝福 | 全CD | 100K(腐化) | 1.92M |
+| [r12@2:09.0](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=16437048&end=16443048) | 没事小红手丶 | [小怪:堕落的守护者] 邪恶冲锋 | hit | 1/1 | 1.74M(吸664K) | 100%→42% | 被动:防御姿态 | 集结呐喊 | 无 | 2.40M |
+| [r11@2:02.7](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=15346145&end=15352145) | 不睡午觉 | [小怪:堕落的守护者] 邪恶冲锋 | hit | 1/1 | 2.12M(吸124K) | 100%→44% | 被动:法术反射 | 集结呐喊 | 无 | 2.10M |
+| [r08@0:23.0](https://www.warcraftlogs.com/reports/rwyxM3Th9DFbqB8v#fight=17&view=events&start=6526451&end=6532451) | Engelwarrior | [小怪:堕落的守护者] 邪恶冲锋 | hit | 1/1 | 1.94M(吸212K) | 100%→45% | 被动:防御姿态+被动:法术反射 | 剑在人在/集结呐喊 | 无 | 2.03M |
+| [r14@2:07.6](https://www.warcraftlogs.com/reports/Xra2gck8z4dD1VvF#fight=1&view=events&start=11615214&end=11621214) | 鏖世美 | [小怪:堕落的守护者] 邪恶冲锋 | hit | 1/1 | 1.18M(吸1.41M) | 100%→46% | 纯裸吃 | 全CD | 无 | 2.35M |
+| [r15@2:28.1](https://www.warcraftlogs.com/reports/nmjZHJXQPgzMYr2w#fight=12&view=events&start=8551140&end=8557140) | Grswarrior | [小怪:堕落的守护者] 邪恶冲锋 | hit | 1/1 | 2.29M(吸94.4K) | 100%→52% | 被动:法术反射 | 剑在人在 | 无 | 2.00M |
+| [r13@2:16.1](https://www.warcraftlogs.com/reports/MVHjbrKhkRTBxvgz#fight=8&view=events&start=6183105&end=6189105) | 超大毛雷饱饱 | [小怪:堕落的守护者] 邪恶冲锋 | hit | 1/1 | 932K(吸1.50M) | 89%→53% | 被动:防御姿态+外减:作茧缚命 | 集结呐喊 | 无 | 2.36M |
+| [r14@0:23.0](https://www.warcraftlogs.com/reports/Xra2gck8z4dD1VvF#fight=1&view=events&start=11510568&end=11516568) | 鏖世美 | [小怪:堕落的守护者] 邪恶冲锋 | hit | 1/1 | 1.15M(吸1.51M) | 100%→60% | 纯裸吃 | 剑在人在/集结呐喊 | 无 | 2.45M |
+— WCL API (v1)：实时请求 0 次，缓存命中 196 次

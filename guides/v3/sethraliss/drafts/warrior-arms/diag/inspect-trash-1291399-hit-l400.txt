@@ -1,0 +1,116 @@
+$ python3 guides/tools/diag.py inspect --runs guides/v3/sethraliss/drafts/warrior-arms/runs.json --class guides/tools/classes/warrior-arms.json --trash --ability 1291399 --only-hit --limit 400
+# 双向反查明细（全本小怪）：1291399（共 101 条，按最低剩血升序）
+- **全量统计**：命中 100 / 免疫 1 / 未中 0
+| 覆盖分组(仅命中) | 条数 | 死亡 | 剩血<20% | 起手≥80% | 有牌就绪 | 最低/中位剩血 |
+|---|---|---|---|---|---|---|
+| 纯裸吃 | 32 | 0 | 2 | 32 | 30 | 14% / 47% |
+| 有主动减伤 | 34 | 0 | 2 | 33 | 16 | 10% / 44% |
+| 仅被动或外减 | 34 | 0 | 4 | 30 | 26 | 9% / 41% |
+- **纯裸吃最危 Top 3**：[r01@10:17.3](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=8366510&end=8372510) 100%→14% 1.85M [纯裸吃 | 就绪:剑在人在/集结呐喊] ；[r14@7:10.5](https://www.warcraftlogs.com/reports/Xra2gck8z4dD1VvF#fight=1&view=events&start=10254600&end=10260600) 100%→17% 1.70M [纯裸吃 | 就绪:剑在人在/集结呐喊] ；[r13@6:18.0](https://www.warcraftlogs.com/reports/MVHjbrKhkRTBxvgz#fight=8&view=events&start=4809508&end=4815508) 100%→20% 2.05M [纯裸吃 | 就绪:剑在人在/集结呐喊]
+- **非裸吃最危 Top 2（反例核查）**：[r03@7:33.1](https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=817269&end=823269) 100%→9% 1.73M [外减:牺牲祝福 | 就绪:集结呐喊] ；[r06@6:48.7](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=3713040&end=3719040) 100%→10% 1.53M [剑在人在+集结呐喊+被动:防御姿态 | 就绪:全CD]
+
+## 逐条明细
+| 样本@时间 | 玩家 | 技能键 | 状态 | 队中/deb | 伤害 | 起手→剩血 | 减伤/其他覆盖 | 就绪牌(*大牌) | ±2s叠伤 | 窗内抬血 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| [r03@7:33.1](https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=817269&end=823269) | 暗夜白昼 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.73M(吸317K) | 100%→9% | 外减:牺牲祝福 | 集结呐喊 | 无 | — |
+| [r06@6:48.7](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=3713040&end=3719040) | Timeovo | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.53M(吸200K) | 100%→10% | 剑在人在+集结呐喊+被动:防御姿态 | 全CD | 654K(细胞毒素) | — |
+| [r01@7:12.8](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=8182025&end=8188025) | Rosebankk | 倒刺三叶虫 · 锯齿冲锋 | hit | 1/0 | 1.61M(吸318K) | 51%→13% | 外减:牺牲祝福 | 集结呐喊 | 无 | — |
+| [r01@10:17.3](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=8366510&end=8372510) | Rosebankk | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.85M(吸245K) | 100%→14% | 纯裸吃 | 剑在人在/集结呐喊 | 855K(细胞毒素) | — |
+| [r13@8:14.9](https://www.warcraftlogs.com/reports/MVHjbrKhkRTBxvgz#fight=8&view=events&start=4926401&end=4932401) | 超大毛雷饱饱 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.51M(吸689K) | 100%→15% | 被动:法术反射 | 全CD | 无 | — |
+| [r09@6:34.8](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=4225696&end=4231696) | 一戰成名 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 684K(吸24.2K) | 72%→16% | 被动:法术反射 | 剑在人在/集结呐喊 | 316K(箭雨) | — |
+| [r14@7:10.5](https://www.warcraftlogs.com/reports/Xra2gck8z4dD1VvF#fight=1&view=events&start=10254600&end=10260600) | 鏖世美 | 倒刺三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.70M(吸25.8K) | 100%→17% | 纯裸吃 | 剑在人在/集结呐喊 | 无 | — |
+| [r13@9:24.9](https://www.warcraftlogs.com/reports/MVHjbrKhkRTBxvgz#fight=8&view=events&start=4996371&end=5002371) | 超大毛雷饱饱 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 2.07M(吸132K) | 100%→18% | 剑在人在+被动:法术反射 | 全CD | 606K(萦绕风暴) | — |
+| [r12@1:03.0](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=14725914&end=14731914) | 没事小红手丶 | 倒刺三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.61M(吸364K) | 65%→20% | 外减:牺牲祝福 | 集结呐喊 | 799K(蜿蜒打击) | — |
+| [r13@6:18.0](https://www.warcraftlogs.com/reports/MVHjbrKhkRTBxvgz#fight=8&view=events&start=4809508&end=4815508) | 超大毛雷饱饱 | 倒刺三叶虫 · 锯齿冲锋 | hit | 1/1 | 2.05M(吸149K) | 100%→20% | 纯裸吃 | 剑在人在/集结呐喊 | 无 | — |
+| [r02@7:33.6](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=5935451&end=5941451) | Crimsfeel | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 2.06M(吸27.8K) | 100%→24% | 被动:法术反射 | 集结呐喊 | 无 | — |
+| [r10@0:19.7](https://www.warcraftlogs.com/reports/q6mAK3DwvBV2FtGT#fight=22&view=events&start=5937096&end=5943096) | Genjibb | 倒刺三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.32M(吸879K) | 100%→25% | 纯裸吃 | 剑在人在/集结呐喊 | 无 | — |
+| [r01@8:37.0](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=8266172&end=8272172) | Rosebankk | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 2.11M(吸64.8K) | 100%→26% | 纯裸吃 | 剑在人在/集结呐喊 | 无 | — |
+| [r07@10:29.7](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=3508237&end=3514237) | 小道老来俏 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.54M(吸568K) | 84%→29% | 纯裸吃 | 剑在人在/集结呐喊 | 247K(细胞毒素) | — |
+| [r05@0:43.1](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=13286657&end=13292657) | Mjtwarrior | 倒刺三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.40M(吸25.6K) | 56%→30% | 剑在人在+集结呐喊 | 全CD | 798K(震地+蜿蜒打击) | — |
+| [r12@10:30.9](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=15293719&end=15299719) | 没事小红手丶 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.49M(吸254K) | 100%→31% | 剑在人在+被动:防御姿态+外减:牺牲祝福 | 集结呐喊 | 无 | — |
+| [r03@10:11.3](https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=975424&end=981424) | 暗夜白昼 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.68M(吸38.0K) | 100%→31% | 剑在人在 | 集结呐喊 | 无 | — |
+| [r09@11:12.3](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=4503213&end=4509213) | 一戰成名 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.68M(吸207K) | 100%→32% | 剑在人在 | 集结呐喊 | 无 | — |
+| [r11@9:07.5](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=14098473&end=14104473) | 不睡午觉 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.58M(吸357K) | 100%→33% | 被动:防御姿态 | 剑在人在/集结呐喊 | 无 | — |
+| [r15@7:35.9](https://www.warcraftlogs.com/reports/nmjZHJXQPgzMYr2w#fight=12&view=events&start=7172654&end=7178654) | Grswarrior | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.98M(吸104K) | 96%→33% | 被动:防御姿态 | 全CD | 无 | — |
+| [r08@1:04.6](https://www.warcraftlogs.com/reports/rwyxM3Th9DFbqB8v#fight=17&view=events&start=4931121&end=4937121) | Engelwarrior | 倒刺三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.87M(吸53.6K) | 100%→33% | 剑在人在 | 集结呐喊 | 1.00M(蜿蜒打击+震地) | — |
+| [r02@6:58.1](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=5899877&end=5905877) | Crimsfeel | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.55M(吸87.5K) | 100%→34% | 剑在人在+被动:法术反射 | 集结呐喊 | 无 | — |
+| [r01@9:01.2](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=8290457&end=8296457) | Rosebankk | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 2.11M(吸41.3K) | 100%→34% | 被动:法术反射 | 剑在人在/集结呐喊 | 无 | — |
+| [r05@10:17.8](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=13861340&end=13867340) | Mjtwarrior | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.73M(吸214K) | 100%→36% | 被动:防御姿态 | 全CD | 无 | — |
+| [r14@7:36.7](https://www.warcraftlogs.com/reports/Xra2gck8z4dD1VvF#fight=1&view=events&start=10280766&end=10286766) | 鏖世美 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 992K(吸17.9K) | 100%→36% | 纯裸吃 | 集结呐喊 | 无 | — |
+| [r02@7:10.0](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=5911852&end=5917852) | Crimsfeel | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 716K | 100%→36% | 被动:石像形态 | 集结呐喊 | 无 | — |
+| [r15@11:49.8](https://www.warcraftlogs.com/reports/nmjZHJXQPgzMYr2w#fight=12&view=events&start=7426585&end=7432585) | Grswarrior | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 2.01M(吸66.9K) | 100%→36% | 纯裸吃 | 集结呐喊 | 无 | — |
+| [r03@6:36.1](https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=760265&end=766265) | 暗夜白昼 | 倒刺三叶虫 · 锯齿冲锋 | hit | 1/1 | 702K(吸16.5K) | 100%→37% | 纯裸吃 | 集结呐喊 | 无 | — |
+| [r13@7:00.1](https://www.warcraftlogs.com/reports/MVHjbrKhkRTBxvgz#fight=8&view=events&start=4851564&end=4857564) | 超大毛雷饱饱 | 倒刺三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.70M(吸74.5K) | 100%→37% | 剑在人在+集结呐喊 | 全CD | 无 | — |
+| [r14@9:56.4](https://www.warcraftlogs.com/reports/Xra2gck8z4dD1VvF#fight=1&view=events&start=10420489&end=10426489) | 鏖世美 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.93M(吸240K) | 100%→38% | 纯裸吃 | 剑在人在 | 144K(箭雨) | — |
+| [r01@6:31.6](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=8140773&end=8146773) | Rosebankk | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.72M(吸24.3K) | 100%→38% | 剑在人在+被动:法术反射 | 集结呐喊 | 无 | — |
+| [r14@9:16.9](https://www.warcraftlogs.com/reports/Xra2gck8z4dD1VvF#fight=1&view=events&start=10381015&end=10387015) | 鏖世美 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 2.07M(吸44.1K) | 100%→38% | 被动:法术反射 | 剑在人在/集结呐喊 | 无 | — |
+| [r05@10:45.7](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=13889275&end=13895275) | Mjtwarrior | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 2.15M(吸36.9K) | 100%→39% | 被动:法术反射 | 全CD | 无 | — |
+| [r02@8:07.9](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=5969762&end=5975762) | Crimsfeel | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.98M(吸66.8K) | 100%→40% | 被动:法术反射 | 集结呐喊 | 无 | — |
+| [r02@9:05.3](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=6027152&end=6033152) | Crimsfeel | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 633K(吸103K) | 100%→40% | 纯裸吃 | 剑在人在/集结呐喊 | 无 | — |
+| [r14@11:44.7](https://www.warcraftlogs.com/reports/Xra2gck8z4dD1VvF#fight=1&view=events&start=10528850&end=10534850) | 鏖世美 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.69M(吸120K) | 100%→40% | 被动:防御姿态 | 剑在人在 | 874K(细胞毒素) | — |
+| [r02@10:09.3](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=6091107&end=6097107) | Crimsfeel | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.94M(吸67.6K) | 100%→40% | 被动:法术反射 | 剑在人在/集结呐喊 | 无 | — |
+| [r12@7:22.7](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=15105585&end=15111585) | 没事小红手丶 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.59M(吸299K) | 100%→41% | 被动:防御姿态 | 全CD | 无 | — |
+| [r03@0:15.3](https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=379439&end=385439) | 暗夜白昼 | 倒刺三叶虫 · 锯齿冲锋 | hit | 1/1 | 625K | 100%→41% | 纯裸吃 | 剑在人在/集结呐喊 | 无 | — |
+| [r09@0:15.3](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=3846185&end=3852185) | 一戰成名 | 倒刺三叶虫 · 锯齿冲锋 | hit | 1/1 | 653K(吸37.4K) | 100%→41% | 被动:防御姿态 | 剑在人在/集结呐喊 | 无 | — |
+| [r11@10:13.5](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=14164476&end=14170476) | 不睡午觉 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.95M(吸180K) | 100%→41% | 集结呐喊+被动:防御姿态 | 全CD | 无 | — |
+| [r03@7:12.2](https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=796326&end=802326) | 暗夜白昼 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.84M(吸187K) | 100%→41% | 被动:法术反射 | 集结呐喊 | 无 | — |
+| [r02@11:10.5](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=6152341&end=6158341) | Crimsfeel | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 690K | 100%→42% | 纯裸吃 | 剑在人在/集结呐喊 | 无 | — |
+| [r02@11:35.9](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=6177723&end=6183723) | Crimsfeel | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.66M(吸60.1K) | 100%→42% | 剑在人在 | 集结呐喊 | 无 | — |
+| [r10@7:09.3](https://www.warcraftlogs.com/reports/q6mAK3DwvBV2FtGT#fight=22&view=events&start=6346694&end=6352694) | Genjibb | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.68M(吸12.2K) | 100%→43% | 剑在人在+外减:灵魂链接 | 全CD | 无 | — |
+| [r10@6:31.1](https://www.warcraftlogs.com/reports/q6mAK3DwvBV2FtGT#fight=22&view=events&start=6308490&end=6314490) | Genjibb | 倒刺三叶虫 · 锯齿冲锋 | hit | 1/1 | 2.09M(吸34.0K) | 100%→43% | 纯裸吃 | 全CD | 无 | — |
+| [r08@7:23.9](https://www.warcraftlogs.com/reports/rwyxM3Th9DFbqB8v#fight=17&view=events&start=5310415&end=5316415) | Engelwarrior | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 2.01M(吸64.0K) | 100%→43% | 被动:法术反射 | 集结呐喊 | 无 | — |
+| [r14@9:36.2](https://www.warcraftlogs.com/reports/Xra2gck8z4dD1VvF#fight=1&view=events&start=10400264&end=10406264) | 鏖世美 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 2.09M(吸57.9K) | 100%→43% | 集结呐喊 | 剑在人在 | 无 | — |
+| [r03@6:47.0](https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=771178&end=777178) | 暗夜白昼 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.54M(吸267K) | 100%→43% | 剑在人在 | 集结呐喊 | 无 | — |
+| [r15@10:09.8](https://www.warcraftlogs.com/reports/nmjZHJXQPgzMYr2w#fight=12&view=events&start=7326555&end=7332555) | Grswarrior | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.51M(吸57.9K) | 100%→44% | 剑在人在 | 全CD | 无 | — |
+| [r12@8:16.1](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=15158973&end=15164973) | 没事小红手丶 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.48M(吸351K) | 100%→44% | 剑在人在 | 全CD | 无 | — |
+| [r11@0:24.1](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=13575112&end=13581112) | 不睡午觉 | 倒刺三叶虫 · 锯齿冲锋 | hit | 1/1 | 442K(吸81.2K) | 100%→44% | 被动:防御姿态+被动:法术反射+被动:石像形态 | 剑在人在/集结呐喊 | 无 | — |
+| [r15@7:06.0](https://www.warcraftlogs.com/reports/nmjZHJXQPgzMYr2w#fight=12&view=events&start=7142806&end=7148806) | Grswarrior | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.45M(吸460K) | 100%→44% | 集结呐喊+外减:牺牲祝福 | 全CD | 无 | — |
+| [r01@6:40.0](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=8149252&end=8155252) | Rosebankk | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 2.01M(吸44.3K) | 100%→45% | 剑在人在 | 集结呐喊 | 无 | — |
+| [r04@7:01.1](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=19609350&end=19615350) | 自走土元素 | 倒刺三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.73M(吸330K) | 94%→46% | 集结呐喊 | 全CD | 无 | — |
+| [r09@6:54.2](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=4245106&end=4251106) | 一戰成名 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.65M(吸153K) | 100%→46% | 纯裸吃 | 集结呐喊 | 无 | — |
+| [r01@0:24.2](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=7773389&end=7779389) | Rosebankk | 倒刺三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.57M(吸468K) | 100%→46% | 被动:防御姿态 | 剑在人在/集结呐喊 | 451K(箭雨) | — |
+| [r06@9:03.3](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=3847723&end=3853723) | Timeovo | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.92M(吸124K) | 100%→46% | 纯裸吃 | 剑在人在 | 无 | — |
+| [r10@1:00.9](https://www.warcraftlogs.com/reports/q6mAK3DwvBV2FtGT#fight=22&view=events&start=5978302&end=5984302) | Genjibb | 倒刺三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.69M(吸296K) | 100%→47% | 集结呐喊+被动:法术反射+被动:防御姿态+外减:灵魂链接 | 全CD | 467K(震地) | — |
+| [r02@6:31.6](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=5873377&end=5879377) | Crimsfeel | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.60M(吸67.8K) | 100%→47% | 纯裸吃 | 剑在人在/集结呐喊 | 无 | — |
+| [r05@7:27.7](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=13691266&end=13697266) | Mjtwarrior | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.77M(吸404K) | 100%→48% | 纯裸吃 | 剑在人在/集结呐喊 | 无 | — |
+| [r09@7:58.6](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=4309476&end=4315476) | 一戰成名 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.68M(吸267K) | 100%→48% | 被动:防御姿态 | 全CD | 无 | — |
+| [r05@6:32.7](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=13636268&end=13642268) | Mjtwarrior | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 2.15M(吸2.90K) | 100%→48% | 纯裸吃 | 集结呐喊 | 无 | — |
+| [r12@7:06.0](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=15088865&end=15094865) | 没事小红手丶 | 倒刺三叶虫 · 锯齿冲锋 | hit | 1/0 | 1.63M(吸225K) | 87%→49% | 集结呐喊+被动:防御姿态 | 全CD | 无 | — |
+| [r11@6:45.8](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=13956819&end=13962819) | 不睡午觉 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.41M(吸104K) | 100%→50% | 剑在人在 | 集结呐喊 | 537K(细胞毒素) | — |
+| [r11@10:28.8](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=14179755&end=14185755) | 不睡午觉 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 2.14M(吸23.5K) | 100%→50% | 集结呐喊 | 全CD | 无 | — |
+| [r12@6:46.8](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=15069634&end=15075634) | 没事小红手丶 | 倒刺三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.39M(吸144K) | 100%→50% | 被动:防御姿态 | 集结呐喊 | 134K(箭雨) | — |
+| [r05@1:01.4](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=13304889&end=13310889) | Mjtwarrior | 倒刺三叶虫 · 锯齿冲锋 | hit | 1/1 | 661K(吸73.8K) | 100%→50% | 被动:石像形态 | 全CD | 无 | — |
+| [r14@1:03.8](https://www.warcraftlogs.com/reports/Xra2gck8z4dD1VvF#fight=1&view=events&start=9887935&end=9893935) | 鏖世美 | 倒刺三叶虫 · 锯齿冲锋 | hit | 1/1 | 692K(吸18.9K) | 100%→51% | 被动:防御姿态 | 集结呐喊 | 无 | — |
+| [r11@6:56.8](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=13967762&end=13973762) | 不睡午觉 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.70M(吸47.1K) | 100%→52% | 被动:法术反射 | 集结呐喊 | 无 | — |
+| [r01@6:50.9](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=8160133&end=8166133) | Rosebankk | 倒刺三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.82M(吸347K) | 100%→52% | 纯裸吃 | 集结呐喊 | 无 | — |
+| [r05@0:22.5](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=13266037&end=13272037) | Mjtwarrior | 倒刺三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.59M(吸368K) | 100%→53% | 纯裸吃 | 剑在人在/集结呐喊 | 无 | — |
+| [r09@7:19.3](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=4270193&end=4276193) | 一戰成名 | 倒刺三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.78M(吸167K) | 100%→53% | 集结呐喊+被动:防御姿态 | 全CD | 无 | — |
+| [r09@10:29.5](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=4460357&end=4466357) | 一戰成名 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 556K(吸73.7K) | 100%→54% | 纯裸吃 | 剑在人在/集结呐喊 | 无 | — |
+| [r09@0:57.7](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=3888647&end=3894647) | 一戰成名 | 倒刺三叶虫 · 锯齿冲锋 | hit | 1/1 | 2.14M(吸21.8K) | 100%→54% | 纯裸吃 | 集结呐喊 | 无 | — |
+| [r13@9:46.4](https://www.warcraftlogs.com/reports/MVHjbrKhkRTBxvgz#fight=8&view=events&start=5017891&end=5023891) | 超大毛雷饱饱 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.36M(吸958K) | 100%→54% | 外减:作茧缚命 | 全CD | 无 | — |
+| [r13@6:29.7](https://www.warcraftlogs.com/reports/MVHjbrKhkRTBxvgz#fight=8&view=events&start=4821235&end=4827235) | 超大毛雷饱饱 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 2.16M | 100%→55% | 纯裸吃 | 剑在人在/集结呐喊 | 无 | — |
+| [r05@6:50.9](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=13654480&end=13660480) | Mjtwarrior | 倒刺三叶虫 · 锯齿冲锋 | hit | 1/1 | 951K(吸20.4K) | 100%→55% | 纯裸吃 | 剑在人在/集结呐喊 | 无 | — |
+| [r05@9:14.6](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=13798158&end=13804158) | Mjtwarrior | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 691K(吸18.2K) | 100%→55% | 纯裸吃 | 全CD | 无 | — |
+| [r03@9:03.3](https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=907481&end=913481) | 暗夜白昼 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 693K(吸19.5K) | 100%→55% | 纯裸吃 | 剑在人在/集结呐喊 | 无 | — |
+| [r11@6:34.9](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=13945904&end=13951904) | 不睡午觉 | 倒刺三叶虫 · 锯齿冲锋 | hit | 1/1 | 705K | 100%→56% | 被动:石像形态 | 剑在人在/集结呐喊 | 无 | — |
+| [r03@9:44.6](https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=948719&end=954719) | 暗夜白昼 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 2.06M(吸41.7K) | 100%→56% | 被动:法术反射 | 剑在人在/集结呐喊 | 无 | — |
+| [r11@7:14.6](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=13985550&end=13991550) | 不睡午觉 | 倒刺三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.96M(吸118K) | 100%→56% | 纯裸吃 | 集结呐喊 | 无 | — |
+| [r06@11:22.6](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=3986934&end=3992934) | Timeovo | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.91M(吸90.1K) | 100%→57% | 纯裸吃 | 剑在人在/集结呐喊 | 无 | — |
+| [r07@6:49.1](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=3287642&end=3293642) | 小道老来俏 | 倒刺三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.30M(吸49.1K) | 100%→57% | 剑在人在+集结呐喊 | 全CD | 无 | — |
+| [r07@0:22.1](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=2900580&end=2906580) | 小道老来俏 | 倒刺三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.10M(吸663K) | 100%→58% | 被动:防御姿态 | 剑在人在/集结呐喊 | 363K(箭雨) | — |
+| [r03@8:13.6](https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=857729&end=863729) | 暗夜白昼 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.96M(吸81.5K) | 100%→58% | 被动:法术反射 | 集结呐喊 | 无 | — |
+| [r12@7:03.3](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=15086141&end=15092141) | 没事小红手丶 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 824K(吸126K) | 100%→60% | 集结呐喊+被动:防御姿态 | 全CD | 无 | — |
+| [r11@0:46.0](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=13596995&end=13602995) | 不睡午觉 | 倒刺三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.89M(吸24.0K) | 100%→60% | 剑在人在+被动:法术反射 | 集结呐喊 | 1.20M(震地+蜿蜒打击) | — |
+| [r08@9:54.0](https://www.warcraftlogs.com/reports/rwyxM3Th9DFbqB8v#fight=17&view=events&start=5460557&end=5466557) | Engelwarrior | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.60M(吸118K) | 100%→60% | 剑在人在 | 集结呐喊 | 无 | — |
+| [r05@11:05.1](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=13908647&end=13914647) | Mjtwarrior | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 688K(吸17.4K) | 100%→62% | 纯裸吃 | 剑在人在 | 无 | — |
+| [r10@6:42.6](https://www.warcraftlogs.com/reports/q6mAK3DwvBV2FtGT#fight=22&view=events&start=6319987&end=6325987) | Genjibb | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.95M(吸15.8K) | 100%→62% | 纯裸吃 | 剑在人在 | 无 | — |
+| [r04@6:32.0](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=19580194&end=19586194) | 自走土元素 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 916K(吸473K) | 100%→67% | 剑在人在+被动:石像形态 | 集结呐喊 | 396K(细胞毒素) | — |
+| [r12@6:25.7](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=15048540&end=15054540) | 没事小红手丶 | 倒刺三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.30M(吸451K) | 100%→68% | 剑在人在 | 全CD | 无 | — |
+| [r01@7:11.7](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=8180873&end=8186873) | Rosebankk | 倒刺三叶虫 · 锯齿冲锋 | hit | 1/1 | 623K(吸124K) | 100%→68% | 纯裸吃 | 集结呐喊 | 无 | — |
+| [r12@0:14.5](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=14677373&end=14683373) | 没事小红手丶 | 倒刺三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.02M(吸602K) | —→68% | 被动:防御姿态 | 剑在人在/集结呐喊 | 无 | — |
+| [r03@0:44.4](https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=408593&end=414593) | 暗夜白昼 | 倒刺三叶虫 · 锯齿冲锋 | hit | 1/1 | 749K(吸830K) | 100%→69% | 剑在人在 | 集结呐喊 | 无 | — |
+| [r04@6:21.1](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=19569269&end=19575269) | 自走土元素 | 倒刺三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.19M(吸353K) | 100%→70% | 被动:法术反射 | 剑在人在/集结呐喊 | 无 | — |
+| [r13@0:43.7](https://www.warcraftlogs.com/reports/MVHjbrKhkRTBxvgz#fight=8&view=events&start=4475223&end=4481223) | 超大毛雷饱饱 | 倒刺三叶虫 · 锯齿冲锋 | hit | 1/1 | 715K(吸787K) | 100%→73% | 剑在人在+被动:防御姿态+外减:作茧缚命 | 集结呐喊 | 309K(蜿蜒打击) | — |
+| [r15@6:44.2](https://www.warcraftlogs.com/reports/nmjZHJXQPgzMYr2w#fight=12&view=events&start=7120929&end=7126929) | Grswarrior | 倒刺三叶虫 · 锯齿冲锋 | hit | 1/1 | 657K(吸642K) | 100%→84% | 剑在人在 | 全CD | 无 | — |
+| [r01@0:44.9](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=7794090&end=7800090) | Rosebankk | 倒刺三叶虫 · 锯齿冲锋 | immune | 1/0 | 0 | —→— | 纯裸吃 | 剑在人在/集结呐喊 | 无 | — |
+— WCL API (v1)：实时请求 0 次，缓存命中 196 次
