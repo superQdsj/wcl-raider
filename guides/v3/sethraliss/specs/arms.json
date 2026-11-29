@@ -1,0 +1,1001 @@
+{
+ "spec": "arms",
+ "name": "武器战",
+ "color": "#c69b6d",
+ "icon": "ability_warrior_savageblow",
+ "kit_src": [
+  "wowhead:118038",
+  "wowhead:97462",
+  "wowhead:23920",
+  "wowhead:386208",
+  "wowhead:6552"
+ ],
+ "kit": [
+  {
+   "icon": 118038,
+   "name": "剑在人在",
+   "text": "受到的所有伤害降低 30%，8 秒，约 2 分钟一次，主力减伤"
+  },
+  {
+   "icon": 97462,
+   "name": "集结呐喊",
+   "text": "全队加 10% 生命上限，10 秒，3 分钟一次；单独扛不住大伤"
+  },
+  {
+   "icon": 23920,
+   "name": "法术反射",
+   "text": "魔法伤害降低 20%，5 秒，约 20 秒一次，补两张常规牌的空档"
+  },
+  {
+   "icon": 386208,
+   "name": "防御姿态",
+   "text": "所有伤害降低 15%，切姿态就行；只当垫底，不算交牌",
+   "warn": true
+  },
+  {
+   "icon": 6552,
+   "name": "拳击",
+   "text": "主力打断，风暴之锤和震荡波停钢条"
+  }
+ ],
+ "tip_notes": {
+  "23920": {
+   "text": "只减魔法伤害，物理的震地、锯齿冲锋不吃这个减伤。",
+   "src": [
+    "wowhead:23920",
+    "arms-guide:L70"
+   ]
+  }
+ },
+ "talents": {
+  "hero": "屠戮者",
+  "string_from": "evidence/tstring-arms.json",
+  "sub": "高分记录里出现最多的一套，但 15 场里有 9 种写法，这套只是最常见的一种，导入后按习惯微调。",
+  "src": [
+   "talents-arms"
+  ],
+  "keys": [
+   {
+    "id": 1271926,
+    "name": "战场急救",
+    "text": "自我治疗额外提高 10%，胜利在望回血更多。",
+    "where": [
+     "t1"
+    ],
+    "src": [
+     "wowhead:1271926",
+     "talents-arms"
+    ]
+   },
+   {
+    "id": 29838,
+    "name": "复苏之风",
+    "text": "血量低于 35% 时每秒回 2%，被诱导打残后自己能缓一口。",
+    "where": [
+     "b3"
+    ],
+    "src": [
+     "wowhead:29838",
+     "talents-arms"
+    ]
+   },
+   {
+    "id": 1271925,
+    "name": "无所畏惧",
+    "text": "狂暴之怒冷却减半，还会解除减速。",
+    "where": [
+     "t3"
+    ],
+    "src": [
+     "wowhead:1271925",
+     "talents-arms"
+    ]
+   }
+  ]
+ },
+ "bosses": {
+  "b1": {
+   "plan": [
+    {
+     "use": [
+      23920,
+      386208
+     ],
+     "on": {
+      "spell": 1288457
+     },
+     "name": "法术反射 + 防御姿态",
+     "text": "挂着阵风还要吃第二下时开",
+     "src": [
+      "arms-guide:L12"
+     ]
+    },
+    {
+     "use": [
+      118038
+     ],
+     "on": {
+      "spell": 1310712
+     },
+     "name": "剑在人在",
+     "text": "狂风之力单独来不交，留着",
+     "src": [
+      "arms-guide:L11"
+     ]
+    }
+   ],
+   "do": {
+    "1288457": [
+     {
+      "kind": "do",
+      "icon": 23920,
+      "label": "开法术反射",
+      "text": "阵风没跳完又要吃蜿蜒打击或分摊，先开反射、切防御姿态。",
+      "src": [
+       "arms-guide:L12"
+      ]
+     },
+     {
+      "kind": "plain",
+      "icon": 118038,
+      "label": "剑在人在不顶用",
+      "text": "开着剑在人在吃阵风也掉到斩杀线，别指望它。",
+      "src": [
+       "arms-guide:L12"
+      ]
+     }
+    ],
+    "1310712": [
+     {
+      "kind": "skip",
+      "icon": 118038,
+      "label": "不用开",
+      "text": "单独来裸吃扛得住，治疗跟得上；靠走位别被吹进风圈。",
+      "src": [
+       "arms-guide:L11"
+      ]
+     }
+    ],
+    "1288087": [
+     {
+      "kind": "skip",
+      "icon": 118038,
+      "label": "分摊不用开",
+      "text": "身上没阵风就进去分摊，裸吃扛得住。",
+      "src": [
+       "arms-guide:L13"
+      ]
+     },
+     {
+      "kind": "plain",
+      "icon": 118038,
+      "label": "惊雷跑 20 码",
+      "text": "二段惊雷开什么都吃不住，一定跑出 20 码。",
+      "src": [
+       "arms-guide:L14"
+      ]
+     }
+    ]
+   },
+   "donts": [
+    {
+     "icons": [
+      1288457
+     ],
+     "cross": true,
+     "title": "挂着阵风别去吃第二下",
+     "text": "唯一的死亡就是阵风加蜿蜒打击，两下叠在一起直接倒。",
+     "src": [
+      "arms-guide:L12",
+      "arms-guide:L16"
+     ]
+    }
+   ],
+   "evidence": [
+    {
+     "text": "阵风叠蜿蜒打击，直接倒地",
+     "label": "r13 2:19.0",
+     "url": "https://www.warcraftlogs.com/reports/MVHjbrKhkRTBxvgz#fight=8&view=events&start=4651778&end=4657778"
+    },
+    {
+     "text": "阵风叠电闪雷鸣分摊，打到斩杀线",
+     "label": "r03 0:11.7",
+     "url": "https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=482435&end=488435"
+    },
+    {
+     "text": "开着剑在人在吃阵风，照样打到斩杀线",
+     "label": "r05 2:49.3",
+     "url": "https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=13534412&end=13540412"
+    },
+    {
+     "text": "没有阵风时进分摊，裸吃扛住",
+     "label": "r04 1:51.6",
+     "url": "https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=19409750&end=19415750"
+    },
+    {
+     "text": "狂风之力单独裸吃，扛住",
+     "label": "r03 0:09.4",
+     "url": "https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=480148&end=486148"
+    }
+   ]
+  },
+  "b2": {
+   "plan": [
+    {
+     "use": [
+      23920
+     ],
+     "on": {
+      "spell": 1293048
+     },
+     "name": "法术反射",
+     "text": "毒蛇风暴开反射吃，不用交大的",
+     "src": [
+      "arms-guide:L26"
+     ]
+    },
+    {
+     "use": [
+      118038
+     ],
+     "on": {
+      "spell": 264206
+     },
+     "name": "剑在人在",
+     "text": "躲路径为主，没把握时兜底",
+     "src": [
+      "arms-guide:L27",
+      "arms-guide:L29"
+     ]
+    }
+   ],
+   "do": {
+    "1293048": [
+     {
+      "kind": "do",
+      "icon": 23920,
+      "label": "开法术反射",
+      "text": "首跳击退加 8 秒自然伤害，开着反射吃，剑在人在留着。",
+      "src": [
+       "arms-guide:L26"
+      ]
+     }
+    ],
+    "1300227": [
+     {
+      "kind": "skip",
+      "icon": 118038,
+      "label": "不用开",
+      "text": "P2 全程跳伤，治疗跟得上，剑在人在留着。",
+      "src": [
+       "arms-guide:L25"
+      ]
+     }
+    ],
+    "264206": [
+     {
+      "kind": "plain",
+      "icon": 118038,
+      "label": "一定要躲",
+      "text": "钻地之震把血压低时被路径撞到，一下就倒。",
+      "src": [
+       "arms-guide:L27",
+       "arms-guide:L31"
+      ]
+     }
+    ],
+    "1289109": [
+     {
+      "kind": "skip",
+      "icon": 118038,
+      "label": "不用开",
+      "text": "被点时边走边躲脚下雷击，裸吃没出过事。",
+      "src": [
+       "arms-guide:L32"
+      ]
+     }
+    ]
+   },
+   "donts": [
+    {
+     "icons": [
+      264206
+     ],
+     "cross": true,
+     "title": "别在钻地路径上站",
+     "text": "唯一的死亡就是跳伤中被钻地撞到，牌都在手里没来得及交。",
+     "src": [
+      "arms-guide:L27",
+      "arms-guide:L31"
+     ]
+    }
+   ],
+   "evidence": [
+    {
+     "text": "钻地之震跳伤中被钻地撞到，直接倒地",
+     "label": "r09 2:43.6",
+     "url": "https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=4702578&end=4708578"
+    },
+    {
+     "text": "钻地之震裸吃，扛住",
+     "label": "r07 2:31.1",
+     "url": "https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=3761751&end=3767751"
+    },
+    {
+     "text": "雷霆喷吐裸吃 5 跳约 198 万，扛住",
+     "label": "r15 3:51.9",
+     "url": "https://www.warcraftlogs.com/reports/nmjZHJXQPgzMYr2w#fight=12&view=events&start=7685213&end=7691213"
+    },
+    {
+     "text": "同一刻 4 下近战平砍，打到残血",
+     "label": "r05 0:20.4",
+     "url": "https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=13984604&end=13990604"
+    }
+   ]
+  },
+  "b3": {
+   "plan": [
+    {
+     "use": [
+      97462
+     ],
+     "on": {
+      "spell": 1290531
+     },
+     "name": "集结呐喊",
+     "text": "诱导落地前交",
+     "src": [
+      "arms-guide:L41"
+     ]
+    },
+    {
+     "use": [
+      23920
+     ],
+     "on": {
+      "spell": 1290531
+     },
+     "name": "法术反射",
+     "text": "集结在冷却的那几轮诱导开",
+     "src": [
+      "arms-guide:L42"
+     ]
+    },
+    {
+     "use": [
+      118038
+     ],
+     "on": {
+      "spell": 266923
+     },
+     "name": "剑在人在",
+     "text": "长挡也救不了，血不满别挡线",
+     "src": [
+      "arms-guide:L40"
+     ]
+    }
+   ],
+   "do": {
+    "1290531": [
+     {
+      "kind": "do",
+      "icon": 97462,
+      "label": "开集结呐喊",
+      "text": "满血裸吃诱导也会被打到斩杀线，落地前交。",
+      "src": [
+       "arms-guide:L41"
+      ]
+     },
+     {
+      "kind": "do",
+      "icon": 23920,
+      "label": "开法术反射",
+      "text": "两张常规牌只够盖住几轮诱导，其余轮次开反射，效果差不多。",
+      "src": [
+       "arms-guide:L41",
+       "arms-guide:L42"
+      ]
+     }
+    ],
+    "266923": [
+     {
+      "kind": "skip",
+      "icon": 118038,
+      "label": "短挡不用开",
+      "text": "满血短挡（2.5 秒、5 跳以内）不用交；血没回来就换人挡。",
+      "src": [
+       "arms-guide:L40"
+      ]
+     },
+     {
+      "kind": "plain",
+      "icon": 118038,
+      "label": "长挡开牌也危险",
+      "text": "开着剑在人在和反射长挡，照样被打残。",
+      "src": [
+       "arms-guide:L40"
+      ]
+     }
+    ],
+    "1291815": [
+     {
+      "kind": "plain",
+      "icon": 386208,
+      "label": "马上走出电圈",
+      "text": "诱导落地后不到 1 秒走出去就不吃伤害。",
+      "src": [
+       "arms-guide:L43"
+      ]
+     }
+    ]
+   },
+   "donts": [
+    {
+     "icons": [
+      266923
+     ],
+     "cross": true,
+     "title": "诱导刚打完别去挡线",
+     "text": "唯一的死亡是血还没回来就接着挡镀流，6 跳一路打空。",
+     "src": [
+      "arms-guide:L40",
+      "arms-guide:L45"
+     ]
+    },
+    {
+     "icons": [
+      1290531
+     ],
+     "cross": true,
+     "title": "别攒着集结呐喊",
+     "text": "有人连续两轮诱导都裸吃打残，集结一直在手里没交。",
+     "src": [
+      "arms-guide:L46"
+     ]
+    }
+   ],
+   "evidence": [
+    {
+     "text": "两张牌都在手里，诱导裸吃打到斩杀线",
+     "label": "r05 0:46.5",
+     "url": "https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=14462704&end=14468704"
+    },
+    {
+     "text": "诱导裸吃，集结在手里没交",
+     "label": "r13 2:42.2",
+     "url": "https://www.warcraftlogs.com/reports/MVHjbrKhkRTBxvgz#fight=8&view=events&start=5724284&end=5730284"
+    },
+    {
+     "text": "下一轮诱导又裸吃，同样打残",
+     "label": "r13 3:05.3",
+     "url": "https://www.warcraftlogs.com/reports/MVHjbrKhkRTBxvgz#fight=8&view=events&start=5747371&end=5753371"
+    },
+    {
+     "text": "血没回来接着挡镀流，被打空",
+     "label": "r08 3:44.8",
+     "url": "https://www.warcraftlogs.com/reports/rwyxM3Th9DFbqB8v#fight=17&view=events&start=6224714&end=6230714"
+    },
+    {
+     "text": "开着剑在人在和反射长挡，照样打残",
+     "label": "r03 0:08.5",
+     "url": "https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=1509544&end=1515544"
+    }
+   ]
+  },
+  "b4": {
+   "plan": [
+    {
+     "use": [
+      118038
+     ],
+     "on": {
+      "spell": 1302618
+     },
+     "name": "剑在人在",
+     "text": "被邪恶冲锋冲到就交",
+     "src": [
+      "arms-guide:L54"
+     ]
+    },
+    {
+     "use": [
+      386208,
+      23920
+     ],
+     "on": {
+      "spell": 1302618
+     },
+     "name": "防御姿态 + 法术反射",
+     "text": "剑在人在冷却时接冲锋",
+     "src": [
+      "arms-guide:L55"
+     ]
+    },
+    {
+     "use": [
+      97462
+     ],
+     "on": {
+      "spell": 1300877
+     },
+     "name": "集结呐喊",
+     "text": "领腐化时交，默认不裸吃",
+     "src": [
+      "arms-guide:L58",
+      "arms-guide:L61"
+     ]
+    }
+   ],
+   "do": {
+    "1302618": [
+     {
+      "kind": "do",
+      "icon": 118038,
+      "label": "开剑在人在",
+      "text": "9 跳持续伤害，满血全牌在手裸吃也被打死过。",
+      "src": [
+       "arms-guide:L54"
+      ]
+     },
+     {
+      "kind": "do",
+      "icon": 386208,
+      "label": "切防御姿态",
+      "text": "剑在人在冷却时切防御姿态、开反射接，没出过残血。",
+      "src": [
+       "arms-guide:L55"
+      ]
+     }
+    ],
+    "1300877": [
+     {
+      "kind": "do",
+      "icon": 97462,
+      "label": "交常规牌",
+      "text": "领腐化时交剑在人在或集结呐喊，交了牌的从没掉到斩杀线。",
+      "src": [
+       "arms-guide:L58",
+       "arms-guide:L61"
+      ]
+     },
+     {
+      "kind": "plain",
+      "icon": 97462,
+      "label": "只领 1 层",
+      "text": "叠到 2 层单跳翻倍，几秒内倒。",
+      "src": [
+       "arms-guide:L56"
+      ]
+     }
+    ]
+   },
+   "donts": [
+    {
+     "icons": [
+      1300877
+     ],
+     "cross": true,
+     "title": "别领第二层腐化",
+     "text": "两次腐化死亡都是叠层后单跳变大，被打空。",
+     "src": [
+      "arms-guide:L56",
+      "arms-guide:L60"
+     ]
+    },
+    {
+     "icons": [
+      1302618
+     ],
+     "cross": true,
+     "title": "别裸吃邪恶冲锋",
+     "text": "满血全牌在手没交，冲锋 9 跳直接打死。",
+     "src": [
+      "arms-guide:L54"
+     ]
+    }
+   ],
+   "evidence": [
+    {
+     "text": "邪恶冲锋裸吃，满血被打死",
+     "label": "r10 0:23.1",
+     "url": "https://www.warcraftlogs.com/reports/q6mAK3DwvBV2FtGT#fight=22&view=events&start=7587028&end=7593028"
+    },
+    {
+     "text": "邪恶冲锋裸吃约 256 万，打到残血",
+     "label": "r03 2:04.0",
+     "url": "https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=2102142&end=2108142"
+    },
+    {
+     "text": "腐化叠层，单跳涨到约 30 万后倒地",
+     "label": "r04 3:07.7",
+     "url": "https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=20978266&end=20984266"
+    },
+    {
+     "text": "腐化只开了外减，照样倒地",
+     "label": "r13 0:52.9",
+     "url": "https://www.warcraftlogs.com/reports/MVHjbrKhkRTBxvgz#fight=8&view=events&start=6099916&end=6105916"
+    },
+    {
+     "text": "腐化交了剑在人在加集结，扛住",
+     "label": "r14 0:47.3",
+     "url": "https://www.warcraftlogs.com/reports/Xra2gck8z4dD1VvF#fight=1&view=events&start=11534915&end=11540915"
+    }
+   ]
+  }
+ },
+ "trash": {
+  "t0": {
+   "plan": [
+    {
+     "use": [
+      118038
+     ],
+     "on": {
+      "spell": 265966
+     },
+     "name": "剑在人在",
+     "text": "吃震地就交",
+     "src": [
+      "arms-guide:L70"
+     ]
+    },
+    {
+     "use": [
+      6552
+     ],
+     "on": {
+      "spell": 1291262
+     },
+     "name": "拳击",
+     "text": "断风暴能手的闪电箭",
+     "src": [
+      "arms-guide:L73"
+     ]
+    },
+    {
+     "use": [
+      107570,
+      46968
+     ],
+     "on": {
+      "spell": 1308113
+     },
+     "name": "风暴之锤 + 震荡波",
+     "text": "停流沙猎手的箭雨",
+     "src": [
+      "arms-guide:L73"
+     ]
+    }
+   ],
+   "do": {
+    "265966": [
+     {
+      "kind": "do",
+      "icon": 118038,
+      "label": "开剑在人在",
+      "text": "物理，反射挡不了，集结加反射也扛不住。",
+      "src": [
+       "arms-guide:L70"
+      ]
+     }
+    ],
+    "1291262": [
+     {
+      "kind": "do",
+      "icon": 6552,
+      "label": "拳击",
+      "text": "必断。",
+      "src": [
+       "arms-guide:L73"
+      ]
+     }
+    ],
+    "1308113": [
+     {
+      "kind": "do",
+      "icon": 107570,
+      "label": "风暴之锤",
+      "text": "箭雨是钢条，用风暴之锤或震荡波停。",
+      "src": [
+       "arms-guide:L73"
+      ]
+     }
+    ],
+    "1291399": [
+     {
+      "kind": "plain",
+      "icon": 118038,
+      "label": "减伤不够",
+      "text": "锯齿冲锋开了减伤也会打残，叠上别的伤害要小心。",
+      "src": [
+       "arms-guide:L74"
+      ]
+     }
+    ]
+   },
+   "evidence": [
+    {
+     "text": "满血裸吃震地，打到斩杀线",
+     "label": "r04 1:16.7",
+     "url": "https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=19264933&end=19270933"
+    },
+    {
+     "text": "集结加反射吃震地，照样打残",
+     "label": "r03 1:19.6",
+     "url": "https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=443742&end=449742"
+    },
+    {
+     "text": "蜿蜒打击加震地同一秒，直接倒地",
+     "label": "r02 1:09.4",
+     "url": "https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=5551252&end=5557252"
+    },
+    {
+     "text": "锯齿冲锋裸吃，打到残血",
+     "label": "r01 10:17.3",
+     "url": "https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=8366510&end=8372510"
+    }
+   ]
+  },
+  "t1": {
+   "plan": [
+    {
+     "use": [
+      6552
+     ],
+     "on": {
+      "spell": 1310683
+     },
+     "name": "拳击",
+     "text": "断育巢者的毒箭",
+     "src": [
+      "arms-guide:L73"
+     ]
+    },
+    {
+     "use": [
+      6552
+     ],
+     "on": {
+      "spell": 1293307
+     },
+     "name": "拳击",
+     "text": "断无信征服者的扰乱心智",
+     "src": [
+      "arms-guide:L73"
+     ]
+    }
+   ],
+   "do": {
+    "1308148": [
+     {
+      "kind": "do",
+      "icon": 1308148,
+      "label": "叫队友驱毒",
+      "text": "细胞毒素可以驱毒，武器战自己驱不掉，叠上锯齿冲锋第一时间叫驱。",
+      "src": [
+       "arms-guide:L74"
+      ]
+     }
+    ],
+    "1291399": [
+     {
+      "kind": "plain",
+      "icon": 118038,
+      "label": "减伤不够",
+      "text": "剑在人在、集结、防御姿态全开，叠上细胞毒素照样打残。",
+      "src": [
+       "arms-guide:L74"
+      ]
+     }
+    ],
+    "1310683": [
+     {
+      "kind": "do",
+      "icon": 6552,
+      "label": "拳击",
+      "text": "必断。",
+      "src": [
+       "arms-guide:L73"
+      ]
+     }
+    ],
+    "1293307": [
+     {
+      "kind": "do",
+      "icon": 6552,
+      "label": "拳击",
+      "text": "必断，漏了会被迷惑 5 秒。",
+      "src": [
+       "arms-guide:L73"
+      ]
+     }
+    ],
+    "272654": [
+     {
+      "kind": "plain",
+      "icon": 386208,
+      "label": "别抢仇恨",
+      "text": "三叶虫主母近战平砍很高，别抢坦克的怪。",
+      "src": [
+       "arms-guide:L75"
+      ]
+     }
+    ]
+   },
+   "evidence": [
+    {
+     "text": "三张减伤全开，叠细胞毒素照样打残",
+     "label": "r06 6:48.7",
+     "url": "https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=3713040&end=3719040"
+    },
+    {
+     "text": "细胞毒素两跳后被近战带走",
+     "label": "r12 7:59.3",
+     "url": "https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=15142124&end=15148124"
+    }
+   ]
+  },
+  "t2": {
+   "plan": [
+    {
+     "use": [
+      118038
+     ],
+     "on": {
+      "spell": 1293475
+     },
+     "name": "剑在人在",
+     "text": "吃释放电荷就交",
+     "src": [
+      "arms-guide:L69"
+     ]
+    },
+    {
+     "use": [
+      6552
+     ],
+     "on": {
+      "spell": 1291262
+     },
+     "name": "拳击",
+     "text": "断唤雷者的闪电箭",
+     "src": [
+      "arms-guide:L73"
+     ]
+    }
+   ],
+   "do": {
+    "1293475": [
+     {
+      "kind": "do",
+      "icon": 118038,
+      "label": "开剑在人在",
+      "text": "满血裸吃会打到斩杀线；只开集结扛不住。",
+      "src": [
+       "arms-guide:L69"
+      ]
+     }
+    ],
+    "1291262": [
+     {
+      "kind": "do",
+      "icon": 6552,
+      "label": "拳击",
+      "text": "必断。",
+      "src": [
+       "arms-guide:L73"
+      ]
+     }
+    ]
+   },
+   "evidence": [
+    {
+     "text": "满血两张牌在手，释放电荷裸吃打到斩杀线",
+     "label": "r15 16:39.2",
+     "url": "https://www.warcraftlogs.com/reports/nmjZHJXQPgzMYr2w#fight=12&view=events&start=7715965&end=7721965"
+    },
+    {
+     "text": "只开集结吃释放电荷，照样打残",
+     "label": "r14 17:17.9",
+     "url": "https://www.warcraftlogs.com/reports/Xra2gck8z4dD1VvF#fight=1&view=events&start=10862011&end=10868011"
+    }
+   ]
+  },
+  "t3": {
+   "plan": [
+    {
+     "use": [
+      23920
+     ],
+     "on": {
+      "spell": 267483
+     },
+     "name": "法术反射",
+     "text": "走廊撞上火花前开",
+     "src": [
+      "arms-guide:L71"
+     ]
+    },
+    {
+     "use": [
+      6552
+     ],
+     "on": {
+      "spell": 268013
+     },
+     "name": "拳击",
+     "text": "断妖术师的烈焰震击",
+     "src": [
+      "arms-guide:L73"
+     ]
+    }
+   ],
+   "do": {
+    "267483": [
+     {
+      "kind": "do",
+      "icon": 23920,
+      "label": "开法术反射",
+      "text": "开着反射被火花打到 3 次都是 0 伤；没开的那次直接倒地。",
+      "src": [
+       "arms-guide:L71"
+      ]
+     },
+     {
+      "kind": "plain",
+      "icon": 386208,
+      "label": "离远点",
+      "text": "火花会秒人，走廊里先保持距离，反射是兜底。",
+      "src": [
+       "arms-guide:L75"
+      ]
+     }
+    ],
+    "268013": [
+     {
+      "kind": "do",
+      "icon": 6552,
+      "label": "拳击",
+      "text": "必断。",
+      "src": [
+       "arms-guide:L73"
+      ]
+     }
+    ],
+    "1303486": [
+     {
+      "kind": "plain",
+      "icon": 118038,
+      "label": "只能硬吃",
+      "text": "10 秒 10 跳，驱不掉，武器战也免不掉，只能靠治疗硬扛。",
+      "src": [
+       "arms-guide:L78"
+      ]
+     }
+    ]
+   },
+   "evidence": [
+    {
+     "text": "开着反射被火花打到，0 伤",
+     "label": "r06 15:53.5",
+     "url": "https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=4257849&end=4263849"
+    },
+    {
+     "text": "开着反射被火花打到，0 伤",
+     "label": "r08 15:58.3",
+     "url": "https://www.warcraftlogs.com/reports/rwyxM3Th9DFbqB8v#fight=17&view=events&start=5824800&end=5830800"
+    },
+    {
+     "text": "没开反射被火花打到，直接倒地",
+     "label": "r09 23:36.4",
+     "url": "https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=5247293&end=5253293"
+    },
+    {
+     "text": "蚀骨践踏裸吃，扛住",
+     "label": "r12 26:11.4",
+     "url": "https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=16234313&end=16240313"
+    }
+   ]
+  }
+ }
+}

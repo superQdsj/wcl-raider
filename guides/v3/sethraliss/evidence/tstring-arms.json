@@ -1,0 +1,599 @@
+{
+ "summary": {
+  "total_runs": 15,
+  "available_runs": 15,
+  "unique_builds": 9,
+  "top_build_count": 3,
+  "consensus": "plurality",
+  "top_builds": [
+   {
+    "count": 3,
+    "sample": "r01_Rosebankk",
+    "string": "CcEAAAAAAAAAAAAAAAAAAAAAAgZmZmFzYmZGAAAghphZGmZbZmZmZYGzMAAAAAGLzMwEGLbDsAGwMMBmBbgZGGGMLzsNAzMAYGGA"
+   },
+   {
+    "count": 3,
+    "sample": "r05_Mjtwarrior",
+    "string": "CcEAAAAAAAAAAAAAAAAAAAAAAgZmZmFzYmZGAAAghphZGzMbmZmZGmxMDAAAAgxyMDMhxy2ALgBMDTgZwGYmhhBzyMbDwMDAmhBA"
+   },
+   {
+    "count": 2,
+    "sample": "r06_Timeovo",
+    "string": "CcEAAAAAAAAAAAAAAAAAAAAAAgZmZmFzYmZGAAAghphZGzMbLzMzMDzYmBAAAAwYZmBmwYZbgFwAmhJwMYDMzwwgZZmtBYmBAGGA"
+   }
+  ],
+  "varying_nodes": [
+   {
+    "name": "无所畏惧(Fearless/1271925)",
+    "picked": "14/15",
+    "ranks": {
+     "1": 14
+    }
+   },
+   {
+    "name": "战场急救(Field Dressing/1271926)",
+    "picked": "12/15",
+    "ranks": {
+     "1": 12
+    }
+   },
+   {
+    "name": "复苏之风(Second Wind/29838)",
+    "picked": "11/15",
+    "ranks": {
+     "1": 11
+    }
+   },
+   {
+    "name": "破裂投掷(Wrecking Throw/384110)",
+    "picked": "10/15",
+    "ranks": {
+     "1": 10
+    }
+   },
+   {
+    "name": "迅疾步法(Fast Footwork/382260)",
+    "picked": "7/15",
+    "ranks": {
+     "1": 7
+    }
+   },
+   {
+    "name": "战争大师(Master of Warfare/1269314)",
+    "picked": "6/15",
+    "ranks": {
+     "4": 6
+    }
+   },
+   {
+    "name": "战争大师(Master of Warfare/1269307)",
+    "picked": "5/15",
+    "ranks": {
+     "4": 5
+    }
+   },
+   {
+    "name": "滚石(Rumbling Earth/275339)",
+    "picked": "5/15",
+    "ranks": {
+     "1": 5
+    }
+   },
+   {
+    "name": "战争大师(Master of Warfare/1269306)",
+    "picked": "4/15",
+    "ranks": {
+     "4": 4
+    }
+   },
+   {
+    "name": "破胆怒吼(Intimidating Shout/5246)",
+    "picked": "1/15",
+    "ranks": {
+     "1": 1
+    }
+   }
+  ]
+ },
+ "player": "r01_Rosebankk",
+ "specId": 71,
+ "hero_tree": {
+  "en": "Slayer",
+  "zh": "屠戮者"
+ },
+ "string": "CcEAAAAAAAAAAAAAAAAAAAAAAgZmZmFzYmZGAAAghphZGmZbZmZmZYGzMAAAAAGLzMwEGLbDsAGwMMBmBbgZGGGMLzsNAzMAYGGA",
+ "talents": [
+  "Anger Management",
+  "Armored to the Teeth",
+  "Avatar",
+  "Barbaric Training",
+  "Battle Stance",
+  "Battlefield Commander",
+  "Bladestorm",
+  "Bloodletting",
+  "Bounding Stride",
+  "Broad Strokes",
+  "Cleave",
+  "Collateral Damage",
+  "Colossus Smash",
+  "Critical Thinking",
+  "Cruel Strikes",
+  "Culling Cyclone",
+  "Deadly Focus",
+  "Death Drive",
+  "Deep Wounds",
+  "Defensive Stance",
+  "Die by the Sword",
+  "Double Time",
+  "Dreadnaught",
+  "Executioner's Precision",
+  "Fearless",
+  "Fervor of Battle",
+  "Field Dressing",
+  "Frothing Berserker",
+  "Fueled by Violence",
+  "Heroic Leap",
+  "Honed Reflexes",
+  "Imminent Demise",
+  "Impale",
+  "Impending Victory",
+  "Improved Execute",
+  "Improved Overpower",
+  "Leeching Strikes",
+  "Massacre",
+  "Master of Warfare",
+  "Mortal Strike",
+  "Mortal Wounds",
+  "Opportunist",
+  "Overpower",
+  "Overwhelming Blades",
+  "Overwhelming Rage",
+  "Pain and Gain",
+  "Powerful Momentum",
+  "Rallying Cry",
+  "Reap the Storm",
+  "Reinforced Plates",
+  "Relentless Pursuit",
+  "Rend",
+  "Resonant Voice",
+  "Second Wind",
+  "Sharpened Blades",
+  "Shockwave",
+  "Show No Mercy",
+  "Slayer",
+  "Slayer's Dominance",
+  "Slayer's Malice",
+  "Spell Reflection",
+  "Stance Mastery",
+  "Storm Bolt",
+  "Strength of Arms",
+  "Sudden Death",
+  "Tactical Edge",
+  "Tactician",
+  "Two-Handed Weapon Specialization",
+  "Unhinged",
+  "Unrelenting Onslaught",
+  "Violent Euphoria",
+  "War Machine",
+  "Wild Strikes",
+  "Wrecking Throw"
+ ],
+ "talents_zh": {
+  "Anger Management": {
+   "zh": "愤怒掌控",
+   "spellId": 152278
+  },
+  "Armored to the Teeth": {
+   "zh": "全副武装",
+   "spellId": 384124
+  },
+  "Avatar": {
+   "zh": "天神下凡",
+   "spellId": 107574
+  },
+  "Barbaric Training": {
+   "zh": "野蛮训练",
+   "spellId": 383082
+  },
+  "Battle Stance": {
+   "zh": "战斗姿态",
+   "spellId": 386164
+  },
+  "Battlefield Commander": {
+   "zh": "战地统帅",
+   "spellId": 424742
+  },
+  "Bladestorm": {
+   "zh": "剑刃风暴",
+   "spellId": 227847
+  },
+  "Bloodletting": {
+   "zh": "放血",
+   "spellId": 383154
+  },
+  "Bounding Stride": {
+   "zh": "腾跃步伐",
+   "spellId": 202163
+  },
+  "Broad Strokes": {
+   "zh": "广域打击",
+   "spellId": 1261049
+  },
+  "Cleave": {
+   "zh": "顺劈斩",
+   "spellId": 845
+  },
+  "Collateral Damage": {
+   "zh": "间接伤害",
+   "spellId": 334779
+  },
+  "Colossus Smash": {
+   "zh": "巨人打击",
+   "spellId": 167105
+  },
+  "Critical Thinking": {
+   "zh": "暴虐成性",
+   "spellId": 389306
+  },
+  "Cruel Strikes": {
+   "zh": "残虐打击",
+   "spellId": 392777
+  },
+  "Culling Cyclone": {
+   "zh": "剔灭风暴",
+   "spellId": 444778
+  },
+  "Deadly Focus": {
+   "zh": "致命专注",
+   "spellId": 1270718
+  },
+  "Death Drive": {
+   "zh": "夺命动力",
+   "spellId": 444770
+  },
+  "Deep Wounds": {
+   "zh": "重伤",
+   "spellId": 1261060
+  },
+  "Defensive Stance": {
+   "zh": "防御姿态",
+   "spellId": 386208
+  },
+  "Die by the Sword": {
+   "zh": "剑在人在",
+   "spellId": 118038
+  },
+  "Double Time": {
+   "zh": "再度冲锋",
+   "spellId": 103827
+  },
+  "Dreadnaught": {
+   "zh": "悍勇无畏",
+   "spellId": 262150
+  },
+  "Executioner's Precision": {
+   "zh": "刽子手的精准",
+   "spellId": 386634
+  },
+  "Fearless": {
+   "zh": "无所畏惧",
+   "spellId": 1271925
+  },
+  "Fervor of Battle": {
+   "zh": "战斗狂热",
+   "spellId": 202316
+  },
+  "Field Dressing": {
+   "zh": "战场急救",
+   "spellId": 1271926
+  },
+  "Frothing Berserker": {
+   "zh": "暴乱狂战士",
+   "spellId": 392792
+  },
+  "Fueled by Violence": {
+   "zh": "残暴动力",
+   "spellId": 383103
+  },
+  "Heroic Leap": {
+   "zh": "英勇飞跃",
+   "spellId": 6544
+  },
+  "Honed Reflexes": {
+   "zh": "干练反射",
+   "spellId": 391271
+  },
+  "Imminent Demise": {
+   "zh": "殒命在即",
+   "spellId": 444769
+  },
+  "Impale": {
+   "zh": "穿刺",
+   "spellId": 383430
+  },
+  "Impending Victory": {
+   "zh": "胜利在望",
+   "spellId": 202168
+  },
+  "Improved Execute": {
+   "zh": "强化斩杀",
+   "spellId": 316405
+  },
+  "Improved Overpower": {
+   "zh": "强化压制",
+   "spellId": 385571
+  },
+  "Leeching Strikes": {
+   "zh": "吸血打击",
+   "spellId": 382258
+  },
+  "Massacre": {
+   "zh": "毁灭",
+   "spellId": 281001
+  },
+  "Master of Warfare": {
+   "zh": "战争大师",
+   "spellId": 1269307
+  },
+  "Mortal Strike": {
+   "zh": "致死打击",
+   "spellId": 12294
+  },
+  "Mortal Wounds": {
+   "zh": "致死之伤",
+   "spellId": 1261062
+  },
+  "Opportunist": {
+   "zh": "趁虚而入",
+   "spellId": 444774
+  },
+  "Overpower": {
+   "zh": "压制",
+   "spellId": 7384
+  },
+  "Overwhelming Blades": {
+   "zh": "压制之锋",
+   "spellId": 444772
+  },
+  "Overwhelming Rage": {
+   "zh": "怒不可挡",
+   "spellId": 382767
+  },
+  "Pain and Gain": {
+   "zh": "痛尽甘来",
+   "spellId": 382549
+  },
+  "Powerful Momentum": {
+   "zh": "奔战之姿",
+   "spellId": 1261050
+  },
+  "Rallying Cry": {
+   "zh": "集结呐喊",
+   "spellId": 97462
+  },
+  "Reap the Storm": {
+   "zh": "掠武风暴",
+   "spellId": 444775
+  },
+  "Reinforced Plates": {
+   "zh": "加固板甲",
+   "spellId": 382939
+  },
+  "Relentless Pursuit": {
+   "zh": "冷酷追杀",
+   "spellId": 444776
+  },
+  "Rend": {
+   "zh": "撕裂",
+   "spellId": 772
+  },
+  "Resonant Voice": {
+   "zh": "震音回荡",
+   "spellId": 1243660
+  },
+  "Second Wind": {
+   "zh": "复苏之风",
+   "spellId": 29838
+  },
+  "Sharpened Blades": {
+   "zh": "尖锐利刃",
+   "spellId": 383341
+  },
+  "Shockwave": {
+   "zh": "震荡波",
+   "spellId": 46968
+  },
+  "Show No Mercy": {
+   "zh": "绝不留情",
+   "spellId": 444771
+  },
+  "Slayer": {
+   "zh": "屠戮者",
+   "spellId": null
+  },
+  "Slayer's Dominance": {
+   "zh": "屠戮之霸",
+   "spellId": 444767
+  },
+  "Slayer's Malice": {
+   "zh": "屠戮者之怨",
+   "spellId": 444779
+  },
+  "Spell Reflection": {
+   "zh": "法术反射",
+   "spellId": 23920
+  },
+  "Stance Mastery": {
+   "zh": "姿态掌握",
+   "spellId": 1280961
+  },
+  "Storm Bolt": {
+   "zh": "风暴之锤",
+   "spellId": 107570
+  },
+  "Strength of Arms": {
+   "zh": "神兵之力",
+   "spellId": 400803
+  },
+  "Sudden Death": {
+   "zh": "猝死",
+   "spellId": 29725
+  },
+  "Tactical Edge": {
+   "zh": "战术优势",
+   "spellId": 1261051
+  },
+  "Tactician": {
+   "zh": "战术专家",
+   "spellId": 184783
+  },
+  "Two-Handed Weapon Specialization": {
+   "zh": "双手武器专精",
+   "spellId": 382896
+  },
+  "Unhinged": {
+   "zh": "迷狂乱舞",
+   "spellId": 386628
+  },
+  "Unrelenting Onslaught": {
+   "zh": "无情强袭",
+   "spellId": 444780
+  },
+  "Violent Euphoria": {
+   "zh": "狂烈快感",
+   "spellId": 1270717
+  },
+  "War Machine": {
+   "zh": "战争机器",
+   "spellId": 262231
+  },
+  "Wild Strikes": {
+   "zh": "狂野打击",
+   "spellId": 382946
+  },
+  "Wrecking Throw": {
+   "zh": "破裂投掷",
+   "spellId": 384110
+  }
+ },
+ "diffs": {
+  "r02_Crimsfeel": "IDENTICAL",
+  "r03_暗夜白昼": "IDENTICAL",
+  "r04_自走土元素": {
+   "removed": [
+    "复苏之风(Second Wind/29838)",
+    "破裂投掷(Wrecking Throw/384110)",
+    "战争大师(Master of Warfare/1269307)"
+   ],
+   "added": [
+    "迅疾步法(Fast Footwork/382260)",
+    "滚石(Rumbling Earth/275339)",
+    "战争大师(Master of Warfare/1269306)"
+   ]
+  },
+  "r05_Mjtwarrior": {
+   "removed": [
+    "破裂投掷(Wrecking Throw/384110)",
+    "战争大师(Master of Warfare/1269307)"
+   ],
+   "added": [
+    "迅疾步法(Fast Footwork/382260)",
+    "战争大师(Master of Warfare/1269314)"
+   ]
+  },
+  "r06_Timeovo": {
+   "removed": [
+    "战场急救(Field Dressing/1271926)",
+    "战争大师(Master of Warfare/1269307)"
+   ],
+   "added": [
+    "迅疾步法(Fast Footwork/382260)",
+    "战争大师(Master of Warfare/1269314)"
+   ]
+  },
+  "r07_小道老来俏": {
+   "removed": [
+    "战场急救(Field Dressing/1271926)",
+    "战争大师(Master of Warfare/1269307)"
+   ],
+   "added": [
+    "迅疾步法(Fast Footwork/382260)",
+    "战争大师(Master of Warfare/1269314)"
+   ]
+  },
+  "r08_Engelwarrior": {
+   "removed": [
+    "复苏之风(Second Wind/29838)",
+    "战争大师(Master of Warfare/1269307)"
+   ],
+   "added": [
+    "滚石(Rumbling Earth/275339)",
+    "战争大师(Master of Warfare/1269306)"
+   ]
+  },
+  "r09_一戰成名": {
+   "removed": [
+    "无所畏惧(Fearless/1271925)",
+    "战争大师(Master of Warfare/1269307)"
+   ],
+   "added": [
+    "破胆怒吼(Intimidating Shout/5246)",
+    "战争大师(Master of Warfare/1269306)"
+   ]
+  },
+  "r10_Genjibb": {
+   "removed": [
+    "破裂投掷(Wrecking Throw/384110)"
+   ],
+   "added": [
+    "迅疾步法(Fast Footwork/382260)"
+   ]
+  },
+  "r11_不睡午觉": {
+   "removed": [
+    "战场急救(Field Dressing/1271926)"
+   ],
+   "added": [
+    "滚石(Rumbling Earth/275339)"
+   ]
+  },
+  "r12_没事小红手丶": {
+   "removed": [
+    "破裂投掷(Wrecking Throw/384110)",
+    "战争大师(Master of Warfare/1269307)"
+   ],
+   "added": [
+    "迅疾步法(Fast Footwork/382260)",
+    "战争大师(Master of Warfare/1269314)"
+   ]
+  },
+  "r13_超大毛雷饱饱": {
+   "removed": [
+    "复苏之风(Second Wind/29838)",
+    "战争大师(Master of Warfare/1269307)"
+   ],
+   "added": [
+    "滚石(Rumbling Earth/275339)",
+    "战争大师(Master of Warfare/1269306)"
+   ]
+  },
+  "r14_鏖世美": {
+   "removed": [
+    "破裂投掷(Wrecking Throw/384110)"
+   ],
+   "added": [
+    "滚石(Rumbling Earth/275339)"
+   ]
+  },
+  "r15_Grswarrior": {
+   "removed": [
+    "复苏之风(Second Wind/29838)",
+    "战争大师(Master of Warfare/1269307)"
+   ],
+   "added": [
+    "迅疾步法(Fast Footwork/382260)",
+    "战争大师(Master of Warfare/1269314)"
+   ]
+  }
+ }
+}

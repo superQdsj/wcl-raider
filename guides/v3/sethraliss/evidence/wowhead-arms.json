@@ -1,0 +1,203 @@
+{
+ "6552": {
+  "name": "拳击",
+  "dispel": null,
+  "description": "用拳头击打目标，打断其正在施放的法术，并使其在5秒内不能施放该系法术。",
+  "aura": "",
+  "duration_ms": null,
+  "icon": "inv_gauntlets_04",
+  "cooldown_ms": 15000.0,
+  "charges": null,
+  "cooldown_mods": {
+   "391271": 14000.0
+  },
+  "id": 6552
+ },
+ "18499": {
+  "name": "狂暴之怒",
+  "dispel": "激怒",
+  "description": "变得狂暴，移除并免疫恐惧、闷棍和部分瘫痪效果，持续6秒。",
+  "aura": "免疫恐惧、闷棍和部分瘫痪效果。\n持续6秒",
+  "duration_ms": 6000.0,
+  "icon": "spell_nature_ancestralguardian",
+  "cooldown_ms": 60000.0,
+  "charges": null,
+  "cooldown_mods": {
+   "1271925": 30000.0
+  },
+  "id": 18499
+ },
+ "23920": {
+  "name": "法术反射",
+  "dispel": null,
+  "description": "天赋 武器, 狂怒\n举起你的武器，反射第一个对你施放的法术，同时使你受到的魔法伤害降低20%，持续5秒。\n防护\n举起你的盾牌，反射第一个对你施放的法术，同时使你受到的魔法伤害降低20%，持续5秒。",
+  "aura": "反射对你施放的一个法术。\n持续5秒",
+  "duration_ms": 5000.0,
+  "icon": "ability_warrior_shieldreflection",
+  "cooldown_ms": 25000.0,
+  "charges": 1,
+  "cooldown_mods": {
+   "71": 20000.0,
+   "213915": 35000.0,
+   "391271": 23000.0
+  },
+  "id": 23920
+ },
+ "29838": {
+  "name": "复苏之风",
+  "dispel": null,
+  "description": "天赋 当你在5秒以内没有受到任何伤害时，每1秒恢复6%的生命值。\n当你的生命值降至35%以下时，每1秒恢复2%的生命值。生命值越低，恢复量越高。",
+  "aura": "",
+  "duration_ms": null,
+  "icon": "ability_hunter_harass",
+  "cooldown_ms": null,
+  "charges": null,
+  "cooldown_mods": {},
+  "id": 29838
+ },
+ "46968": {
+  "name": "震荡波",
+  "dispel": null,
+  "description": "天赋 向前方锥形区域释放一道能量波，造成([20% of Attack Power])点伤害，并使10码范围内的所有敌人昏迷，持续2秒。",
+  "aura": "昏迷。",
+  "duration_ms": null,
+  "icon": "ability_warrior_shockwave",
+  "cooldown_ms": 40000.0,
+  "charges": null,
+  "cooldown_mods": {
+   "440992": 35000.0
+  },
+  "id": 46968
+ },
+ "52174": {
+  "name": "英勇飞跃",
+  "dispel": null,
+  "description": "朝目标区域腾空跃起，同时以毁灭性的力量重击地面，对8码范围内的所有敌人造成([23.5% of Attack Power])点物理伤害 [ 防护: 并重置嘲讽的剩余冷却时间]。",
+  "aura": "",
+  "duration_ms": null,
+  "icon": "ability_heroicleap",
+  "cooldown_ms": null,
+  "charges": null,
+  "cooldown_mods": {
+   "202163": 15000.0
+  },
+  "id": 52174
+ },
+ "97462": {
+  "name": "集结呐喊",
+  "dispel": null,
+  "description": "天赋 释放集结呐喊，使40码范围内的所有小队或团队成员的当前生命值和最大生命值提高10%，持续10秒。\n不在团队中时，获得的生命值提高50%。",
+  "aura": "",
+  "duration_ms": null,
+  "icon": "ability_warrior_rallyingcry",
+  "cooldown_ms": 180000.0,
+  "charges": null,
+  "cooldown_mods": {
+   "235941": 60000.0
+  },
+  "id": 97462
+ },
+ "107570": {
+  "name": "风暴之锤",
+  "dispel": null,
+  "description": "天赋 将你的武器掷向一名敌人，造成([28.5% of Attack Power])点物理伤害并使其昏迷4秒。 [风暴众锤: 额外击中附近的2名敌人，使其昏迷2秒。]",
+  "aura": "",
+  "duration_ms": null,
+  "icon": "warrior_talent_icon_stormbolt",
+  "cooldown_ms": 30000.0,
+  "charges": null,
+  "cooldown_mods": {
+   "391271": 27000.0,
+   "436162": 40000.0
+  },
+  "id": 107570
+ },
+ "118038": {
+  "name": "剑在人在",
+  "dispel": null,
+  "description": "天赋 使你的招架几率提高100%，并使你受到的所有伤害降低30%，持续8秒。",
+  "aura": "招架几率提高100%。\n受到的伤害降低30%。\n持续8秒",
+  "duration_ms": 8000.0,
+  "icon": "ability_warrior_challange",
+  "cooldown_ms": 120000.0,
+  "charges": null,
+  "cooldown_mods": {
+   "391271": 108000.0
+  },
+  "id": 118038
+ },
+ "202168": {
+  "name": "胜利在望",
+  "dispel": null,
+  "description": "天赋 立即攻击目标，造成([59% of Attack Power])点伤害，并为你恢复30%的最大生命值。\n杀死一个可为你提供经验值或荣誉值的敌人，将重置胜利在望的冷却时间并使其不消耗怒气。",
+  "aura": "",
+  "duration_ms": null,
+  "icon": "spell_impending_victory",
+  "cooldown_ms": 25000.0,
+  "charges": null,
+  "cooldown_mods": {},
+  "id": 202168
+ },
+ "384110": {
+  "name": "破裂投掷",
+  "dispel": null,
+  "description": "天赋 向敌人投掷你的武器，造成([600% of Attack Power])点物理伤害，无视护甲。最多对吸收护盾造成额外500%的伤害。",
+  "aura": "",
+  "duration_ms": null,
+  "icon": "warrior_talent_icon_mastercleaver",
+  "cooldown_ms": 45000.0,
+  "charges": null,
+  "cooldown_mods": {
+   "329033": 23000.0
+  },
+  "id": 384110
+ },
+ "386208": {
+  "name": "防御姿态",
+  "dispel": null,
+  "description": "天赋 防护\n防御性的战斗姿态，使你受到的所有伤害降低15%。\n效果一直持续直到主动取消。\n武器, 狂怒\n防御性的战斗姿态，使你受到的所有伤害降低15%，造成的所有伤害降低10%。\n效果一直持续直到主动取消。",
+  "aura": "受到的伤害降低15%。\n武器, 狂怒\n造成的伤害降低10%。\n[当攻击造成的伤害高于你最大生命值的20%时，伤害降低15%。]",
+  "duration_ms": null,
+  "icon": "ability_warrior_defensivestance",
+  "cooldown_ms": 3000.0,
+  "charges": null,
+  "cooldown_mods": {},
+  "id": 386208
+ },
+ "1271925": {
+  "name": "无所畏惧",
+  "dispel": null,
+  "description": "天赋 狂暴之怒的冷却时间缩短50%，且狂暴之怒会移除所有使移动速度降低的效果。",
+  "aura": "",
+  "duration_ms": null,
+  "icon": "ability_warrior_endlessrage",
+  "cooldown_ms": null,
+  "charges": null,
+  "cooldown_mods": {},
+  "id": 1271925
+ },
+ "1271926": {
+  "name": "战场急救",
+  "dispel": null,
+  "description": "天赋 受到的治疗效果提高3%，所有自我治疗效果额外提高10%。",
+  "aura": "",
+  "duration_ms": null,
+  "icon": "inv_misc_bandage_08",
+  "cooldown_ms": null,
+  "charges": null,
+  "cooldown_mods": {},
+  "id": 1271926
+ },
+ "1295247": {
+  "name": "浓缩银月城生命药水",
+  "dispel": null,
+  "description": "[Item Effect] 恢复209412点生命值。",
+  "aura": "",
+  "duration_ms": null,
+  "icon": "inv_potion_49",
+  "cooldown_ms": 300000.0,
+  "charges": null,
+  "cooldown_mods": {},
+  "id": 1295247
+ }
+}
