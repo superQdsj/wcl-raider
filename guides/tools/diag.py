@@ -2599,8 +2599,335 @@ def cmd_trash(client: Client, args: argparse.Namespace) -> str:
 
 
 # ============================================================================
-# 子命令 3：inspect（双向反查，逐条输出指定技能的 15 场原始受击明细，支持 --boss / --trash）
+# 子命令 3：spells（阶段 1 建/校职业卡用：从 runs.json 盘点本人施法、增益、宠物与异名配对）
 # ============================================================================
+
+def _load_spells_run(client: Client, sample: RunSample) -> Optional[Dict[str, Any]]:
+    run = load_run(client, f"{sample.code}#fight={sample.fid}")
+    player = run.find_player(sample.player)
+    if not player:
+        stderr(f"[spells] {sample.tag} ({sample.player}) 未找到玩家，跳过。")
+        return None
+    p_casts = full_events(run, "Casts", source=player.id)
+    p_buffs = full_events(run, "Buffs", target=player.id)
+    pet_ids = list(player.pets)
+    pet_casts: List[Tuple[str, Dict[str, Any]]] = []
+    for pid in pet_ids:
+        pname = run.actor_name(pid)
+        for ev in full_events(run, "Casts", source=pid):
+            if ev.get("type") == "cast":
+                pet_casts.append((pname, ev))
+
+    def ab_name(ev: Dict[str, Any]) -> str:
+        ab = ev.get("ability") or {}
+        if ab.get("name"):
+            return str(ab["name"])
+        gid = ev.get("abilityGameID")
+        if gid is not None and int(gid) in run.abilities:
+            return str(run.abilities[int(gid)].get("name") or gid)
+        return str(gid or "?")
+
+    casts_by_id: Dict[int, List[float]] = defaultdict(list)
+    names: Dict[int, str] = {}
+    for ev in p_casts:
+        if ev.get("type") != "cast":
+            continue
+        gid = ev.get("abilityGameID")
+        if gid is None:
+            continue
+        gid = int(gid)
+        casts_by_id[gid].append(float(ev.get("timestamp") or 0))
+        names.setdefault(gid, ab_name(ev))
+
+    # Buffs on player: apply/remove durations & source classification
+    buff_applies: Dict[int, List[Tuple[float, str]]] = defaultdict(list)
+    buff_durs: Dict[int, List[float]] = defaultdict(list)
+    open_apply: Dict[int, float] = {}
+    pet_id_set = set(pet_ids)
+    for ev in sorted(p_buffs, key=lambda x: float(x.get("timestamp") or 0)):
+        if ev.get("targetID") != player.id:
+            continue
+        et = ev.get("type")
+        gid = ev.get("abilityGameID")
+        if gid is None:
+            continue
+        gid = int(gid)
+        ts = float(ev.get("timestamp") or 0)
+        names.setdefault(gid, ab_name(ev))
+        sid = ev.get("sourceID")
+        if sid == player.id:
+            src_kind = "本人"
+        elif sid in pet_id_set:
+            src_kind = f"宠物:{run.actor_name(sid)}"
+        else:
+            src_kind = "他人"
+        if et in ("applybuff", "refreshbuff", "applybuffstack"):
+            if et == "applybuff":
+                buff_applies[gid].append((ts, src_kind))
+                open_apply[gid] = ts
+            elif gid not in open_apply:
+                buff_applies[gid].append((ts, src_kind))
+                open_apply[gid] = ts
+        elif et == "removebuff" and gid in open_apply:
+            dur = (ts - open_apply.pop(gid)) / 1000.0
+            if 0.05 <= dur <= 300.0:
+                buff_durs[gid].append(dur)
+
+    # Pair each player cast with applybuff on player within [-100ms, +800ms]
+    all_applies: List[Tuple[float, int]] = []
+    for bid, lst in buff_applies.items():
+        for ts, src_kind in lst:
+            if src_kind == "本人" or src_kind.startswith("宠物:"):
+                all_applies.append((ts, bid))
+    all_applies.sort()
+    pair_hits: Dict[Tuple[int, int], int] = Counter()
+    for cid, ts_list in casts_by_id.items():
+        for cts in ts_list:
+            seen_b: set = set()
+            for bts, bid in all_applies:
+                if bts < cts - 100.0:
+                    continue
+                if bts > cts + 800.0:
+                    break
+                seen_b.add(bid)
+            for bid in seen_b:
+                pair_hits[(cid, bid)] += 1
+
+    pet_cast_cnt: Dict[Tuple[str, int], int] = Counter()
+    for pname, ev in pet_casts:
+        gid = ev.get("abilityGameID")
+        if gid is None:
+            continue
+        gid = int(gid)
+        names.setdefault(gid, ab_name(ev))
+        pet_cast_cnt[(pname, gid)] += 1
+
+    return {
+        "tag": sample.tag,
+        "names": names,
+        "casts_by_id": dict(casts_by_id),
+        "buff_applies": {k: v for k, v in buff_applies.items()},
+        "buff_durs": {k: v for k, v in buff_durs.items()},
+        "pair_hits": dict(pair_hits),
+        "pet_cast_cnt": dict(pet_cast_cnt),
+    }
+
+
+def cmd_spells(client: Client, args: argparse.Namespace) -> str:
+    raw, samples = load_samples(Path(args.runs))
+    n_total = len(samples)
+    if not samples:
+        raise WCLError("runs.json 中没有样本。")
+
+    packs: List[Dict[str, Any]] = []
+    with ThreadPoolExecutor(max_workers=FETCH_WORKERS) as ex:
+        for res in ex.map(lambda s: _load_spells_run(client, s), samples):
+            if res is not None:
+                packs.append(res)
+    n_ok = len(packs)
+    if not n_ok:
+        raise WCLError("所有样本均未能解析出目标玩家。")
+
+    names: Dict[int, str] = {}
+    cast_cnt: Counter = Counter()
+    cast_runs: Counter = Counter()
+    cast_gaps: Dict[int, List[float]] = defaultdict(list)
+
+    buff_cnt: Counter = Counter()
+    buff_runs: Counter = Counter()
+    buff_durs: Dict[int, List[float]] = defaultdict(list)
+    buff_src: Dict[int, Counter] = defaultdict(Counter)
+
+    pair_hits: Counter = Counter()
+    pet_cnt: Counter = Counter()
+    pet_runs: Counter = Counter()
+
+    for pk in packs:
+        names.update(pk["names"])
+        for cid, ts_list in pk["casts_by_id"].items():
+            ts_sorted = sorted(ts_list)
+            cast_cnt[cid] += len(ts_sorted)
+            cast_runs[cid] += 1
+            for a, b in zip(ts_sorted, ts_sorted[1:]):
+                gap = (b - a) / 1000.0
+                if gap >= 3.0:
+                    cast_gaps[cid].append(gap)
+        for bid, lst in pk["buff_applies"].items():
+            buff_cnt[bid] += len(lst)
+            buff_runs[bid] += 1
+            for _, src_kind in lst:
+                buff_src[bid][src_kind] += 1
+        for bid, durs in pk["buff_durs"].items():
+            buff_durs[bid].extend(durs)
+        for pair, c in pk["pair_hits"].items():
+            pair_hits[pair] += c
+        for key, c in pk["pet_cast_cnt"].items():
+            pet_cnt[key] += c
+            pet_runs[key] += 1
+
+    # Top paired buff per cast
+    cast_to_buffs: Dict[int, List[Tuple[int, int]]] = defaultdict(list)
+    for (cid, bid), hits in pair_hits.items():
+        if hits >= max(1, int(cast_cnt[cid] * 0.2)):
+            cast_to_buffs[cid].append((bid, hits))
+    for cid in cast_to_buffs:
+        cast_to_buffs[cid].sort(key=lambda x: (-x[1], x[0]))
+
+    def dur_str(bid: int) -> str:
+        ds = buff_durs.get(bid)
+        if not ds:
+            return "—"
+        return f"{statistics.median(ds):.1f}s"
+
+    cls_label = raw.get("class") or "未知专精"
+    dung_label = raw.get("dungeon") or "未知副本"
+    lines = [
+        f"# 职业技能与增益盘点：{cls_label} · {dung_label}（有效样本 {n_ok}/{n_total} 场）",
+        "",
+        "## ① 候选防御 / 功能 / 异名施法（场均 ≤ 30，按场均升序）",
+    ]
+    cand_rows = []
+    high_freq = []
+    for cid, cnt in sorted(cast_cnt.items(), key=lambda kv: (kv[1] / n_ok, kv[0])):
+        avg = cnt / n_ok
+        if avg > 30.0:
+            high_freq.append(f"{names.get(cid, cid)}({cid})×{avg:.0f}/场")
+            continue
+        gaps = cast_gaps.get(cid)
+        gap_s = f"{min(gaps):.0f}s / 中位{statistics.median(gaps):.0f}s" if gaps else "—"
+        linked = []
+        for bid, hits in cast_to_buffs.get(cid, [])[:2]:
+            tag = "" if bid == cid else f"异名:{names.get(bid, bid)}({bid}) "
+            linked.append(f"{tag}{hits}/{cnt} 时长{dur_str(bid)}")
+        cand_rows.append([
+            str(cid), names.get(cid, str(cid)), f"{cast_runs[cid]}/{n_ok}",
+            str(cnt), f"{avg:.2f}", gap_s, "；".join(linked) or "—",
+        ])
+    lines.append(fmt.table(
+        ["施法ID", "技能名", "覆盖场数", "总次", "场均", "施法间隔(最小/中位)", "关联本人Buff(配对/中位时长)"],
+        cand_rows,
+    ))
+    if high_freq:
+        lines.append(f"\n> 高频常规输出/循环施法（场均 > 30，共 {len(high_freq)} 个）：{'、'.join(high_freq)}")
+
+    # Section ②: Cast ID != Buff ID mismatches
+    mismatch_rows = []
+    for cid, blist in sorted(cast_to_buffs.items()):
+        for bid, hits in blist:
+            if bid != cid and hits >= 2:
+                mismatch_rows.append([
+                    f"{names.get(cid, cid)} ({cid})",
+                    f"{names.get(bid, bid)} ({bid})",
+                    f"{hits}/{cast_cnt[cid]}",
+                    dur_str(bid),
+                ])
+    lines += ["", "## ② 施法 ID ≠ Buff ID 配对汇总"]
+    if mismatch_rows:
+        lines.append(fmt.table(["施法 (ID)", "本人 Buff (ID)", "配对/总施法", "Buff 中位时长"], mismatch_rows))
+    else:
+        lines.append("无显著异名配对。")
+
+    # Section ③: Player Buffs (focus on self/pet buffs & external defs; omit >80/run rotational procs unless pet/external)
+    buff_rows = []
+    for bid, cnt in sorted(buff_cnt.items(), key=lambda kv: (-buff_runs[kv[0]], kv[1] / n_ok, kv[0])):
+        src_top = buff_src[bid].most_common(1)[0][0] if buff_src[bid] else "—"
+        avg = cnt / n_ok
+        if src_top == "他人" and bid not in EXTERNAL_DEF_BUFF_IDS:
+            continue
+        if src_top == "本人" and avg > 30.0 and bid not in cast_cnt:
+            continue
+        buff_rows.append([
+            str(bid), names.get(bid, str(bid)), src_top,
+            f"{buff_runs[bid]}/{n_ok}", str(cnt), f"{avg:.2f}", dur_str(bid),
+        ])
+    lines += ["", "## ③ 本人增益 Buff（本人/宠物施加及已知外减，场均 ≤ 30）"]
+    if buff_rows:
+        lines.append(fmt.table(
+            ["Buff ID", "名称", "主要来源", "覆盖场数", "总次", "场均", "中位时长"],
+            buff_rows[:80],
+        ))
+    else:
+        lines.append("无。")
+
+    # Section ④: Pet casts
+    if pet_cnt:
+        pet_rows = [
+            [pname, str(cid), names.get(cid, str(cid)), f"{pet_runs[(pname, cid)]}/{n_ok}", str(cnt), f"{cnt / n_ok:.2f}"]
+            for (pname, cid), cnt in sorted(pet_cnt.items(), key=lambda kv: (kv[0][0], -kv[1]))
+            if cnt / n_ok <= 40.0
+        ]
+        if pet_rows:
+            lines += ["", "## ④ 宠物施法（场均 ≤ 40）"]
+            lines.append(fmt.table(["宠物", "施法ID", "技能名", "覆盖场数", "总次", "场均"], pet_rows[:40]))
+
+    return "\n".join(lines)
+
+
+# ============================================================================
+# 子命令 4：inspect（双向反查，逐条输出指定技能的 15 场原始受击明细，支持 --boss / --trash）
+# ============================================================================
+
+def _format_inspect_summary(
+    matched_waves: List[WaveRecord],
+    scope: str,
+    ability: str,
+    use_run_clock: bool,
+) -> List[str]:
+    total = len(matched_waves)
+    n_hit = sum(1 for w in matched_waves if w.outcome == "hit")
+    n_imm = sum(1 for w in matched_waves if w.outcome == "immune")
+    n_dod = sum(1 for w in matched_waves if w.outcome == "dodged")
+    n_nohp = sum(1 for w in matched_waves if w.outcome == "hit" and w.min_hp_pct is None)
+
+    def cov_bucket(w: WaveRecord) -> str:
+        if w.active_defs:
+            return "有主动减伤"
+        if w.passive_defs or w.ext_buffs:
+            return "仅被动或外减"
+        return "纯裸吃"
+
+    hits = [w for w in matched_waves if w.outcome == "hit"]
+    groups = ["纯裸吃", "有主动减伤", "仅被动或外减"]
+    g_rows = []
+    for g in groups:
+        sub = [w for w in hits if cov_bucket(w) == g]
+        if not sub:
+            continue
+        died = sum(1 for w in sub if w.died)
+        low20 = sum(1 for w in sub if w.min_hp_pct is not None and w.min_hp_pct < 20.0)
+        ge80 = sum(1 for w in sub if w.start_hp_pct is not None and w.start_hp_pct >= 80.0)
+        hps = [w.min_hp_pct for w in sub if w.min_hp_pct is not None]
+        min_hp_s = f"{min(hps):.0f}%" if hps else "—"
+        med_hp_s = f"{statistics.median(hps):.0f}%" if hps else "—"
+        ready_cnt = sum(1 for w in sub if w.ready_normal or w.ready_major)
+        g_rows.append([g, str(len(sub)), str(died), str(low20), str(ge80), str(ready_cnt), f"{min_hp_s} / {med_hp_s}"])
+
+    out = [
+        f"# 双向反查明细（{scope}）：{ability}（共 {total} 条，按最低剩血升序）",
+        f"- **全量统计**：命中 {n_hit} / 免疫 {n_imm} / 未中 {n_dod}" + (f"（命中缺血线 {n_nohp} 条）" if n_nohp else ""),
+    ]
+    if g_rows:
+        out.append(fmt.table(
+            ["覆盖分组(仅命中)", "条数", "死亡", "剩血<20%", "起手≥80%", "有牌就绪", "最低/中位剩血"],
+            g_rows,
+        ))
+
+    def fmt_rep(w: WaveRecord) -> str:
+        cov = w.active_defs + [f"被动:{x}" for x in w.passive_defs] + [f"外减:{x}" for x in w.ext_buffs]
+        def_s = "+".join(cov) if cov else "纯裸吃"
+        rd_s = "/".join(w.ready_normal + [f"*{x}" for x in w.ready_major]) or "全CD"
+        ref = wcl_ref(w.sample_tag, w.pull, w.run, w.wave_ts, use_run_clock=use_run_clock)
+        dead = "(死)" if w.died else ""
+        return f"{ref} {pct_str(w.start_hp_pct)}→{pct_str(w.min_hp_pct)}{dead} {fmt.num(w.total_dmg)} [{def_s} | 就绪:{rd_s}]"
+
+    bare_hits = [w for w in hits if cov_bucket(w) == "纯裸吃"]
+    non_bare_hits = [w for w in hits if cov_bucket(w) != "纯裸吃"]
+    if bare_hits:
+        out.append("- **纯裸吃最危 Top 3**：" + " ；".join(fmt_rep(w) for w in bare_hits[:3]))
+    if non_bare_hits:
+        out.append("- **非裸吃最危 Top 2（反例核查）**：" + " ；".join(fmt_rep(w) for w in non_bare_hits[:2]))
+    return out
+
 
 def cmd_inspect(client: Client, args: argparse.Namespace) -> str:
     if not args.trash and not args.boss:
@@ -2632,7 +2959,8 @@ def cmd_inspect(client: Client, args: argparse.Namespace) -> str:
 
     matched_waves.sort(key=lambda w: (w.min_hp_pct if w.min_hp_pct is not None else 999.0, -w.total_dmg))
     scope = "全本小怪" if args.trash else f"Boss {args.boss}"
-    lines = [f"# 双向反查明细（{scope}）：{args.ability}（共 {len(matched_waves)} 条，按最低剩血升序）"]
+    lines = _format_inspect_summary(matched_waves, scope, args.ability, use_run_clock=bool(args.trash))
+    lines.append("\n## 逐条明细")
     rows = []
     for w in matched_waves[: args.limit]:
         hp_s = f"{pct_str(w.start_hp_pct)}→{pct_str(w.min_hp_pct)}"
@@ -2679,6 +3007,9 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--want", type=int, default=15, help="目标样本数，默认 15")
     sp.add_argument("--out", required=True, help="输出 runs.json 路径")
 
+    spl = sub.add_parser("spells", help="盘点样本中本专精的施法、本人增益、宠物施法及异名 Buff 配对（建/校职业卡用）")
+    spl.add_argument("--runs", required=True, help="runs.json 路径")
+
     bp = sub.add_parser("boss", help="单 Boss 一屏 5 维诊断")
     bp.add_argument("--runs", required=True, help="runs.json 路径")
     bp.add_argument("--class", dest="cls", required=True, help="职业配置 JSON 路径")
@@ -2708,6 +3039,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     try:
         if args.cmd == "sample":
             out = cmd_sample(client, args)
+        elif args.cmd == "spells":
+            out = cmd_spells(client, args)
         elif args.cmd == "boss":
             out = cmd_boss(client, args)
         elif args.cmd == "trash":

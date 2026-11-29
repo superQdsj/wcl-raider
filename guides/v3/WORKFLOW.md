@@ -25,10 +25,10 @@
 
 | 文件 | 怎么来 | src 写法 |
 |---|---|---|
-| `<专精>-guide.md` | 把 guide.md 原样复制过来。复制后别再改，行号就是出处 | `<专精>-guide:L<行号>` |
-| `diag-<专精>-b1.md` … `-b4.md`、`diag-<专精>-trash.md` | `python3 guides/tools/diag.py boss --runs <runs.json> --class <配置> --boss N`，trash 同理 | `diag-<专精>-b1`、`diag-<专精>-trash` |
-| `wowhead.json`（追加） | 你的专精技能和天赋的说明，用 `wclr.wowhead.spells([...])` 拉，追加进去，别删已有条目 | `wowhead:<技能ID>` |
-| `talents-<专精>.json`、`tstring-<专精>.json` | `python3 guides/v3/tools/talents.py <runs.json> <副本> <专精>`，会自动反向解码核对 | `talents-<专精>` |
+| `<专精>-guide.md` | 把上游定稿的 `drafts/<spec>/guide.md` 原样复制过来作为冻结出处。复制后别再改，行号和日志链接都以它为准 | `<专精>-guide:L<行号>` |
+| `diag-<专精>-b1` … `-b4`、`diag-<专精>-trash` | **直接复用上游 `drafts/<spec>/diag/`，不需要重跑 `diag.py`**（`build.py` 会自动查找 `evidence/diag-*.md` 或对应 `drafts/<spec>/diag/*.txt`） | `diag-<专精>-b1`、`diag-<专精>-trash` |
+| `wowhead.json`（单写者合并） | 你的专精技能和天赋说明可用 `wclr.wowhead.spells([...])` 拉取（`build.py` 同时兼容 `desc` 与 `description`）。若多专精并行，**不要并发改 `wowhead.json`**，在交付说明里列新增技能 ID 由主会话统一合并 | `wowhead:<技能ID>` |
+| `talents-<专精>.json`、`tstring-<专精>.json` | `python3 guides/v3/tools/talents.py <runs.json> <副本> <专精>`，只存精简树并在 `tstring-*.json` 顶部生成频数/平票摘要（不要整读 `talents-*.json`） | `talents-<专精>` |
 
 已经有的共用依据：`guides/tools/mechanics/<副本>.mdt.lua`（`mdt:<NPC ID>`）、`trash-route.md`（`trash-route`），以及惩戒骑的 `diag-b*.md`（`diag-bN`）。可以引用，但别改。
 
@@ -41,19 +41,19 @@
 
 ## 3. 写 specs/<专精>.json
 
-结构完全照抄 `specs/ret.json`。各块怎么写：
+结构直接参照精简模板 `guides/v3/_shared/spec-template.json`（不要整读 43 KB 的 `specs/ret.json`）。各块怎么写：
 
 | 字段 | 写什么 | 限制 |
 |---|---|---|
 | `spec` | 必须和 `build.py` 里 `SPEC_CATALOG` 的 id 一致（arms / rogue / ele / dh / bm） | — |
 | `kit` | 顶部"我的按钮"栏：本专精常用的减伤、打断、驱散，各一句。全本通用的规则写在这里，只写一次，比如"保护祝福只挡物理" | 4–5 个 |
-| `bosses.bN.plan` | "大招怎么分"三格：大招 → 留给哪个机制 → 一句话 | 最多 3 格，每句 ≤24 字 |
+| `bosses.bN.plan` | "保命技能怎么分"三格：保命技能 → 留给哪个机制 → 一句话 | 最多 3 格，每句 ≤24 字 |
 | `bosses.bN.do.<技能ID>` | 挂在技能下面的"你要按的"。`kind`: do（要按）/ skip（不用按，图标变灰）/ plain（补充说明）。`label` 写按钮名或"不用开" | 每条 ≤44 字 |
 | `bosses.bN.trick` | 只有 guide 里有真正的技能组合时才写（如圣盾 + 牺牲）。`chart` 的时长必须来自技能说明 | 可省略 |
 | `bosses.bN.donts` | 别这样做 | 最多 2 条 |
-| `bosses.bN.evidence` | 从 guide 的"实测背书"里挑 4–6 个 WCL 链接，配一句白话说明 | — |
+| `bosses.bN.evidence` | 从冻结的 `evidence/<专精>-guide.md` 里原样挑 4–6 个 WCL 链接，配一句白话说明（build 会逐字核对链接） | — |
 | `trash.tN` | 同上：plan、do、evidence | — |
-| `talents` | `hero` 英雄天赋、`string_from` 指向 tstring 文件、`keys` 3–4 个这本用得上的天赋，`where` 指向用到它的段落 | 每条 ≤50 字 |
+| `talents` | `hero` 英雄天赋、`string_from` 指向 tstring 文件、`note` 按 `tstring-*.json` 的 `summary` 如实写频数/平票、`keys` 3–4 个这本用得上的天赋，`where` 指向用到它的段落 | 每条 ≤50 字 |
 
 **写作规则**（build 会拦下前三条）
 - 每条都要有 `src`。
@@ -73,7 +73,7 @@ python3 guides/v3/build.py sethraliss
 - 检查没过会列出每一处问题，逐条修掉再跑。
 - 通过后会生成 `sethraliss/sethraliss.html`。打开时在链接后加 `#<专精>` 就直接是你的专精视图。
 - 截图自查（headless Chrome）：桌面宽 1280，手机用 390 宽的 iframe 包一层。只看一遍，修一轮，不要反复截。
-- 别的 agent 同时也会跑 build。生成的 HTML 每次都是由所有专精文件重新拼出来的，互相覆盖没关系。如果检查报的是别人那份 JSON 的错，等一下再跑。
+- 并行做多个专精时，各自先跑 `python3 guides/v3/build.py <副本> --check` 自检，最终合并 `wowhead.json` 并生成成品 HTML 交给单写者（主会话）统一跑一遍，避免后完成者覆盖较新页面。
 
 ## 5. 交付
 
@@ -90,12 +90,10 @@ python3 guides/v3/build.py sethraliss
 - **中文怪名要和 NPC ID 对上。** 从日志 actors 里查名字和 gameID 的对应，不要按英文名自己翻译。
   - 反例：MDT 的 Static Anomaly（134691）在国服日志里叫"静电充能"。
 - **小怪分在哪段不靠印象。** 看 `evidence/trash-route.md`，它由 `tools/trash_route.py` 按"开打前已杀了几个首领"统计出来。
-- **这些标签都是 build 自动加的，JSON 里不要手写：**
-  - 类型标签：【打断】【钢条】【免控】。
-  - 伤害类型：物理、自然、暗影……
-  - 减益标签：流血、中毒、诅咒、魔法……
-  - 它们来自 Wowhead 说明和 MDT 标记，说明里没写就不显示。
-- **小怪的【钢条】**（打断不了、只能硬控）要有出处，比如 guide 里写了"用晕停它"。光凭 MDT 显示"不可打断"不够。
+- **标签来源区分清楚：**
+  - **小怪类型标签**（【打断】`kick` / 【钢条】`bar` / 【免控】`unstoppable`）：在 `dungeon.json` 的技能项里显式写 `type` 字段，build 会转成标签。
+  - **伤害类型**（物理、自然、暗影……）和 **减益标签**（流血、中毒、诅咒、魔法……）：由 build 自动从 Wowhead 说明和 MDT 标记生成，JSON 里不要手写；说明里没写就不显示。
+- **小怪的【钢条】**（`type: "bar"`，打断不了、只能硬控）必须有硬控确能阻止该机制的日志证据，比如 guide 里写了"用晕停它"。光凭 MDT 显示"不可打断"不够。
 - **Wowhead 说明里的伤害数字是基础值**，不能和 +23/+24 的实测数字混用。没有实测，就不写伤害数字。
 
 ## 新副本（不是新专精）时多做的事

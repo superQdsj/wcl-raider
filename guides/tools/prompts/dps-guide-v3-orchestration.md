@@ -5,7 +5,7 @@
 
 原则：数据交给脚本（串行抓取，WCL 有单 IP 频率限制），写作串行（一个写手），审判独立（一个全新上下文）。多个专精同时做时，抓数也要排队一个一个来，只有模型写稿的部分可以并行。
 
-禁读：`guides/<职业>/*.html`、`dist/`、`sources/*/icons.json`、`guides/tools/diag.py` 全文（用法看 `--help`）、其他专精的成稿（用本文末尾的格式卡代替）。读 diag 输出用 `grep -n` 取需要的段落。
+禁读：`guides/<职业>/*.html`、`guides/v3/*/*.html`、`dist/`、`sources/*/icons.json`、`guides/tools/diag.py` 全文（用法看 `--help`）、其他专精的成稿（用本文末尾的格式卡代替）。读 diag 输出用 `grep -n` 取需要的段落。
 
 ---
 
@@ -13,24 +13,26 @@
 
 1. 抽样：`python3 guides/tools/diag.py sample --dungeon <副本名> --class <专精中文名> --levels 24,23,22,21 --want 15 --out $S/runs.json`
    验收：12–15 场、报告和玩家都不重复。不足 12 场就停下来告诉用户。
-2. 配置：
+2. 技能盘点（建新卡或升级旧卡时必跑，沿用已确认 v3 卡可跳过）：
+   `CK spells $S` → 落盘 `$S/diag/spells.txt`，一次性列出本专精 15 场里所有本人施法、本人增益、宠物施法/增益、施法间隔、Buff 时长与「施法 ID ≠ Buff ID」配对。**不要手写临时 python 脚本翻 `wclr/` 源码。**
+3. 配置：
    - `$C` 已经是 v3 格式（`defensives` 带 `tier`）：**沿用**，不重建。职业卡和副本无关，换副本只核对差异。
-   - 否则按 `guides/tools/classes/paladin-ret.json` 的字段升级或新建 `$C`（`defensives` 的 `tier: normal|major`、`cd`、`dur`、`cleanse_immune`、`blocked_by_debuff`；`utilities`）。技能 ID 只从日志取，不凭记忆。
-3. 落盘：`CK dump $S --wowhead`（依次跑 boss 1–4 和 trash，不要加大 `--jobs`，写到 `$S/diag/*.txt`，每份首行是命令原文）。之后一律不带 `--wowhead`。
-4. 写 `$S/calibration.md`（不超过 40 行），从 `diag/*.txt` 的「② 手牌预算账」逐项抄：
+   - 否则依据第 2 步 `spells.txt` 按 `guides/tools/classes/paladin-ret.json` 的字段升级或新建 `$C`（`defensives` 的 `tier: normal|major`、`cd`、`dur`、`cleanse_immune`、`blocked_by_debuff`；`utilities`）。技能 ID 只从日志取，不凭记忆。注意区分「计入就绪分母的常规牌」与「算作承伤覆盖的减伤/种族牌」，避免让裸吃分母混入实际受保护波次。
+4. 落盘（配好职业卡后再跑一次）：`CK dump $S --wowhead`（依次跑 boss 1–4 和 trash，不要加大 `--jobs`，写到 `$S/diag/*.txt`，每份首行是命令原文）。之后一律不带 `--wowhead`。
+5. 写 `$S/calibration.md`（不超过 40 行），从 `diag/*.txt` 的「② 手牌预算账」逐项抄：
    - 常规减伤和大牌各是哪些技能，「分母口径」一行原文；
    - 施法 ID 和 Buff ID 不同的技能、被动护盾、锁牌 Debuff、宠物施法；
    - 0 施放的技能（必须列出，没有就写"无"）；
    - 疑点；
    - `$C` 是沿用的：只写和该专精上一个副本 `calibration.md` 的差异（新出现的施放、新的 0 施放、新需要驱散或免疫的 Debuff），没有差异就写"无"。
-5. 机制卡（**只在 `guides/tools/mechanics/<dungeon>.md` 不存在时做**，即这个副本的第一个专精）：
+6. 机制卡（**只在 `guides/tools/mechanics/<dungeon>.md` 不存在时做**，即这个副本的第一个专精）：
    - 先下载 MDT 快照：`python3 guides/tools/mdt.py --en "<副本英文名>" --out guides/tools/mechanics/<dungeon>.mdt.lua`（已存在就不要重新下载，它是固定版本）。
    - `CK mechanics $S` → 生成 `guides/tools/mechanics/<dungeon>.draft.md`：从 diag「① 机制速览」抽出的技能、ID、施放者、目标形态、周期、伤害绝对值、命中/躲避次数。「打断 / 驱散 / 吃控」一栏自动取自 MDT；和日志冲突的（例如 MDT 标可打断、日志里是瞬发）在 calibration.md 的疑点里列出。
    - 流程（中位时长、同场单位、击杀顺序、首次施放、小怪分段）由脚本从样本日志推出，协调者不改写。
    - 协调者只能补 Wowhead 说明里写明的内容（伤害属性、可否驱散），并注明来源；场地、走位、开门条件这类日志看不出来的**不写**，不猜。
    - 同时写一份 `<dungeon>.banned.txt`（可以为空，只有注释行）。
-6. **⏸ 人工确认点**：把 calibration.md（以及第 5 步的机制卡草稿）发给用户，得到确认后才进入阶段 2。
-   - 用户要求改配置时，改完重跑第 3 步。
+7. **⏸ 人工确认点**：把 calibration.md（以及第 6 步的机制卡草稿）发给用户，得到确认后才进入阶段 2。
+   - 用户要求改配置时，改完重跑第 4 步。
    - 用户只挑错，不填空。用户指出的问题先用日志核对（以日志为准），再修正。确认后草稿改名为 `<dungeon>.md`，删掉草稿说明段，写变更记录。
    确认后 commit：`runs.json`、`$C`、`diag/`、`calibration.md`，以及机制卡（如有）。
 
@@ -39,12 +41,13 @@
 每一节的做法：
 1. `grep -n` 读 `$S/diag/<节>.txt`。
 2. 每条结论都要先反查，并且一定用 CK 跑（这样会落盘、能被核对）：
-   `CK inspect $S --boss N --ability <ID> --only-hit`（小怪用 `--trash`），查纯裸吃时加 `--only-bare`；需要用明细表核对分母时，`--limit` 不小于表头"共 N 条"。
+   `CK inspect $S --boss N --ability <ID> --only-hit`（小怪用 `--trash`），查纯裸吃时加 `--only-bare`；需要用明细表核对分母时，`--limit` 不小于表头"共 N 条"（截断会被闸门打回）。
+   - `CK inspect` 默认只向 stdout 打印**全量摘要 + 最危代表/反例**（完整明细已落盘），确实需要逐行查看时再加 `--raw`。
    - 写「必交」：先看就绪未交、纯裸吃的样本，有没有真的残血或死亡；
    - 写「不交」：纯裸吃要真稳（排除外减和抬血掩护，核对起手血线）；
    - 写「免疫 / 清除 / 打断 / 驱散」：要有原始事件链接，分清"免伤但不清 Debuff""同毫秒清除""穿透不免疫"。
 3. 按格式卡写 `$S/<节>.md`，同时往 `$S/claims.json` 加这一节的条目（结构见下）。
-4. 写完跑 `CK check $S --allow-no-claims --quiet`，确认这一节没有 FAIL 再写下一节。
+4. 写完跑 `CK check $S --only <节> --quiet`（例如 `--only boss1`），确认这一节没有 FAIL 再写下一节。
 
 机制文字（场地、点名、走位、几波怪）只能来自 `guides/tools/mechanics/<dungeon>.md`、MDT、Wowhead、diag「① 机制速览」或用户，不能抄其他专精的稿子，也不能猜。写手只写本专精的应对。发现卡上没有的机制：不写进稿子，记进 calibration.md 的「机制待补」，由协调者交用户确认后补进机制卡。
 

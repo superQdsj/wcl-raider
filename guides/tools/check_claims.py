@@ -207,6 +207,35 @@ def cmd_dump(args):
     return 1 if bad else 0
 
 
+def cmd_spells(args):
+    src = Path(args.src)
+    argv = ['spells', '--runs', rel(src / 'runs.json')]
+    out = diag_dir(args) / 'spells.txt'
+    code, text = run_diag(argv, out)
+    sys.stdout.write(text)
+    print(f'\n[已落盘] {rel(out)}')
+    return code
+
+
+def summarize_inspect(text):
+    """提取 inspect 输出的全量摘要部分（去掉冗长明细表，省上下文 token）。"""
+    marker = '\n## 逐条明细'
+    if marker in text:
+        head, tail = text.split(marker, 1)
+        n_rows = sum(1 for l in tail.splitlines() if l.startswith('| [r'))
+        return head.rstrip() + f'\n（已省略 {n_rows} 行明细表，需全文请加 --raw 或直接查看落盘文件）\n'
+    # 兼容旧版未含全量汇总块的 inspect 输出：仅保留前 25 行 + 统计提示
+    lines = text.splitlines()
+    if len(lines) <= 30:
+        return text
+    rows, total = parse_tables(text)
+    shown = len(rows)
+    header = [l for l in lines if not l.startswith('|')][:5]
+    top_rows = [l for l in lines if l.startswith('| [r')][:5]
+    out = header + [f'- 明细表共显示 {shown}' + (f'/{total}' if total is not None else '') + ' 条（旧格式，仅预览前 5 条，全文请加 --raw）：'] + top_rows
+    return '\n'.join(out) + '\n'
+
+
 def cmd_inspect(args):
     src = Path(args.src)
     cls = Path(args.class_json) if args.class_json else guess_class_json(src)
@@ -227,7 +256,7 @@ def cmd_inspect(args):
     key = re.sub(r'[^\w]+', '_', args.ability).strip('_')
     out = diag_dir(args) / f'inspect-{scope}-{key}{suffix}.txt'
     code, text = run_diag(argv, out)
-    sys.stdout.write(text)
+    sys.stdout.write(text if args.raw else summarize_inspect(text))
     print(f'\n[已落盘] {rel(out)}')
     return code
 
@@ -365,24 +394,26 @@ def check_claim(rep, where, c, rules, md, files):
     rows, total = parse_tables(text)
     sel = filter_rows(rows, where_) if rows else []
     truncated = bool(rows) and total is not None and len(rows) < total
-    if 'm' in c:
-        base = filter_rows(rows, {k: v for k, v in where_.items() if k in ('cover', 'status')}) if rows else []
-        if rows and not truncated:
-            rep.ok(len(base) == c['m'], where, f'分母 m={c["m"]} 与明细表一致', f'分母 m={c["m"]}，明细表为 {len(base)}')
-        else:
-            rep.ok(has_number(text, c['m']), where, f'分母 m={c["m"]} 在来源原文中',
-                   f'分母 m={c["m"]} 在来源中找不到' + ('（明细表被 --limit 截断）' if truncated else ''))
-    if 'n' in c:
-        if rows and not truncated and where_:
-            rep.ok(len(sel) == c['n'], where, f'分子 n={c["n"]} 与明细表筛选一致', f'分子 n={c["n"]}，按 where 筛得 {len(sel)}')
-        else:
-            rep.ok(has_number(text, c['n']), where, f'分子 n={c["n"]} 在来源原文中', f'分子 n={c["n"]} 在来源中找不到')
-    if 'min_hp' in c:
-        hps = [h for h in (remaining(r) for r in (sel if where_ else rows)) if h is not None]
-        if hps and not truncated:
-            rep.ok(min(hps) == c['min_hp'], where, f'最低剩血 {c["min_hp"]}% 与明细表一致', f'最低剩血写 {c["min_hp"]}%，明细表为 {min(hps)}%')
-        else:
-            rep.ok(has_pct(text, c['min_hp']), where, f'最低剩血 {c["min_hp"]}% 在来源原文中', f'最低剩血 {c["min_hp"]}% 在来源中找不到')
+    if truncated and any(k in c for k in ('m', 'n', 'min_hp')):
+        rep.add('FAIL', where, f'明细表被 --limit 截断（显示 {len(rows)}/{total} 条），无法复算分母/分子/最低血线，请加大 --limit 重新 inspect')
+    else:
+        if 'm' in c:
+            base = filter_rows(rows, {k: v for k, v in where_.items() if k in ('cover', 'status')}) if rows else []
+            if rows:
+                rep.ok(len(base) == c['m'], where, f'分母 m={c["m"]} 与明细表一致', f'分母 m={c["m"]}，明细表为 {len(base)}')
+            else:
+                rep.ok(has_number(text, c['m']), where, f'分母 m={c["m"]} 在来源原文中', f'分母 m={c["m"]} 在来源中找不到')
+        if 'n' in c:
+            if rows and where_:
+                rep.ok(len(sel) == c['n'], where, f'分子 n={c["n"]} 与明细表筛选一致', f'分子 n={c["n"]}，按 where 筛得 {len(sel)}')
+            else:
+                rep.ok(has_number(text, c['n']), where, f'分子 n={c["n"]} 在来源原文中', f'分子 n={c["n"]} 在来源中找不到')
+        if 'min_hp' in c:
+            hps = [h for h in (remaining(r) for r in (sel if where_ else rows)) if h is not None]
+            if hps:
+                rep.ok(min(hps) == c['min_hp'], where, f'最低剩血 {c["min_hp"]}% 与明细表一致', f'最低剩血写 {c["min_hp"]}%，明细表为 {min(hps)}%')
+            else:
+                rep.ok(has_pct(text, c['min_hp']), where, f'最低剩血 {c["min_hp"]}% 在来源原文中', f'最低剩血 {c["min_hp"]}% 在来源中找不到')
     # 与 md 一致：数字写进了这条口诀或背书
     for key in ('n', 'm'):
         if key in c:
@@ -408,8 +439,15 @@ def cmd_check(args):
     for f in args.banned or []:
         banned += [l.strip() for l in Path(f).read_text(encoding='utf-8').splitlines()
                    if l.strip() and not l.startswith('#')]
+    sections = SECTIONS
+    if getattr(args, 'only', None):
+        want = [x.strip() for x in args.only.split(',') if x.strip()]
+        bad = [x for x in want if x not in SECTIONS]
+        if bad:
+            sys.exit(f'--only 含未知段落：{bad}（可选：{SECTIONS}）')
+        sections = [s for s in SECTIONS if s in want]
     mds = {}
-    for name in SECTIONS:
+    for name in sections:
         p = src / f'{name}.md'
         if not rep.ok(p.exists(), f'{name}.md', '存在', '缺失'):
             continue
@@ -811,7 +849,9 @@ def main(argv=None):
                    help='同时跑几节（默认 1：各节共用整场查询，串行时后几节全命中缓存；并发高还会触发 WCL 的 IP 限流）')
     p.add_argument('--only', help='只跑部分，如 boss2,trash')
 
-    p = common(sub.add_parser('inspect', help='跑 diag inspect 并落盘'))
+    p = common(sub.add_parser('spells', help='盘点样本中本专精的施法/增益/宠物及异名 Buff（阶段 1 建卡用）'))
+
+    p = common(sub.add_parser('inspect', help='跑 diag inspect 并落盘（默认只回显全量摘要，加 --raw 打印全文）'))
     p.add_argument('--class-json')
     g = p.add_mutually_exclusive_group(required=True)
     g.add_argument('--boss')
@@ -820,8 +860,10 @@ def main(argv=None):
     p.add_argument('--only-hit', action='store_true')
     p.add_argument('--only-bare', action='store_true')
     p.add_argument('--limit', type=int)
+    p.add_argument('--raw', action='store_true', help='向 stdout 打印完整明细表（默认只打全量摘要）')
 
     p = common(sub.add_parser('check', help='机械闸门：逐条 PASS/FAIL'))
+    p.add_argument('--only', help='只检查部分段落，如 boss1 或 boss1,boss2（写稿期逐节校验用）')
     p.add_argument('--claims', help='claims.json 路径，默认 <src>/claims.json')
     p.add_argument('--banned', action='append', help='禁用说法文件（每行一个正则，# 开头为注释），可重复')
     p.add_argument('--strict-numbers', action='store_true', help='稿件里的数字原文在 diag 中找不到也算 FAIL')
@@ -842,8 +884,8 @@ def main(argv=None):
     p.add_argument('--mdt', help='MDT 快照，默认 guides/tools/mechanics/<dungeon>.mdt.lua（不存在就留 <待补>）')
 
     args = ap.parse_args(argv)
-    return {'dump': cmd_dump, 'inspect': cmd_inspect, 'check': cmd_check, 'merge': cmd_merge,
-            'mechanics': cmd_mechanics}[args.cmd](args)
+    return {'dump': cmd_dump, 'spells': cmd_spells, 'inspect': cmd_inspect, 'check': cmd_check,
+            'merge': cmd_merge, 'mechanics': cmd_mechanics}[args.cmd](args)
 
 
 if __name__ == '__main__':

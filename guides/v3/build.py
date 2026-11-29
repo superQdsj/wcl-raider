@@ -60,14 +60,54 @@ LIMITS = {"talent": 50, "what": 48, "cap": 30, "note": 50, "all": 70, "plan": 24
 
 
 class Checker:
-    def __init__(self, ddir: Path):
+    def __init__(self, ddir: Path, wowhead: dict | None = None):
         self.ddir = ddir
         self.errors: list[str] = []
         ev = ddir / "evidence"
-        wh = ev / "wowhead.json"
-        self.wowhead = json.loads(wh.read_text(encoding="utf-8")) if wh.is_file() else {}
+        if wowhead is not None:
+            self.wowhead = wowhead
+        else:
+            wh = ev / "wowhead.json"
+            self.wowhead = json.loads(wh.read_text(encoding="utf-8")) if wh.is_file() else {}
         self.ev = ev
         self._lines: dict[str, list[str]] = {}
+        self._texts: dict[str, str] = {}
+        self._draft_dirs: dict[str, Path] = self._index_draft_dirs(ddir / "drafts")
+
+    @staticmethod
+    def _index_draft_dirs(drafts_root: Path) -> dict[str, Path]:
+        # Map short spec id (e.g. ret/bm/rogue/ele/dh/arms) -> drafts/<full-spec> if present
+        aliases = {
+            "ret": "paladin-retribution",
+            "arms": "warrior-arms",
+            "rogue": "rogue-subtlety",
+            "ele": "shaman-elemental",
+            "dh": "demonhunter-devourer",
+            "bm": "hunter-beastmastery",
+        }
+        out: dict[str, Path] = {}
+        if drafts_root.is_dir():
+            for sid, full in aliases.items():
+                p = drafts_root / full
+                if p.is_dir():
+                    out[sid] = p
+        return out
+
+    def _has_diag(self, s: str) -> bool:
+        if (self.ev / f"{s}.md").is_file():
+            return True
+        m = re.fullmatch(r"diag-([a-z]+)-(b\d|trash)", s)
+        if m and m[1] in self._draft_dirs:
+            sec = "trash" if m[2] == "trash" else f"boss{m[2][1:]}"
+            if (self._draft_dirs[m[1]] / "diag" / f"{sec}.txt").is_file():
+                return True
+        return False
+
+    def guide_text(self, sid: str) -> str:
+        if sid not in self._texts:
+            p = self.ev / f"{sid}-guide.md"
+            self._texts[sid] = p.read_text(encoding="utf-8") if p.is_file() else ""
+        return self._texts[sid]
 
     def err(self, where: str, msg: str) -> None:
         self.errors.append(f"{where}: {msg}")
@@ -83,9 +123,13 @@ class Checker:
                 if not (self.ev / f"{s}.json").is_file():
                     self.err(where, f"{s} 找不到 evidence/{s}.json")
                 continue
-            if s == "trash-route" or re.fullmatch(r"diag(-[a-z]+)?-trash", s):
+            if s == "trash-route":
                 if not (self.ev / f"{s}.md").is_file():
                     self.err(where, f"{s} 找不到 evidence/{s}.md")
+                continue
+            if re.fullmatch(r"diag(-[a-z]+)?-trash", s):
+                if not self._has_diag(s):
+                    self.err(where, f"{s} 找不到 evidence/{s}.md 或对应 drafts/*/diag/trash.txt")
                 continue
             if s.startswith("mdt:"):
                 if f'["id"] = {s[4:]},' not in self._mdt():
@@ -95,8 +139,8 @@ class Checker:
                 if s[8:] not in self.wowhead:
                     self.err(where, f"{s} 不在 evidence/wowhead.json")
             elif re.fullmatch(r"diag(-[a-z]+)?-b\d", s):
-                if not (self.ev / f"{s}.md").is_file():
-                    self.err(where, f"{s} 找不到 evidence/{s}.md")
+                if not self._has_diag(s):
+                    self.err(where, f"{s} 找不到 evidence/{s}.md 或对应 drafts/*/diag/bossN.txt")
             elif m := re.fullmatch(r"([a-z]+-guide):L(\d+)", s):
                 lines = self._lines.setdefault(m[1], self._read(m[1]))
                 n = int(m[2])
@@ -213,9 +257,31 @@ def check(d: dict, specs: list[dict], ck: Checker) -> None:
         if r not in known:
             ck.err("route", f"{r} 既不是首领也不是小怪段")
     bosses = {b["id"]: b for b in d["bosses"]}
+    valid_specs = {s[0] for s in SPEC_CATALOG}
+    valid_do_kinds = {None, "do", "skip", "plain"}
+    wcl_url_re = re.compile(r"^https://(?:www\.|cn\.)?warcraftlogs\.com/reports/[A-Za-z0-9]+")
+    seen_specs: set[str] = set()
+
+    def check_evidence(where: str, sid: str, evs: list[dict]) -> None:
+        gtxt = ck.guide_text(sid)
+        for i, e in enumerate(evs):
+            url = (e.get("url") or "").strip()
+            if not wcl_url_re.match(url):
+                ck.err(f"{where}.evidence[{i}]", f"非法 WCL 链接：{url!r}")
+            elif gtxt and url not in gtxt:
+                ck.err(f"{where}.evidence[{i}]", f"链接未逐字出现在 evidence/{sid}-guide.md：{url}")
+
     for sp in specs:
+        sid = sp.get("spec", "")
+        if sid not in valid_specs:
+            ck.err(f"spec:{sid}", f"未知专精 id（必须在 SPEC_CATALOG 中：{sorted(valid_specs)}）")
+        elif sid in seen_specs:
+            ck.err(f"spec:{sid}", "重复的专精 id")
+        seen_specs.add(sid)
+        if len(sp.get("kit", [])) > 5:
+            ck.err(f"{sid}.kit", f"kit 超出上限（{len(sp['kit'])}/5）")
         if tl := sp.get("talents"):
-            w0 = f"{sp['spec']}.talents"
+            w0 = f"{sid}.talents"
             ck.src(w0, tl.get("src"))
             if not (ck.ddir / tl["string_from"]).is_file():
                 ck.err(w0, f"找不到天赋串文件 {tl['string_from']}")
@@ -226,21 +292,28 @@ def check(d: dict, specs: list[dict], ck: Checker) -> None:
                     if x not in known:
                         ck.err(f"{w0}.{k['name']}", f"where 指向不存在的段落 {x}")
     for sp in specs:
+        sid = sp["spec"]
         for tid, st in sp.get("trash", {}).items():
-            w0 = f"{sp['spec']}.{tid}"
+            w0 = f"{sid}.{tid}"
             if tid not in trash:
                 ck.err(w0, "副本里没有这个小怪段")
                 continue
             ids = {str(a["id"]) for m in trash[tid]["mobs"] for a in m["skills"]}
-            for i, p in enumerate(st.get("plan", [])):
+            plans = st.get("plan", [])
+            if len(plans) > 3:
+                ck.err(f"{w0}.plan", f"plan 超出上限（{len(plans)}/3）")
+            for i, p in enumerate(plans):
                 ck.src(f"{w0}.plan{i+1}", p.get("src"))
                 ck.text(f"{w0}.plan{i+1}", p["text"], "plan")
             for aid, items in st.get("do", {}).items():
                 if aid not in ids:
                     ck.err(f"{w0}.do", f"技能 {aid} 不在这一段的小怪技能里")
                 for it in items:
+                    if it.get("kind") not in valid_do_kinds:
+                        ck.err(f"{w0}.do.{aid}", f"非法 kind：{it.get('kind')!r}（仅允许 do/skip/plain）")
                     ck.src(f"{w0}.do.{aid}", it.get("src"))
                     ck.text(f"{w0}.do.{aid}", it["text"], "do")
+            check_evidence(w0, sid, st.get("evidence", []))
     for sp in specs:
         sid = sp["spec"]
         ck.src(f"{sid}.kit", sp.get("kit_src"))
@@ -253,13 +326,18 @@ def check(d: dict, specs: list[dict], ck: Checker) -> None:
                 ck.err(w0, "副本里没有这个首领")
                 continue
             ids = {str(a["id"]) for a in bosses[bid]["abilities"]}
-            for i, p in enumerate(sb.get("plan", [])):
+            plans = sb.get("plan", [])
+            if len(plans) > 3:
+                ck.err(f"{w0}.plan", f"plan 超出上限（{len(plans)}/3）")
+            for i, p in enumerate(plans):
                 ck.src(f"{w0}.plan{i+1}", p.get("src"))
                 ck.text(f"{w0}.plan{i+1}", p["text"], "plan")
             for aid, items in sb.get("do", {}).items():
                 if aid not in ids:
                     ck.err(f"{w0}.do", f"技能 {aid} 不在这个首领的 abilities")
                 for it in items:
+                    if it.get("kind") not in valid_do_kinds:
+                        ck.err(f"{w0}.do.{aid}", f"非法 kind：{it.get('kind')!r}（仅允许 do/skip/plain）")
                     ck.src(f"{w0}.do.{aid}", it.get("src"))
                     ck.text(f"{w0}.do.{aid}", it["text"], "do")
             if tr := sb.get("trick"):
@@ -267,9 +345,13 @@ def check(d: dict, specs: list[dict], ck: Checker) -> None:
                 for st in tr["steps"]:
                     ck.text(f"{w0}.trick", st["text"], "step")
                 ck.text(f"{w0}.trick.caption", tr.get("chart", {}).get("caption", ""), "caption")
-            for dn in sb.get("donts", []):
+            donts = sb.get("donts", [])
+            if len(donts) > 2:
+                ck.err(f"{w0}.donts", f"donts 超出上限（{len(donts)}/2）")
+            for dn in donts:
                 ck.src(f"{w0}.dont", dn.get("src"))
                 ck.text(f"{w0}.dont", dn["text"], "dont")
+            check_evidence(w0, sid, sb.get("evidence", []))
 
 
 # ---------------------------------------------------------------- render helpers
@@ -294,10 +376,15 @@ EN_SCHOOLS = {"Physical": "物理", "Nature": "自然", "Shadow": "暗影", "Fir
 WOWHEAD: dict = {}
 
 
+def _wh_desc(w: dict) -> str:
+    """兼容 evidence/wowhead.json 的 desc 与 wclr.wowhead.spells() 返回的 description。"""
+    return w.get("desc") or w.get("description") or ""
+
+
 def schools(spell: int) -> list[str]:
     """Damage schools straight from the Wowhead tooltip text; nothing inferred."""
     w = WOWHEAD.get(str(spell)) or {}
-    text = (w.get("desc") or "") + " " + (w.get("aura") or "")
+    text = _wh_desc(w) + " " + (w.get("aura") or "")
     found = re.findall(r"点(物理|自然|暗影|火焰|冰霜|奥术|神圣)伤害", text)
     found += [EN_SCHOOLS[x] for x in re.findall(r"\d+ (Physical|Nature|Shadow|Fire|Frost|Arcane|Holy) damage", text)]
     return list(dict.fromkeys(found))
@@ -322,7 +409,7 @@ def debuffs(spell: int) -> list[str]:
     """Debuff kinds from official text only: Wowhead dispel type, MDT dispel flags, and 流血 in the tooltip."""
     w = WOWHEAD.get(str(spell)) or {}
     found = []
-    text = (w.get("desc") or "") + " " + (w.get("aura") or "")
+    text = _wh_desc(w) + " " + (w.get("aura") or "")
     if "流血" in text:
         found.append("流血")
     if w.get("dispel") in DEBUFFS:
@@ -533,7 +620,7 @@ def render_plan(sid: str, plan: list[dict]) -> str:
                 tgt = f'<i class="to"></i><span class="tgt face"><img src="{npc(on["npc"])}" alt=""></span>'
         slots.append(f'<div class="slot"><div class="icons">{big}{tgt}</div>'
                      f'<div><b>{html.escape(p["name"])}</b><span class="t">{t(p["text"])}</span></div></div>')
-    return f'<div class="plan" data-for="{sid}" aria-label="这场大招怎么分">{"".join(slots)}</div>'
+    return f'<div class="plan" data-for="{sid}" aria-label="这场保命技能怎么分">{"".join(slots)}</div>'
 
 
 def render_chart(ch: dict) -> str:
@@ -710,7 +797,7 @@ def tip_data(page: str, d: dict, ddir: Path, specs: list[dict] = ()) -> dict:
             if a.get("type"):
                 tip["k"] = TYPE_CHIP[a["type"]][0]
         elif w.get("name"):
-            tip = {"n": w["name"], "d": clean_desc(w.get("desc") or w.get("aura") or "")}
+            tip = {"n": w["name"], "d": clean_desc(_wh_desc(w) or w.get("aura") or "")}
         else:
             continue
         if sch := schools(sid):
@@ -736,14 +823,13 @@ def trash_tag(title: str) -> str:
 def render_page(d: dict, specs: list[dict], css: str) -> str:
     have = {s["spec"]: s for s in specs}
     banner = ensure_copy(ROOT / d["banner"], f"dungeon-{Path(d['banner']).name}")
-    ready, wip = [], []
+    ready = []
     for sid, name, color, icon in SPEC_CATALOG:
+        if sid not in have:  # 还没做的专精不显示按钮
+            continue
         src = ensure_copy(ROOT / "site/img/icons" / f"{icon}.jpg", f"spec-{icon}.jpg")
-        if sid in have:
-            ready.append(f'<button class="spec" data-spec="{sid}" style="--c:{color}" aria-pressed="false"><img src="{src}" alt="">{name}</button>')
-        else:
-            wip.append(f'<button class="spec" style="--c:{color}" disabled><img src="{src}" alt="">{name} <small>制作中</small></button>')
-    chips = ready + [f'<button class="spec none" data-spec="none" style="--c:{NONE_COLOR}" aria-pressed="false">只看副本机制</button>'] + wip
+        ready.append(f'<button class="spec" data-spec="{sid}" style="--c:{color}" aria-pressed="false"><img src="{src}" alt="">{name}</button>')
+    chips = ready + [f'<button class="spec none" data-spec="none" style="--c:{NONE_COLOR}" aria-pressed="false">只看副本机制</button>']
     kits = "".join(
         f'<div class="kit" data-for="{s["spec"]}">' + "".join(
             f'<span class="{"warn" if k.get("warn") else ""}">{ic(k["icon"], "ic xs")}<b>{html.escape(k["name"])}</b>{t(k["text"])}</span>'
@@ -951,10 +1037,12 @@ def main() -> int:
     specs = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((ddir / "specs").glob("*.json"))]
     order = [s[0] for s in SPEC_CATALOG]
     specs.sort(key=lambda s: order.index(s["spec"]) if s["spec"] in order else 99)
+    WOWHEAD.clear()
     WOWHEAD.update(json.loads((ddir / "evidence" / "wowhead.json").read_text(encoding="utf-8")))
     if mdt_path(ddir).is_file():
+        MDT_FLAGS.clear()
         MDT_FLAGS.update(load_mdt_flags(mdt_path(ddir).read_text(encoding="utf-8")))
-    ck = Checker(ddir)
+    ck = Checker(ddir, wowhead=WOWHEAD)
     check(d, specs, ck)
     if ck.errors:
         print(f"检查没过（{len(ck.errors)} 处）：")

@@ -337,41 +337,114 @@ def main() -> None:
     hero = detect_hero_tree(base_w, spec)
     maj_cnt = str_counts[st]
     # Resolve Chinese names for all diff talents (+ selected talents when writing tstring.json)
+    def node_sig(w_map: Dict[int, Dict[str, Any]]) -> Dict[Tuple[int, int], Tuple[str, Optional[int], int]]:
+        sig: Dict[Tuple[int, int], Tuple[str, Optional[int], int]] = {}
+        for nid, t in w_map.items():
+            n = nodes.get(nid)
+            if not n:
+                continue
+            eid = int(t["id"])
+            e = next((x for x in n.get("entries", []) if x.get("id") == eid), None)
+            en = (e.get("name") if e else None) or n.get("name") or f"node_{nid}"
+            sid = e.get("spellId") if e else None
+            sig[(nid, eid)] = (en, sid, int(t.get("rank") or 1))
+        return sig
+
+    sigs = {k: node_sig(w_k) for k, (_, _, w_k) in results.items()}
+    base_sig = sigs[who]
+
     diff_sids = set()
-    for k, (st_k, ent_k, _) in results.items():
-        if k == who or st_k == st:
+    for k, sig_k in sigs.items():
+        if k == who or results[k][0] == st:
             continue
-        for en_n in set(base_entries) ^ set(ent_k):
-            sid = base_entries.get(en_n) or ent_k.get(en_n)
-            if sid:
-                diff_sids.add(sid)
+        for key in set(base_sig) | set(sig_k):
+            if base_sig.get(key) != sig_k.get(key):
+                info = base_sig.get(key) or sig_k.get(key)
+                if info and info[1]:
+                    diff_sids.add(info[1])
     zh_map: Dict[int, str] = {}
     if not args.no_zh:
         want_ids = list(diff_sids | ({s for s in base_entries.values() if s} if args.out else set()))
         zh_map = resolve_zh_names(want_ids)
 
+    n_avail = len(available)
+    if n_avail == 1:
+        consensus = "single"
+    elif maj_cnt * 2 > n_avail:
+        consensus = "majority"
+    elif maj_cnt > 1:
+        consensus = "plurality"
+    else:
+        consensus = "all_unique"
+
     print(f"spec: {spec_id} ({spec.get('className')} - {spec.get('specName')})")
     if hero:
         print(f"hero: {hero['zh'] or hero['en']} ({hero['en']})")
-    mode_tag = "explicit" if args.player else (f"majority {maj_cnt}/{len(available)}" if maj_cnt > 1 else "first (all unique)")
+    mode_tag = "explicit" if args.player else f"{consensus} {maj_cnt}/{n_avail} ({len(str_counts)} unique)"
     print(f"selected: {who} ({mode_tag}, {len(base_entries)} nodes, round-trip 0 mismatch / 0 extra)")
     print(f"string: {st}")
 
-    base_set = set(base_entries)
+    def fmt_sig_item(info: Tuple[str, Optional[int], int], show_rank: bool = False) -> str:
+        base_s = fmt_talent(info[0], info[1], zh_map)
+        return f"{base_s} r{info[2]}" if show_rank else base_s
+
     diffs_out: Dict[str, Any] = {}
-    for k, (st_k, ent_k, _) in results.items():
+    for k, (st_k, _, _) in results.items():
         if k == who:
             continue
         if st_k == st:
-            print(f"  vs {k}: IDENTICAL")
             diffs_out[k] = "IDENTICAL"
         else:
-            only_base = sorted(base_set - set(ent_k))
-            only_other = sorted(set(ent_k) - base_set)
-            b_fmt = [fmt_talent(n, base_entries.get(n), zh_map) for n in only_base]
-            o_fmt = [fmt_talent(n, ent_k.get(n), zh_map) for n in only_other]
-            print(f"  vs {k}: -{b_fmt}  +{o_fmt}")
-            diffs_out[k] = {"removed": b_fmt, "added": o_fmt}
+            sig_k = sigs[k]
+            removed, added = [], []
+            for key in sorted(set(base_sig) | set(sig_k)):
+                b_info, o_info = base_sig.get(key), sig_k.get(key)
+                if b_info == o_info:
+                    continue
+                same_node = b_info is not None and o_info is not None
+                if b_info is not None:
+                    removed.append(fmt_sig_item(b_info, show_rank=same_node))
+                if o_info is not None:
+                    added.append(fmt_sig_item(o_info, show_rank=same_node))
+            diffs_out[k] = {"removed": removed, "added": added}
+
+    # Summarize varying nodes across all available runs (nodeID + entry + rank)
+    all_keys = sorted({key for sig_k in sigs.values() for key in sig_k})
+    varying_nodes: List[Dict[str, Any]] = []
+    for key in all_keys:
+        ranks: Dict[int, int] = {}
+        sample_info = None
+        for sig_k in sigs.values():
+            info = sig_k.get(key)
+            if info:
+                sample_info = info
+                ranks[info[2]] = ranks.get(info[2], 0) + 1
+            else:
+                ranks[0] = ranks.get(0, 0) + 1
+        if len(ranks) > 1 and sample_info is not None:
+            picked = n_avail - ranks.get(0, 0)
+            varying_nodes.append({
+                "name": fmt_talent(sample_info[0], sample_info[1], zh_map),
+                "picked": f"{picked}/{n_avail}",
+                "ranks": {str(r): c for r, c in sorted(ranks.items()) if r > 0},
+            })
+    varying_nodes.sort(key=lambda x: (-int(x["picked"].split("/")[0]), x["name"]))
+
+    top_builds = []
+    for st_val, cnt in sorted(str_counts.items(), key=lambda kv: -kv[1])[:3]:
+        rep = next(k for k, _ in available if results[k][0] == st_val)
+        top_builds.append({"count": cnt, "sample": rep, "string": st_val})
+
+    summary = {
+        "total_runs": len(raw),
+        "available_runs": n_avail,
+        "unique_builds": len(str_counts),
+        "top_build_count": maj_cnt,
+        "consensus": consensus,
+        "top_builds": top_builds,
+        "varying_nodes": varying_nodes,
+    }
+    print(f"summary: {maj_cnt}/{n_avail} ({consensus}), {len(varying_nodes)} varying nodes")
 
     if args.out:
         out_path = Path(args.out)
@@ -381,6 +454,7 @@ def main() -> None:
             for en_n, sid in sorted(base_entries.items())
         }
         payload = {
+            "summary": summary,
             "player": who,
             "specId": spec_id,
             "hero_tree": hero,
