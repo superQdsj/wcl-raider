@@ -12,7 +12,7 @@ python3 guides/v3/build.py sethraliss --check  # 只检查
 | 文件 | 放什么 |
 |---|---|
 | `dungeon.json` | 所有专精共用：首领、头像（MDT displayId）、技能说明、伤害数字、所有人都该做的事 |
-| `specs/<专精>.json` | 这个专精独有：顶部按钮栏、大招怎么分、每个技能下面按什么、绝活、别这样做、日志链接 |
+| `specs/<专精>.json` | 这个专精独有：顶部按钮栏、保命技能怎么分、每个技能下面按什么、绝活、别这样做、日志链接 |
 | `evidence/` | `src` 字段指向的原始依据：`wowhead.json`、`diag-bN.md`、`<专精>-guide.md`（MDT 快照在 `guides/tools/mechanics/<副本>.mdt.lua`，全仓库只留一份） |
 
 `src` 写法：`wowhead:<技能ID>`、`diag-bN`、`ret-guide:L<行号>`；`user` 表示用户口述确认。

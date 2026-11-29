@@ -1,0 +1,100 @@
+$ python3 guides/tools/diag.py inspect --runs guides/v3/sethraliss/drafts/shaman-elemental/runs.json --class guides/tools/classes/shaman-elemental.json --trash --ability 1291399 --only-hit --only-bare --limit 120
+# 双向反查明细（全本小怪）：1291399（共 88 条，按最低剩血升序）
+- **全量统计**：命中 88 / 免疫 0 / 未中 0
+| 覆盖分组(仅命中) | 条数 | 死亡 | 剩血<20% | 起手≥80% | 有牌就绪 | 最低/中位剩血 |
+|---|---|---|---|---|---|---|
+| 纯裸吃 | 88 | 0 | 4 | 80 | 74 | 8% / 41% |
+- **纯裸吃最危 Top 3**：[r15@7:23.1](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=15105936&end=15111936) 100%→8% 1.96M [纯裸吃 | 就绪:全CD] ；[r10@7:17.2](https://www.warcraftlogs.com/reports/4PZxpvB9dMcD8Jgw#fight=1&view=events&start=11200154&end=11206154) 100%→16% 1.09M [纯裸吃 | 就绪:全CD] ；[r09@7:38.9](https://www.warcraftlogs.com/reports/rYp2DhjnJdKQmfq8#fight=17&view=events&start=3300465&end=3306465) 95%→19% 2.02M [纯裸吃 | 就绪:全CD]
+
+## 逐条明细
+| 样本@时间 | 玩家 | 技能键 | 状态 | 队中/deb | 伤害 | 起手→剩血 | 减伤/其他覆盖 | 就绪牌(*大牌) | ±2s叠伤 | 窗内抬血 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| [r15@7:23.1](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=15105936&end=15111936) | 給少女一个家 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.96M(吸108K) | 100%→8% | 纯裸吃 | 全CD | 无 | — |
+| [r10@7:17.2](https://www.warcraftlogs.com/reports/4PZxpvB9dMcD8Jgw#fight=1&view=events&start=11200154&end=11206154) | 一期一会 | 倒刺三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.09M(吸89.5K) | 100%→16% | 纯裸吃 | 全CD | 无 | — |
+| [r09@7:38.9](https://www.warcraftlogs.com/reports/rYp2DhjnJdKQmfq8#fight=17&view=events&start=3300465&end=3306465) | 玻璃 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 2.02M(吸49.1K) | 95%→19% | 纯裸吃 | 全CD | 无 | — |
+| [r04@7:10.4](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=13673930&end=13679930) | 回城补个妆丶 | 倒刺三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.85M(吸95.9K) | 100%→19% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+| [r07@8:22.1](https://www.warcraftlogs.com/reports/vwJN42fQXTk9Am83#fight=4&view=events&start=1786925&end=1792925) | 小锦零三 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.99M(吸90.2K) | 100%→21% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+| [r03@7:21.4](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=19629578&end=19635578) | 乐趣萨 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.80M(吸189K) | 100%→23% | 纯裸吃 | 全CD | 无 | — |
+| [r14@6:45.4](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=13956405&end=13962405) | 秃头少女 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.82M(吸136K) | 100%→24% | 纯裸吃 | 星界转移 | 无 | — |
+| [r04@10:38.4](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=13881981&end=13887981) | 回城补个妆丶 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 716K(吸203K) | 81%→24% | 纯裸吃 | 星界转移/*土元素 | 211K(细胞毒素) | — |
+| [r07@9:45.8](https://www.warcraftlogs.com/reports/vwJN42fQXTk9Am83#fight=4&view=events&start=1870679&end=1876679) | 小锦零三 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.83M(吸153K) | 100%→24% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+| [r15@6:35.4](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=15058241&end=15064241) | 給少女一个家 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/0 | 1.97M(吸65.4K) | 63%→24% | 纯裸吃 | 全CD | 无 | — |
+| [r14@8:12.0](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=14043027&end=14049027) | 秃头少女 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.81M(吸172K) | 100%→26% | 纯裸吃 | 星界转移/*土元素 | 653K(闪电箭) | — |
+| [r03@9:40.6](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=19768842&end=19774842) | 乐趣萨 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 2.04M(吸24.8K) | 100%→26% | 纯裸吃 | *土元素 | 171K(细胞毒素) | — |
+| [r15@0:34.0](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=14696821&end=14702821) | 給少女一个家 | 倒刺三叶虫 · 锯齿冲锋 | hit | 1/1 | 759K(吸25.8K) | 73%→26% | 纯裸吃 | 星界转移/*土元素 | 167K(箭雨) | — |
+| [r03@6:19.8](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=19568060&end=19574060) | 乐趣萨 | 倒刺三叶虫 · 锯齿冲锋 | hit | 1/1 | 674K(吸41.4K) | 66%→26% | 纯裸吃 | 星界转移 | 571K(细胞毒素+箭雨) | — |
+| [r02@6:19.0](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=5860831&end=5866831) | Fauni | 倒刺三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.34M(吸774K) | 100%→27% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+| [r10@7:42.7](https://www.warcraftlogs.com/reports/4PZxpvB9dMcD8Jgw#fight=1&view=events&start=11225662&end=11231662) | 一期一会 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.89M(吸113K) | 100%→27% | 纯裸吃 | 全CD | 无 | — |
+| [r08@9:08.6](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=4379512&end=4385512) | Noobsham | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.84M(吸134K) | 100%→28% | 纯裸吃 | 全CD | 561K(箭雨) | — |
+| [r10@9:44.2](https://www.warcraftlogs.com/reports/4PZxpvB9dMcD8Jgw#fight=1&view=events&start=11347106&end=11353106) | 一期一会 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.74M(吸170K) | 100%→30% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+| [r02@8:44.3](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=6006140&end=6012140) | Fauni | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.63M(吸353K) | 100%→30% | 纯裸吃 | 星界转移/*土元素 | 310K(箭雨) | — |
+| [r13@7:15.5](https://www.warcraftlogs.com/reports/fap9JHybDMvNTcgZ#fight=19&view=events&start=13419050&end=13425050) | 红眼眶 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.88M(吸91.6K) | 100%→31% | 纯裸吃 | *土元素 | 无 | — |
+| [r07@8:01.4](https://www.warcraftlogs.com/reports/vwJN42fQXTk9Am83#fight=4&view=events&start=1766282&end=1772282) | 小锦零三 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.90M(吸150K) | 100%→31% | 纯裸吃 | 星界转移/*土元素 | 443K(细胞毒素) | — |
+| [r08@11:11.1](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=4501991&end=4507991) | Noobsham | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.86M(吸95.3K) | 80%→32% | 纯裸吃 | 全CD | 86.6K(细胞毒素) | — |
+| [r03@8:04.3](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=19672509&end=19678509) | 乐趣萨 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.94M(吸177K) | 100%→32% | 纯裸吃 | *土元素 | 无 | — |
+| [r15@6:46.8](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=15069633&end=15075633) | 給少女一个家 | 倒刺三叶虫 · 锯齿冲锋 | hit | 1/1 | 639K(吸25.8K) | 92%→33% | 纯裸吃 | 全CD | 无 | — |
+| [r01@9:00.0](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=8289236&end=8295236) | 孤独咩 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 2.00M(吸49.1K) | 96%→34% | 纯裸吃 | 星界转移/*土元素 | 261K(细胞毒素) | — |
+| [r12@7:25.2](https://www.warcraftlogs.com/reports/GmjDn46rYhbKHzfw#fight=49&view=events&start=39081654&end=39087654) | 坦克不许动 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.80M(吸270K) | 74%→34% | 纯裸吃 | *土元素 | 270K(细胞毒素) | — |
+| [r08@10:38.4](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=4469255&end=4475255) | Noobsham | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.93M(吸87.5K) | 74%→35% | 纯裸吃 | 全CD | 311K(细胞毒素) | — |
+| [r02@6:36.0](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=5877825&end=5883825) | Fauni | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 962K(吸195K) | 100%→35% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+| [r04@6:29.1](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=13632635&end=13638635) | 回城补个妆丶 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.72M(吸151K) | 100%→35% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+| [r08@7:38.3](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=4289240&end=4295240) | Noobsham | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.77M(吸40.0K) | 100%→36% | 纯裸吃 | 全CD | 576K(细胞毒素) | — |
+| [r12@9:44.1](https://www.warcraftlogs.com/reports/GmjDn46rYhbKHzfw#fight=49&view=events&start=39220495&end=39226495) | 坦克不许动 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 641K(吸20.8K) | 97%→36% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+| [r06@6:36.6](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=3275162&end=3281162) | 朱贫穷 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 995K(吸23.4K) | 100%→36% | 纯裸吃 | 星界转移 | 无 | — |
+| [r02@11:06.4](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=6148264&end=6154264) | Fauni | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 563K(吸372K) | 100%→36% | 纯裸吃 | 星界转移/*土元素 | 593K(细胞毒素) | — |
+| [r12@11:49.5](https://www.warcraftlogs.com/reports/GmjDn46rYhbKHzfw#fight=49&view=events&start=39345882&end=39351882) | 坦克不许动 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 675K(吸23.6K) | 100%→36% | 纯裸吃 | *土元素 | 无 | — |
+| [r05@11:09.2](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=3973586&end=3979586) | 简披萨 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.48M(吸535K) | 100%→36% | 纯裸吃 | *土元素 | 343K(细胞毒素) | — |
+| [r06@6:39.4](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=3277949&end=3283949) | 朱贫穷 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.94M(吸78.5K) | 96%→36% | 纯裸吃 | 星界转移 | 无 | — |
+| [r15@10:09.0](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=15271871&end=15277871) | 給少女一个家 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.80M(吸174K) | 100%→38% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+| [r04@7:33.4](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=13696981&end=13702981) | 回城补个妆丶 | 倒刺三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.55M(吸465K) | 100%→39% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+| [r02@9:42.6](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=6064425&end=6070425) | Fauni | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.86M(吸109K) | 100%→39% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+| [r12@0:33.5](https://www.warcraftlogs.com/reports/GmjDn46rYhbKHzfw#fight=49&view=events&start=38669876&end=38675876) | 坦克不许动 | 倒刺三叶虫 · 锯齿冲锋 | hit | 1/1 | 617K(吸65.0K) | 77%→39% | 纯裸吃 | 星界转移/*土元素 | 421K(箭雨+蜿蜒打击) | — |
+| [r04@9:47.4](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=13830961&end=13836961) | 回城补个妆丶 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.48M(吸493K) | 100%→39% | 纯裸吃 | *土元素 | 无 | — |
+| [r02@0:22.5](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=5504331&end=5510331) | Fauni | 倒刺三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.98M(吸116K) | 100%→39% | 纯裸吃 | 星界转移/*土元素 | 766K(蜿蜒打击+箭雨) | — |
+| [r11@7:58.2](https://www.warcraftlogs.com/reports/V6KjQCWmBZp9tq3a#fight=3&view=events&start=1183685&end=1189685) | 一苇之航 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.84M(吸128K) | 100%→40% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+| [r02@7:34.7](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=5936556&end=5942556) | Fauni | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.62M(吸347K) | 100%→41% | 纯裸吃 | *土元素 | 无 | — |
+| [r15@9:42.3](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=15245188&end=15251188) | 給少女一个家 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 617K(吸75.8K) | 100%→41% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+| [r13@7:42.4](https://www.warcraftlogs.com/reports/fap9JHybDMvNTcgZ#fight=19&view=events&start=13445967&end=13451967) | 红眼眶 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.96M(吸106K) | 100%→41% | 纯裸吃 | *土元素 | 无 | — |
+| [r01@11:14.3](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=8423540&end=8429540) | 孤独咩 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.83M(吸141K) | 100%→41% | 纯裸吃 | *土元素 | 无 | — |
+| [r09@9:02.7](https://www.warcraftlogs.com/reports/rYp2DhjnJdKQmfq8#fight=17&view=events&start=3384188&end=3390188) | 玻璃 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 642K(吸60.4K) | 100%→41% | 纯裸吃 | *土元素 | 100K(箭雨) | — |
+| [r06@6:27.3](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=3265820&end=3271820) | 朱贫穷 | 倒刺三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.54M(吸554K) | 100%→42% | 纯裸吃 | 星界转移 | 无 | — |
+| [r04@10:08.1](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=13851613&end=13857613) | 回城补个妆丶 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.85M(吸108K) | 100%→43% | 纯裸吃 | *土元素 | 无 | — |
+| [r06@12:04.3](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=3602832&end=3608832) | 朱贫穷 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.33M(吸102K) | 100%→43% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+| [r12@6:35.6](https://www.warcraftlogs.com/reports/GmjDn46rYhbKHzfw#fight=49&view=events&start=39031978&end=39037978) | 坦克不许动 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.96M(吸125K) | 100%→44% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+| [r06@9:36.3](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=3454850&end=3460850) | 朱贫穷 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 609K(吸83.4K) | 100%→44% | 纯裸吃 | 星界转移 | 无 | — |
+| [r13@9:56.6](https://www.warcraftlogs.com/reports/fap9JHybDMvNTcgZ#fight=19&view=events&start=13580125&end=13586125) | 红眼眶 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 619K(吸83.4K) | 100%→44% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+| [r14@6:34.9](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=13945904&end=13951904) | 秃头少女 | 倒刺三叶虫 · 锯齿冲锋 | hit | 1/1 | 675K(吸23.5K) | 100%→45% | 纯裸吃 | 星界转移 | 无 | — |
+| [r13@6:12.4](https://www.warcraftlogs.com/reports/fap9JHybDMvNTcgZ#fight=19&view=events&start=13355985&end=13361985) | 红眼眶 | 倒刺三叶虫 · 锯齿冲锋 | hit | 1/1 | 586K(吸58.3K) | 100%→46% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+| [r15@8:48.9](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=15191759&end=15197759) | 給少女一个家 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.88M(吸140K) | 100%→47% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+| [r07@6:00.0](https://www.warcraftlogs.com/reports/vwJN42fQXTk9Am83#fight=4&view=events&start=1644845&end=1650845) | 小锦零三 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 647K(吸85.9K) | 100%→47% | 纯裸吃 | 星界转移 | 无 | — |
+| [r11@6:46.0](https://www.warcraftlogs.com/reports/V6KjQCWmBZp9tq3a#fight=3&view=events&start=1111498&end=1117498) | 一苇之航 | 倒刺三叶虫 · 锯齿冲锋 | hit | 1/1 | 290K(吸17.8K) | 75%→47% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+| [r02@10:10.5](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=6092326&end=6098326) | Fauni | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.81M(吸134K) | 100%→48% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+| [r14@10:00.6](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=14151537&end=14157537) | 秃头少女 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 631K(吸1.41M) | 100%→49% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+| [r12@8:12.2](https://www.warcraftlogs.com/reports/GmjDn46rYhbKHzfw#fight=49&view=events&start=39128585&end=39134585) | 坦克不许动 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.86M(吸146K) | 100%→49% | 纯裸吃 | *土元素 | 无 | — |
+| [r14@10:50.3](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=14201314&end=14207314) | 秃头少女 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.82M(吸157K) | 100%→50% | 纯裸吃 | *土元素 | 无 | — |
+| [r03@6:32.0](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=19580195&end=19586195) | 乐趣萨 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.38M(吸460K) | 100%→51% | 纯裸吃 | 星界转移 | 无 | — |
+| [r07@8:56.2](https://www.warcraftlogs.com/reports/vwJN42fQXTk9Am83#fight=4&view=events&start=1821035&end=1827035) | 小锦零三 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.18M(吸860K) | 100%→51% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+| [r10@10:13.3](https://www.warcraftlogs.com/reports/4PZxpvB9dMcD8Jgw#fight=1&view=events&start=11376259&end=11382259) | 一期一会 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.80M(吸126K) | 100%→51% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+| [r14@9:45.6](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=14136537&end=14142537) | 秃头少女 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 845K(吸107K) | 100%→51% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+| [r10@11:26.1](https://www.warcraftlogs.com/reports/4PZxpvB9dMcD8Jgw#fight=1&view=events&start=11449064&end=11455064) | 一期一会 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.10M(吸449K) | 100%→52% | 纯裸吃 | *土元素 | 448K(细胞毒素) | — |
+| [r05@8:16.5](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=3800861&end=3806861) | 简披萨 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 533K(吸83.0K) | 100%→54% | 纯裸吃 | 星界转移 | 无 | — |
+| [r11@6:38.6](https://www.warcraftlogs.com/reports/V6KjQCWmBZp9tq3a#fight=3&view=events&start=1104128&end=1110128) | 一苇之航 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.79M(吸122K) | 100%→54% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+| [r06@10:28.5](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=3507032&end=3513032) | 朱贫穷 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.54M(吸499K) | 100%→56% | 纯裸吃 | 星界转移 | 无 | — |
+| [r06@10:09.1](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=3487599&end=3493599) | 朱贫穷 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.69M(吸194K) | 100%→57% | 纯裸吃 | 星界转移 | 无 | — |
+| [r03@0:35.5](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=19223683&end=19229683) | 乐趣萨 | 倒刺三叶虫 · 锯齿冲锋 | hit | 1/1 | 543K(吸43.7K) | 100%→58% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+| [r11@10:55.2](https://www.warcraftlogs.com/reports/V6KjQCWmBZp9tq3a#fight=3&view=events&start=1360731&end=1366731) | 一苇之航 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 447K(吸478K) | 100%→58% | 纯裸吃 | 星界转移/*土元素 | 552K(细胞毒素) | — |
+| [r15@6:33.0](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=15055831&end=15061831) | 給少女一个家 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 685K(吸274K) | 100%→58% | 纯裸吃 | 全CD | 无 | — |
+| [r11@8:26.3](https://www.warcraftlogs.com/reports/V6KjQCWmBZp9tq3a#fight=3&view=events&start=1211791&end=1217791) | 一苇之航 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.41M(吸515K) | 100%→58% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+| [r01@6:30.3](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=8139519&end=8145519) | 孤独咩 | 倒刺三叶虫 · 锯齿冲锋 | hit | 1/1 | 413K(吸22.9K) | 100%→61% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+| [r11@6:25.7](https://www.warcraftlogs.com/reports/V6KjQCWmBZp9tq3a#fight=3&view=events&start=1091191&end=1097191) | 一苇之航 | 倒刺三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.53M(吸546K) | 100%→62% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+| [r04@6:58.2](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=13661756&end=13667756) | 回城补个妆丶 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.63M(吸29.3K) | 100%→64% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+| [r08@7:14.0](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=4264937&end=4270937) | Noobsham | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 458K(吸99.9K) | 100%→66% | 纯裸吃 | 全CD | 无 | — |
+| [r08@9:41.9](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=4412755&end=4418755) | Noobsham | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 567K(吸102K) | 100%→66% | 纯裸吃 | 全CD | 无 | — |
+| [r12@8:41.4](https://www.warcraftlogs.com/reports/GmjDn46rYhbKHzfw#fight=49&view=events&start=39157773&end=39163773) | 坦克不许动 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 1.81M(吸63.1K) | 99%→68% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+| [r12@6:50.5](https://www.warcraftlogs.com/reports/GmjDn46rYhbKHzfw#fight=49&view=events&start=39046938&end=39052938) | 坦克不许动 | 倒刺三叶虫 · 锯齿冲锋 | hit | 1/1 | 279K(吸318K) | 98%→73% | 纯裸吃 | 星界转移/*土元素 | 135K(箭雨) | — |
+| [r09@11:07.6](https://www.warcraftlogs.com/reports/rYp2DhjnJdKQmfq8#fight=17&view=events&start=3509135&end=3515135) | 玻璃 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 273K(吸104K) | 100%→74% | 纯裸吃 | *土元素 | 无 | — |
+| [r13@6:52.5](https://www.warcraftlogs.com/reports/fap9JHybDMvNTcgZ#fight=19&view=events&start=13396026&end=13402026) | 红眼眶 | 倒刺三叶虫 · 锯齿冲锋 | hit | 1/1 | 308K(吸391K) | 100%→76% | 纯裸吃 | *土元素 | 无 | — |
+| [r03@10:45.8](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=19833977&end=19839977) | 乐趣萨 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 315K(吸380K) | 100%→79% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+| [r09@6:22.5](https://www.warcraftlogs.com/reports/rYp2DhjnJdKQmfq8#fight=17&view=events&start=3224011&end=3230011) | 玻璃 | 倒刺三叶虫 · 锯齿冲锋 | hit | 1/1 | 191K(吸253K) | 100%→82% | 纯裸吃 | 星界转移 | 无 | — |
+| [r03@8:38.3](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=19706542&end=19712542) | 乐趣萨 | 群聚三叶虫 · 锯齿冲锋 | hit | 1/1 | 264K(吸343K) | 100%→85% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+— WCL API (v1)：实时请求 0 次，缓存命中 180 次

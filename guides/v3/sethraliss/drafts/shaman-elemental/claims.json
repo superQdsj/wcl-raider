@@ -1,0 +1,312 @@
+{
+  "boss1": [
+    {
+      "rule": 1,
+      "type": "必交",
+      "ability": ["1288092"],
+      "source": "inspect-boss1-1288092-hit-bare-l50.txt",
+      "where": {"cover": "纯裸吃", "status": "hit", "remaining_lt": 20},
+      "n": 6,
+      "m": 35,
+      "min_hp": 0,
+      "links": [
+        "https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=14935502&end=14941502",
+        "https://www.warcraftlogs.com/reports/rYp2DhjnJdKQmfq8#fight=17&view=events&start=3036062&end=3042062"
+      ]
+    },
+    {
+      "rule": 2,
+      "type": "必交",
+      "ability": ["1291399"],
+      "source": "inspect-boss1-1291399-hit-bare-l30.txt",
+      "where": {"cover": "纯裸吃", "status": "hit", "remaining_lt": 20},
+      "n": 2,
+      "m": 9,
+      "min_hp": 10,
+      "links": [
+        "https://www.warcraftlogs.com/reports/4PZxpvB9dMcD8Jgw#fight=1&view=events&start=11079198&end=11085198",
+        "https://www.warcraftlogs.com/reports/V6KjQCWmBZp9tq3a#fight=3&view=events&start=911543&end=917543"
+      ]
+    },
+    {
+      "rule": 3,
+      "type": "不交",
+      "ability": ["1289062"],
+      "source": "inspect-boss1-1289062-hit-bare-l120.txt",
+      "where": {"cover": "纯裸吃", "status": "hit", "remaining_lt": 20},
+      "n": 1,
+      "m": 85,
+      "min_hp": 16,
+      "links": [
+        "https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=3638407&end=3644407"
+      ]
+    },
+    {
+      "rule": 3,
+      "type": "不交",
+      "ability": ["1288864"],
+      "source": "inspect-boss1-1288864-hit-bare-l60.txt",
+      "where": {"cover": "纯裸吃", "status": "hit", "start_ge": 80, "remaining_lt": 20},
+      "n": 0,
+      "m": 28,
+      "min_hp": 25,
+      "links": [
+        "https://www.warcraftlogs.com/reports/V6KjQCWmBZp9tq3a#fight=3&view=events&start=1029166&end=1035166"
+      ]
+    },
+    {
+      "rule": 4,
+      "type": "避坑",
+      "ability": ["1288457"],
+      "source": "inspect-boss1-1288457-hit-bare-l200.txt",
+      "where": {"cover": "纯裸吃", "status": "hit", "remaining_lt": 20},
+      "n": 2,
+      "m": 135,
+      "min_hp": 16,
+      "links": [
+        "https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=2960230&end=2966230",
+        "https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=3225167&end=3231167"
+      ]
+    }
+  ],
+  "boss2": [
+    {
+      "rule": 1,
+      "type": "必交",
+      "ability": ["1289602"],
+      "source": "inspect-boss2-1289602-hit-bare-l50.txt",
+      "where": {"cover": "纯裸吃", "status": "hit", "remaining_lt": 20},
+      "n": 1,
+      "m": 18,
+      "min_hp": 14,
+      "links": [
+        "https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=20108906&end=20114906"
+      ]
+    },
+    {
+      "rule": 2,
+      "type": "不交",
+      "ability": ["1293048"],
+      "source": "inspect-boss2-1293048-hit-bare-l50.txt",
+      "where": {"cover": "纯裸吃", "status": "hit", "remaining_lt": 20},
+      "n": 0,
+      "m": 22,
+      "min_hp": 24,
+      "links": [
+        "https://www.warcraftlogs.com/reports/rYp2DhjnJdKQmfq8#fight=17&view=events&start=3612644&end=3618644"
+      ]
+    },
+    {
+      "rule": 2,
+      "type": "不交",
+      "ability": ["1300227"],
+      "source": "inspect-boss2-1300227-hit-bare-l50.txt",
+      "where": {"cover": "纯裸吃", "status": "hit", "remaining_lt": 20},
+      "n": 0,
+      "m": 28,
+      "min_hp": 33,
+      "links": [
+        "https://www.warcraftlogs.com/reports/rYp2DhjnJdKQmfq8#fight=17&view=events&start=3723655&end=3729655"
+      ]
+    },
+    {
+      "rule": 3,
+      "type": "不交",
+      "ability": ["263958"],
+      "source": "inspect-boss2-263958-hit-bare-l50.txt",
+      "where": {"cover": "纯裸吃", "status": "hit", "remaining_lt": 20},
+      "n": 0,
+      "m": 21,
+      "min_hp": 75,
+      "links": [
+        "https://www.warcraftlogs.com/reports/GmjDn46rYhbKHzfw#fight=49&view=events&start=39586403&end=39592403"
+      ]
+    },
+    {
+      "rule": 4,
+      "type": "避坑",
+      "ability": ["1300227"],
+      "source": "boss2.txt",
+      "links": [
+        "https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=15440272&end=15446272"
+      ]
+    }
+  ],
+  "boss3": [
+    {
+      "rule": 1,
+      "type": "必交",
+      "ability": ["266923"],
+      "source": "inspect-boss3-266923-hit-bare-l60.txt",
+      "where": {"cover": "纯裸吃", "status": "hit", "remaining_lt": 20},
+      "n": 4,
+      "m": 35,
+      "min_hp": 0,
+      "links": [
+        "https://www.warcraftlogs.com/reports/GmjDn46rYhbKHzfw#fight=49&view=events&start=39939655&end=39945655",
+        "https://www.warcraftlogs.com/reports/fap9JHybDMvNTcgZ#fight=19&view=events&start=14152338&end=14158338"
+      ]
+    },
+    {
+      "rule": 2,
+      "type": "不交",
+      "ability": ["1290531"],
+      "source": "inspect-boss3-1290531-hit-bare-l150.txt",
+      "where": {"cover": "纯裸吃", "status": "hit", "remaining_lt": 20},
+      "n": 38,
+      "m": 129,
+      "min_hp": 9,
+      "links": [
+        "https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=14822364&end=14828364"
+      ]
+    },
+    {
+      "rule": 3,
+      "type": "避坑",
+      "ability": ["1290531"],
+      "source": "boss3.txt",
+      "links": [
+        "https://www.warcraftlogs.com/reports/fap9JHybDMvNTcgZ#fight=19&view=events&start=14158880&end=14164880"
+      ]
+    }
+  ],
+  "boss4": [
+    {
+      "rule": 1,
+      "type": "必交",
+      "ability": ["1312214"],
+      "source": "inspect-boss4-1312214-hit-bare-l50.txt",
+      "where": {"cover": "纯裸吃", "status": "hit", "remaining_lt": 20},
+      "n": 9,
+      "m": 15,
+      "min_hp": 0,
+      "links": [
+        "https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=5500080&end=5506080",
+        "https://www.warcraftlogs.com/reports/rYp2DhjnJdKQmfq8#fight=17&view=events&start=4543830&end=4549830"
+      ]
+    },
+    {
+      "rule": 2,
+      "type": "必交",
+      "ability": ["1302618"],
+      "source": "inspect-boss4-1302618-hit-bare-l50.txt",
+      "where": {"cover": "纯裸吃", "status": "hit", "remaining_lt": 20},
+      "n": 4,
+      "m": 19,
+      "min_hp": 8,
+      "links": [
+        "https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=20813650&end=20819650",
+        "https://www.warcraftlogs.com/reports/rYp2DhjnJdKQmfq8#fight=17&view=events&start=4637845&end=4643845"
+      ]
+    },
+    {
+      "rule": 3,
+      "type": "避坑",
+      "ability": ["1312214"],
+      "source": "boss4.txt",
+      "links": [
+        "https://www.warcraftlogs.com/reports/vwJN42fQXTk9Am83#fight=4&view=events&start=3042426&end=3048426",
+        "https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=20832979&end=20838979"
+      ]
+    },
+    {
+      "rule": 4,
+      "type": "交互",
+      "ability": ["1312214"],
+      "source": "boss4.txt",
+      "quote": ["治疗之涌 2.40次/场(8/15场)"],
+      "links": [
+        "https://www.warcraftlogs.com/reports/fap9JHybDMvNTcgZ#fight=19&view=events&start=14690324&end=14696324"
+      ]
+    }
+  ],
+  "trash": [
+    {
+      "rule": 1,
+      "type": "必交",
+      "ability": ["1293475"],
+      "source": "inspect-trash-1293475-hit-bare-l80.txt",
+      "where": {"cover": "纯裸吃", "status": "hit", "remaining_lt": 20},
+      "n": 10,
+      "m": 47,
+      "min_hp": 0,
+      "links": [
+        "https://www.warcraftlogs.com/reports/fap9JHybDMvNTcgZ#fight=19&view=events&start=14056848&end=14062848",
+        "https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=3939653&end=3945653"
+      ]
+    },
+    {
+      "rule": 2,
+      "type": "驱散",
+      "ability": ["1310739"],
+      "source": "trash.txt",
+      "quote": ["驱散实锤：`净化术` → 驱散 `积攒电荷(1310739)` ×178次"],
+      "links": [
+        "https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=8755652&end=8761652",
+        "https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=6487717&end=6493717"
+      ]
+    },
+    {
+      "rule": 3,
+      "type": "必交",
+      "ability": ["265966"],
+      "source": "inspect-trash-265966-hit-bare-l50.txt",
+      "where": {"cover": "纯裸吃", "status": "hit", "remaining_lt": 20},
+      "n": 4,
+      "m": 10,
+      "min_hp": 7,
+      "links": [
+        "https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=19264933&end=19270933"
+      ]
+    },
+    {
+      "rule": 3,
+      "type": "必交",
+      "ability": ["1303486"],
+      "source": "inspect-trash-1303486-hit-bare-l80.txt",
+      "where": {"cover": "纯裸吃", "status": "hit", "remaining_lt": 20},
+      "n": 4,
+      "m": 50,
+      "min_hp": 8,
+      "links": [
+        "https://www.warcraftlogs.com/reports/fap9JHybDMvNTcgZ#fight=19&view=events&start=14562766&end=14568766",
+        "https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=15152732&end=15158732"
+      ]
+    },
+    {
+      "rule": 4,
+      "type": "必交",
+      "ability": ["1291399"],
+      "source": "inspect-trash-1291399-hit-bare-l120.txt",
+      "where": {"cover": "纯裸吃", "status": "hit", "remaining_lt": 20},
+      "n": 4,
+      "m": 88,
+      "min_hp": 8,
+      "links": [
+        "https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=15105936&end=15111936"
+      ]
+    },
+    {
+      "rule": 5,
+      "type": "不交",
+      "ability": ["1308148"],
+      "source": "inspect-trash-1308148-hit-bare-l100.txt",
+      "where": {"cover": "纯裸吃", "status": "hit", "remaining_lt": 20},
+      "n": 1,
+      "m": 66,
+      "min_hp": 18,
+      "links": [
+        "https://www.warcraftlogs.com/reports/vwJN42fQXTk9Am83#fight=4&view=events&start=1842263&end=1848263"
+      ]
+    },
+    {
+      "rule": 6,
+      "type": "避坑",
+      "ability": ["1308116"],
+      "source": "trash.txt",
+      "links": [
+        "https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=13356962&end=13362962"
+      ]
+    }
+  ]
+}

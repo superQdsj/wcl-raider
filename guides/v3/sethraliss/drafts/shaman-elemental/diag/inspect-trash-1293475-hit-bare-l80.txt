@@ -1,0 +1,59 @@
+$ python3 guides/tools/diag.py inspect --runs guides/v3/sethraliss/drafts/shaman-elemental/runs.json --class guides/tools/classes/shaman-elemental.json --trash --ability 1293475 --only-hit --only-bare --limit 80
+# 双向反查明细（全本小怪）：1293475（共 47 条，按最低剩血升序）
+- **全量统计**：命中 47 / 免疫 0 / 未中 0（命中缺血线 2 条）
+| 覆盖分组(仅命中) | 条数 | 死亡 | 剩血<20% | 起手≥80% | 有牌就绪 | 最低/中位剩血 |
+|---|---|---|---|---|---|---|
+| 纯裸吃 | 47 | 1 | 10 | 40 | 43 | 0% / 35% |
+- **纯裸吃最危 Top 3**：[r13@17:53.3](https://www.warcraftlogs.com/reports/fap9JHybDMvNTcgZ#fight=19&view=events&start=14056848&end=14062848) 47%→0%(死) 735K [纯裸吃 | 就绪:星界转移] ；[r06@17:41.1](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=3939653&end=3945653) 74%→3% 742K [纯裸吃 | 就绪:*土元素] ；[r05@16:50.9](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=4315234&end=4321234) 76%→7% 728K [纯裸吃 | 就绪:*土元素]
+
+## 逐条明细
+| 样本@时间 | 玩家 | 技能键 | 状态 | 队中/deb | 伤害 | 起手→剩血 | 减伤/其他覆盖 | 就绪牌(*大牌) | ±2s叠伤 | 窗内抬血 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| [r13@17:53.3](https://www.warcraftlogs.com/reports/fap9JHybDMvNTcgZ#fight=19&view=events&start=14056848&end=14062848) | 红眼眶 | 暴怒云气 · 释放电荷 | hit(死) | 1/0 | 735K(吸21.0K) | 47%→0% | 纯裸吃 | 星界转移 | 345K(火花步) | — |
+| [r06@17:41.1](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=3939653&end=3945653) | 朱贫穷 | 暴怒云气 · 释放电荷 | hit | 1/0 | 742K(吸2.15K) | 74%→3% | 纯裸吃 | *土元素 | 274K(火花步) | — |
+| [r05@16:50.9](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=4315234&end=4321234) | 简披萨 | 暴怒云气 · 释放电荷 | hit | 1/0 | 728K(吸1.86K) | 76%→7% | 纯裸吃 | *土元素 | 251K(火花步) | — |
+| [r08@17:21.1](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=4872026&end=4878026) | Noobsham | 暴怒云气 · 释放电荷 | hit | 1/0 | 709K(吸1.88K) | 79%→12% | 纯裸吃 | 全CD | 215K(火花步) | — |
+| [r11@17:46.1](https://www.warcraftlogs.com/reports/V6KjQCWmBZp9tq3a#fight=3&view=events&start=1771590&end=1777590) | 一苇之航 | 暴怒云气 · 释放电荷 | hit | 1/0 | 716K(吸1.66K) | 81%→12% | 纯裸吃 | *土元素 | 478K(火花步) | — |
+| [r11@18:27.8](https://www.warcraftlogs.com/reports/V6KjQCWmBZp9tq3a#fight=3&view=events&start=1813273&end=1819273) | 一苇之航 | 暴怒云气 · 释放电荷 | hit | 1/0 | 894K(吸62.8K) | 100%→15% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+| [r14@16:36.1](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=14547095&end=14553095) | 秃头少女 | 暴怒云气 · 释放电荷 | hit | 1/0 | 866K(吸62.8K) | 100%→17% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+| [r15@17:32.3](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=15715183&end=15721183) | 給少女一个家 | 暴怒云气 · 释放电荷 | hit | 1/0 | 822K(吸1.73K) | 97%→18% | 纯裸吃 | *土元素 | 241K(火花步) | — |
+| [r02@17:06.1](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=6507870&end=6513870) | Fauni | 暴怒云气 · 释放电荷 | hit | 1/0 | 749K | 91%→19% | 纯裸吃 | 星界转移/*土元素 | 190K(火花步) | — |
+| [r02@18:05.1](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=6566931&end=6572931) | Fauni | 暴怒云气 · 释放电荷 | hit | 1/0 | 690K | 85%→19% | 纯裸吃 | *土元素 | 291K(火花步) | — |
+| [r05@17:13.9](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=4338290&end=4344290) | 简披萨 | 暴怒云气 · 释放电荷 | hit | 1/0 | 799K(吸46.5K) | 97%→20% | 纯裸吃 | *土元素 | 356K(火花步) | — |
+| [r12@16:36.9](https://www.warcraftlogs.com/reports/GmjDn46rYhbKHzfw#fight=49&view=events&start=39633268&end=39639268) | 坦克不许动 | 暴怒云气 · 释放电荷 | hit | 1/0 | 619K(吸43.9K) | 80%→21% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+| [r08@16:05.5](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=4796421&end=4802421) | Noobsham | 暴怒云气 · 释放电荷 | hit | 1/0 | 820K(吸62.8K) | 100%→22% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+| [r01@16:01.6](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=8710774&end=8716774) | 孤独咩 | 暴怒云气 · 释放电荷 | hit | 1/0 | 814K(吸85.9K) | 100%→22% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+| [r02@17:34.4](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=6536180&end=6542180) | Fauni | 暴怒云气 · 释放电荷 | hit | 1/0 | 776K(吸40.1K) | 100%→26% | 纯裸吃 | *土元素 | 332K(火花步) | — |
+| [r13@16:10.2](https://www.warcraftlogs.com/reports/fap9JHybDMvNTcgZ#fight=19&view=events&start=13953754&end=13959754) | 红眼眶 | 暴怒云气 · 释放电荷 | hit | 1/0 | 746K(吸171K) | 100%→29% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+| [r14@17:44.1](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=14615055&end=14621055) | 秃头少女 | 暴怒云气 · 释放电荷 | hit | 1/0 | 740K(吸110K) | 100%→29% | 纯裸吃 | *土元素 | 272K(火花步) | — |
+| [r13@17:35.1](https://www.warcraftlogs.com/reports/fap9JHybDMvNTcgZ#fight=19&view=events&start=14038603&end=14044603) | 红眼眶 | 暴怒云气 · 释放电荷 | hit | 1/0 | 740K(吸79.4K) | 100%→29% | 纯裸吃 | 全CD | 无 | — |
+| [r10@16:21.9](https://www.warcraftlogs.com/reports/4PZxpvB9dMcD8Jgw#fight=1&view=events&start=11744779&end=11750779) | 一期一会 | 暴怒云气 · 释放电荷 | hit | 1/0 | 719K(吸2.72K) | 100%→31% | 纯裸吃 | 星界转移/*土元素 | 289K(火花步) | — |
+| [r10@16:08.9](https://www.warcraftlogs.com/reports/4PZxpvB9dMcD8Jgw#fight=1&view=events&start=11731840&end=11737840) | 一期一会 | 暴怒云气 · 释放电荷 | hit | 1/0 | 702K(吸204K) | 100%→32% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+| [r10@17:33.8](https://www.warcraftlogs.com/reports/4PZxpvB9dMcD8Jgw#fight=1&view=events&start=11816772&end=11822772) | 一期一会 | 暴怒云气 · 释放电荷 | hit | 1/0 | 688K(吸81.8K) | 100%→34% | 纯裸吃 | *土元素 | 无 | — |
+| [r08@18:52.5](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=4963453&end=4969453) | Noobsham | 暴怒云气 · 释放电荷 | hit | 1/0 | 596K(吸40.2K) | 91%→34% | 纯裸吃 | 全CD | 487K(火花步) | — |
+| [r02@16:20.4](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=6462199&end=6468199) | Fauni | 暴怒云气 · 释放电荷 | hit | 1/0 | 683K(吸62.6K) | 100%→35% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+| [r12@16:48.6](https://www.warcraftlogs.com/reports/GmjDn46rYhbKHzfw#fight=49&view=events&start=39645002&end=39651002) | 坦克不许动 | 暴怒云气 · 释放电荷 | hit | 1/0 | 645K(吸62.0K) | 97%→35% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+| [r03@16:09.9](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=20158104&end=20164104) | 乐趣萨 | 暴怒云气 · 释放电荷 | hit | 1/0 | 512K(吸247K) | 85%→36% | 纯裸吃 | *土元素 | 无 | — |
+| [r12@16:19.5](https://www.warcraftlogs.com/reports/GmjDn46rYhbKHzfw#fight=49&view=events&start=39615894&end=39621894) | 坦克不许动 | 暴怒云气 · 释放电荷 | hit | 1/0 | 660K(吸62.8K) | 100%→37% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+| [r04@16:27.2](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=14230701&end=14236701) | 回城补个妆丶 | 暴怒云气 · 释放电荷 | hit | 1/0 | 656K(吸62.7K) | 100%→37% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+| [r07@16:36.1](https://www.warcraftlogs.com/reports/vwJN42fQXTk9Am83#fight=4&view=events&start=2280993&end=2286993) | 小锦零三 | 暴怒云气 · 释放电荷 | hit | 1/0 | 650K(吸68.4K) | 100%→38% | 纯裸吃 | 全CD | 无 | — |
+| [r03@15:40.0](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=20128180&end=20134180) | 乐趣萨 | 暴怒云气 · 释放电荷 | hit | 1/0 | 640K(吸232K) | 100%→39% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+| [r09@16:21.9](https://www.warcraftlogs.com/reports/rYp2DhjnJdKQmfq8#fight=17&view=events&start=3823386&end=3829386) | 玻璃 | 暴怒云气 · 释放电荷 | hit | 1/0 | 640K(吸85.9K) | 100%→39% | 纯裸吃 | *土元素 | 无 | — |
+| [r11@16:30.7](https://www.warcraftlogs.com/reports/V6KjQCWmBZp9tq3a#fight=3&view=events&start=1696245&end=1702245) | 一苇之航 | 暴怒云气 · 释放电荷 | hit | 1/0 | 637K(吸62.8K) | 100%→39% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+| [r10@16:51.0](https://www.warcraftlogs.com/reports/4PZxpvB9dMcD8Jgw#fight=1&view=events&start=11773873&end=11779873) | 一期一会 | 暴怒云气 · 释放电荷 | hit | 1/0 | 593K(吸42.7K) | 100%→43% | 纯裸吃 | *土元素 | 无 | — |
+| [r09@17:18.9](https://www.warcraftlogs.com/reports/rYp2DhjnJdKQmfq8#fight=17&view=events&start=3880436&end=3886436) | 玻璃 | 暴怒云气 · 释放电荷 | hit | 1/0 | 557K(吸21.2K) | 96%→43% | 纯裸吃 | *土元素 | 157K(火花步) | — |
+| [r07@15:10.3](https://www.warcraftlogs.com/reports/vwJN42fQXTk9Am83#fight=4&view=events&start=2195170&end=2201170) | 小锦零三 | 暴怒云气 · 释放电荷 | hit | 1/0 | 583K(吸257K) | 100%→44% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+| [r15@16:06.5](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=15629406&end=15635406) | 給少女一个家 | 暴怒云气 · 释放电荷 | hit | 1/0 | 581K(吸138K) | 100%→44% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+| [r06@16:28.3](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=3866801&end=3872801) | 朱贫穷 | 暴怒云气 · 释放电荷 | hit | 1/0 | 571K(吸83.6K) | 100%→45% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+| [r05@15:51.3](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=4255719&end=4261719) | 简披萨 | 暴怒云气 · 释放电荷 | hit | 1/0 | 551K(吸171K) | 100%→47% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+| [r13@16:55.4](https://www.warcraftlogs.com/reports/fap9JHybDMvNTcgZ#fight=19&view=events&start=13998972&end=14004972) | 红眼眶 | 暴怒云气 · 释放电荷 | hit | 1/0 | 503K(吸82.0K) | 100%→52% | 纯裸吃 | *土元素 | 271K(火花步) | — |
+| [r04@17:43.7](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=14307198&end=14313198) | 回城补个妆丶 | 暴怒云气 · 释放电荷 | hit | 1/0 | 477K(吸83.7K) | 100%→54% | 纯裸吃 | *土元素 | 261K(火花步) | — |
+| [r09@16:40.9](https://www.warcraftlogs.com/reports/rYp2DhjnJdKQmfq8#fight=17&view=events&start=3842408&end=3848408) | 玻璃 | 暴怒云气 · 释放电荷 | hit | 1/0 | 414K(吸354K) | 100%→60% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+| [r04@18:14.9](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=14338416&end=14344416) | 回城补个妆丶 | 暴怒云气 · 释放电荷 | hit | 1/0 | 394K(吸269K) | 100%→62% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+| [r12@17:16.5](https://www.warcraftlogs.com/reports/GmjDn46rYhbKHzfw#fight=49&view=events&start=39672937&end=39678937) | 坦克不许动 | 暴怒云气 · 释放电荷 | hit | 1/0 | 373K(吸323K) | 100%→64% | 纯裸吃 | *土元素 | 258K(火花步) | — |
+| [r15@17:04.4](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=15687268&end=15693268) | 給少女一个家 | 暴怒云气 · 释放电荷 | hit | 1/0 | 318K(吸360K) | 100%→70% | 纯裸吃 | *土元素 | 167K(火花步) | — |
+| [r05@16:21.7](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=4286095&end=4292095) | 简披萨 | 暴怒云气 · 释放电荷 | hit | 1/0 | 261K(吸488K) | 100%→75% | 纯裸吃 | *土元素 | 158K(火花步) | — |
+| [r02@16:37.0](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=6478813&end=6484813) | Fauni | 暴怒云气 · 释放电荷 | hit | 1/0 | 213K(吸436K) | 100%→80% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+| [r12@18:37.5](https://www.warcraftlogs.com/reports/GmjDn46rYhbKHzfw#fight=49&view=events&start=39753926&end=39759926) | 坦克不许动 | 暴怒云气 · 释放电荷 | hit | 1/0 | 0(吸830K) | —→— | 纯裸吃 | 星界转移 | 23.9K(火花步) | — |
+| [r14@18:01.5](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=14632435&end=14638435) | 秃头少女 | 暴怒云气 · 释放电荷 | hit | 1/0 | 0(吸672K) | —→— | 纯裸吃 | *土元素 | 无 | — |
+— WCL API (v1)：实时请求 1 次，缓存命中 179 次；v1 限额剩余 799/800 次

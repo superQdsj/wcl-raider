@@ -1,0 +1,47 @@
+$ python3 guides/tools/diag.py inspect --runs guides/v3/sethraliss/drafts/shaman-elemental/runs.json --class guides/tools/classes/shaman-elemental.json --boss 3 --ability 266923 --only-hit --only-bare --limit 60
+# 双向反查明细（Boss 3）：266923（共 35 条，按最低剩血升序）
+- **全量统计**：命中 35 / 免疫 0 / 未中 0（命中缺血线 1 条）
+| 覆盖分组(仅命中) | 条数 | 死亡 | 剩血<20% | 起手≥80% | 有牌就绪 | 最低/中位剩血 |
+|---|---|---|---|---|---|---|
+| 纯裸吃 | 35 | 2 | 5 | 21 | 12 | 0% / 57% |
+- **纯裸吃最危 Top 3**：[r12@2:12.2](https://www.warcraftlogs.com/reports/GmjDn46rYhbKHzfw#fight=49&view=events&start=39939655&end=39945655) 7%→0%(死) 117K [纯裸吃 | 就绪:*土元素] ；[r13@0:16.9](https://www.warcraftlogs.com/reports/fap9JHybDMvNTcgZ#fight=19&view=events&start=14152338&end=14158338) 24%→8% 171K [纯裸吃 | 就绪:全CD] ；[r12@2:08.6](https://www.warcraftlogs.com/reports/GmjDn46rYhbKHzfw#fight=49&view=events&start=39936143&end=39942143) 100%→11%(死) 967K [纯裸吃 | 就绪:*土元素]
+
+## 逐条明细
+| 样本@时间 | 玩家 | 技能键 | 状态 | 队中/deb | 伤害 | 起手→剩血 | 减伤/其他覆盖 | 就绪牌(*大牌) | ±2s叠伤 | 窗内抬血 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| [r12@2:12.2](https://www.warcraftlogs.com/reports/GmjDn46rYhbKHzfw#fight=49&view=events&start=39939655&end=39945655) | 坦克不许动 | [小怪:闪电尖塔] 镀流 | hit(死) | 3/0 | 117K | 7%→0% | 纯裸吃 | *土元素 | 无 | — |
+| [r13@0:16.9](https://www.warcraftlogs.com/reports/fap9JHybDMvNTcgZ#fight=19&view=events&start=14152338&end=14158338) | 红眼眶 | [小怪:闪电尖塔] 镀流 | hit | 4/1 | 171K | 24%→8% | 纯裸吃 | 全CD | 无 | 388K |
+| [r12@2:08.6](https://www.warcraftlogs.com/reports/GmjDn46rYhbKHzfw#fight=49&view=events&start=39936143&end=39942143) | 坦克不许动 | [小怪:闪电尖塔] 镀流 | hit(死) | 3/0 | 967K(吸165K) | 100%→11% | 纯裸吃 | *土元素 | 无 | 203K |
+| [r02@0:58.9](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=6692399&end=6698399) | Fauni | [小怪:闪电尖塔] 镀流 | hit | 5/3 | 750K(吸47.7K) | 74%→17% | 纯裸吃 | 全CD | 无 | 1.07M |
+| [r13@0:13.4](https://www.warcraftlogs.com/reports/fap9JHybDMvNTcgZ#fight=19&view=events&start=14148837&end=14154837) | 红眼眶 | [小怪:闪电尖塔] 镀流 | hit | 3/0 | 1.19M | 60%→20% | 纯裸吃 | 全CD | 无 | 1.20M |
+| [r07@0:16.9](https://www.warcraftlogs.com/reports/vwJN42fQXTk9Am83#fight=4&view=events&start=2398707&end=2404707) | 小锦零三 | [小怪:闪电尖塔] 镀流 | hit | 3/0 | 338K | 55%→23% | 纯裸吃 | 全CD | 无 | 819K |
+| [r07@0:12.9](https://www.warcraftlogs.com/reports/vwJN42fQXTk9Am83#fight=4&view=events&start=2394717&end=2400717) | 小锦零三 | [小怪:闪电尖塔] 镀流 | hit | 3/0 | 1.27M(吸34.3K) | 84%→24% | 纯裸吃 | 全CD | 无 | 1.18M |
+| [r12@3:40.9](https://www.warcraftlogs.com/reports/GmjDn46rYhbKHzfw#fight=49&view=events&start=40028345&end=40034345) | 坦克不许动 | [小怪:闪电尖塔] 镀流 | hit | 4/2 | 485K | 74%→28% | 纯裸吃 | 全CD | 无 | 753K |
+| [r07@0:32.5](https://www.warcraftlogs.com/reports/vwJN42fQXTk9Am83#fight=4&view=events&start=2414281&end=2420281) | 小锦零三 | [小怪:闪电尖塔] 镀流 | hit | 3/3 | 834K(吸437K) | 66%→34% | 纯裸吃 | 星界转移 | 无 | 1.14M |
+| [r13@0:09.4](https://www.warcraftlogs.com/reports/fap9JHybDMvNTcgZ#fight=19&view=events&start=14144842&end=14150842) | 红眼眶 | [小怪:闪电尖塔] 镀流 | hit | 3/3 | 1.28M(吸39.3K) | 100%→37% | 纯裸吃 | 全CD | 无 | 992K |
+| [r05@1:28.9](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=4542633&end=4548633) | 简披萨 | [小怪:闪电尖塔] 镀流 | hit | 4/1 | 660K(吸12.3K) | 100%→37% | 纯裸吃 | 全CD | 无 | 580K |
+| [r05@1:31.0](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=4544643&end=4550643) | 简披萨 | [小怪:闪电尖塔] 镀流 | hit | 4/1 | 173K | 55%→38% | 纯裸吃 | 全CD | 无 | 567K |
+| [r01@1:39.4](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=8992585&end=8998585) | 孤独咩 | [小怪:闪电尖塔] 镀流 | hit | 5/5 | 780K(吸20.4K) | 100%→39% | 纯裸吃 | *土元素 | 无 | 731K |
+| [r01@2:05.1](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=9018355&end=9024355) | 孤独咩 | [小怪:闪电尖塔] 镀流 | hit | 3/0 | 1.18M(吸38.6K) | 78%→39% | 纯裸吃 | *土元素 | 无 | 1.40M |
+| [r13@3:13.9](https://www.warcraftlogs.com/reports/fap9JHybDMvNTcgZ#fight=19&view=events&start=14329273&end=14335273) | 红眼眶 | [小怪:闪电尖塔] 镀流 | hit | 4/4 | 775K(吸23.4K) | 100%→47% | 纯裸吃 | 全CD | 无 | 494K |
+| [r12@2:50.8](https://www.warcraftlogs.com/reports/GmjDn46rYhbKHzfw#fight=49&view=events&start=39978264&end=39984264) | 坦克不许动 | [小怪:闪电尖塔] 镀流 | hit | 5/5 | 841K(吸88.2K) | 100%→50% | 纯裸吃 | *土元素 | 无 | 901K |
+| [r02@2:04.1](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=6757677&end=6763677) | Fauni | [小怪:闪电尖塔] 镀流 | hit | 5/5 | 767K(吸24.1K) | 100%→57% | 纯裸吃 | 全CD | 无 | 791K |
+| [r07@0:09.9](https://www.warcraftlogs.com/reports/vwJN42fQXTk9Am83#fight=4&view=events&start=2391707&end=2397707) | 小锦零三 | [小怪:闪电尖塔] 镀流 | hit | 3/3 | 932K(吸34.2K) | 100%→58% | 纯裸吃 | 全CD | 无 | 799K |
+| [r13@3:44.9](https://www.warcraftlogs.com/reports/fap9JHybDMvNTcgZ#fight=19&view=events&start=14360294&end=14366294) | 红眼眶 | [小怪:闪电尖塔] 镀流 | hit | 2/1 | 162K | 73%→58% | 纯裸吃 | 全CD | 无 | 54.1K |
+| [r01@2:01.6](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=9014850&end=9020850) | 孤独咩 | [小怪:闪电尖塔] 镀流 | hit | 4/4 | 1.04M(吸40.5K) | 100%→61% | 纯裸吃 | *土元素 | 无 | 1.43M |
+| [r02@0:31.8](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=6665302&end=6671302) | Fauni | [小怪:闪电尖塔] 镀流 | hit | 4/4 | 272K(吸20.9K) | 79%→65% | 纯裸吃 | 全CD | 无 | 517K |
+| [r01@0:10.1](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=8903316&end=8909316) | 孤独咩 | [小怪:闪电尖塔] 镀流 | hit | 5/5 | 478K(吸18.4K) | 100%→67% | 纯裸吃 | 全CD | 无 | 496K |
+| [r02@0:54.9](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=6688406&end=6694406) | Fauni | [小怪:闪电尖塔] 镀流 | hit | 5/5 | 795K(吸295K) | 100%→67% | 纯裸吃 | 全CD | 无 | 917K |
+| [r13@3:41.9](https://www.warcraftlogs.com/reports/fap9JHybDMvNTcgZ#fight=19&view=events&start=14357294&end=14363294) | 红眼眶 | [小怪:闪电尖塔] 镀流 | hit | 4/3 | 621K(吸333K) | —→70% | 纯裸吃 | 全CD | 无 | 692K |
+| [r06@0:55.6](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=4104615&end=4110615) | 朱贫穷 | [小怪:闪电尖塔] 镀流 | hit | 4/4 | 305K(吸18.2K) | 100%→71% | 纯裸吃 | 星界转移 | 无 | 18.2K |
+| [r02@2:08.1](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=6761672&end=6767672) | Fauni | [小怪:闪电尖塔] 镀流 | hit | 5/4 | 475K | 100%→71% | 纯裸吃 | 全CD | 无 | 471K |
+| [r05@3:42.4](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=4676129&end=4682129) | 简披萨 | [小怪:闪电尖塔] 镀流 | hit | 5/5 | 277K(吸59.1K) | 100%→74% | 纯裸吃 | *土元素 | 无 | 346K |
+| [r12@3:39.9](https://www.warcraftlogs.com/reports/GmjDn46rYhbKHzfw#fight=49&view=events&start=40027351&end=40033351) | 坦克不许动 | [小怪:闪电尖塔] 镀流 | hit | 4/4 | 268K(吸39.5K) | 100%→74% | 纯裸吃 | 全CD | 无 | 39.5K |
+| [r02@2:11.6](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=6765173&end=6771173) | Fauni | [小怪:闪电尖塔] 镀流 | hit | 4/3 | 316K | 100%→77% | 纯裸吃 | 全CD | 无 | 149K |
+| [r12@1:26.0](https://www.warcraftlogs.com/reports/GmjDn46rYhbKHzfw#fight=49&view=events&start=39893471&end=39899471) | 坦克不许动 | [小怪:闪电尖塔] 镀流 | hit | 3/1 | 193K(吸131K) | 100%→82% | 纯裸吃 | 全CD | 无 | 323K |
+| [r01@0:32.7](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=8925952&end=8931952) | 孤独咩 | [小怪:闪电尖塔] 镀流 | hit | 5/5 | 214K(吸82.3K) | 100%→82% | 纯裸吃 | 全CD | 无 | 207K |
+| [r10@2:07.3](https://www.warcraftlogs.com/reports/4PZxpvB9dMcD8Jgw#fight=1&view=events&start=12040442&end=12046442) | 一期一会 | [小怪:闪电尖塔] 镀流 | hit | 2/3 | 367K(吸77.4K) | 100%→85% | 纯裸吃 | 星界转移/*土元素 | 无 | 421K |
+| [r12@0:55.4](https://www.warcraftlogs.com/reports/GmjDn46rYhbKHzfw#fight=49&view=events&start=39862927&end=39868927) | 坦克不许动 | [小怪:闪电尖塔] 镀流 | hit | 4/4 | 80.6K(吸230K) | —→89% | 纯裸吃 | 全CD | 无 | 440K |
+| [r12@2:27.7](https://www.warcraftlogs.com/reports/GmjDn46rYhbKHzfw#fight=49&view=events&start=39955189&end=39961189) | 坦克不许动 | [小怪:闪电尖塔] 镀流 | hit | 4/4 | 97.4K(吸64.3K) | 100%→91% | 纯裸吃 | *土元素 | 无 | 108K |
+| [r12@2:08.1](https://www.warcraftlogs.com/reports/GmjDn46rYhbKHzfw#fight=49&view=events&start=39935641&end=39941641) | 坦克不许动 | [小怪:闪电尖塔] 镀流 | hit | 5/5 | 0(吸146K) | —→— | 纯裸吃 | *土元素 | 无 | 301K |
+— WCL API (v1)：实时请求 0 次，缓存命中 180 次
