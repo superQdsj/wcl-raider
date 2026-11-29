@@ -1,0 +1,42 @@
+$ python3 guides/tools/diag.py inspect --runs guides/v3/sethraliss/drafts/warrior-arms/runs.json --class guides/tools/classes/warrior-arms.json --boss 3 --ability 1291815 --limit 100
+# 双向反查明细（Boss 3）：1291815（共 30 条，按最低剩血升序）
+- **全量统计**：命中 8 / 免疫 0 / 未中 22（命中缺血线 8 条）
+| 覆盖分组(仅命中) | 条数 | 死亡 | 剩血<20% | 起手≥80% | 有牌就绪 | 最低/中位剩血 |
+|---|---|---|---|---|---|---|
+| 纯裸吃 | 8 | 0 | 0 | 0 | 6 | — / — |
+- **纯裸吃最危 Top 3**：[r03@0:25.3](https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=1526313&end=1532313) —→— 0 [纯裸吃 | 就绪:集结呐喊] ；[r04@0:24.5](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=20333496&end=20339496) —→— 0 [纯裸吃 | 就绪:剑在人在] ；[r06@0:31.7](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=4485364&end=4491364) —→— 0 [纯裸吃 | 就绪:集结呐喊]
+
+## 逐条明细
+| 样本@时间 | 玩家 | 技能键 | 状态 | 队中/deb | 伤害 | 起手→剩血 | 减伤/其他覆盖 | 就绪牌(*大牌) | ±2s叠伤 | 窗内抬血 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| [r01@3:27.4](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=9100650&end=9106650) | Rosebankk | [小怪:加瓦兹特] 诱导力场 | dodged | 1/0 | 0 | —→— | 集结呐喊 | 剑在人在 | 无 | — |
+| [r03@0:25.3](https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=1526313&end=1532313) | 暗夜白昼 | [小怪:加瓦兹特] 诱导力场 | hit | 3/2 | 0 | —→— | 纯裸吃 | 集结呐喊 | 无 | — |
+| [r04@0:24.5](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=20333496&end=20339496) | 自走土元素 | [小怪:加瓦兹特] 诱导力场 | hit | 2/2 | 0 | —→— | 纯裸吃 | 剑在人在 | 无 | — |
+| [r04@2:19.9](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=20448922&end=20454922) | 自走土元素 | [小怪:加瓦兹特] 诱导力场 | dodged | 1/1 | 0 | —→— | 纯裸吃 | 剑在人在/集结呐喊 | 无 | — |
+| [r04@2:43.1](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=20472108&end=20478108) | 自走土元素 | [小怪:加瓦兹特] 诱导力场 | dodged | 1/1 | 0 | —→— | 纯裸吃 | 集结呐喊 | 无 | — |
+| [r05@0:47.0](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=14463224&end=14469224) | Mjtwarrior | [小怪:加瓦兹特] 诱导力场 | dodged | 1/1 | 0 | —→— | 纯裸吃 | 剑在人在/集结呐喊 | 无 | — |
+| [r05@1:32.7](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=14508936&end=14514936) | Mjtwarrior | [小怪:加瓦兹特] 诱导力场 | dodged | 1/1 | 0 | —→— | 纯裸吃 | 集结呐喊 | 无 | — |
+| [r05@2:20.4](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=14556589&end=14562589) | Mjtwarrior | [小怪:加瓦兹特] 诱导力场 | dodged | 1/1 | 0 | —→— | 纯裸吃 | 集结呐喊 | 无 | — |
+| [r05@3:28.2](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=14624384&end=14630384) | Mjtwarrior | [小怪:加瓦兹特] 诱导力场 | dodged | 1/1 | 0 | —→— | 被动:法术反射 | 剑在人在 | 无 | — |
+| [r06@0:31.7](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=4485364&end=4491364) | Timeovo | [小怪:加瓦兹特] 诱导力场 | hit | 2/2 | 0 | —→— | 纯裸吃 | 集结呐喊 | 无 | — |
+| [r06@0:53.4](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=4507118&end=4513118) | Timeovo | [小怪:加瓦兹特] 诱导力场 | dodged | 2/2 | 0 | —→— | 纯裸吃 | 集结呐喊 | 无 | — |
+| [r06@1:41.0](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=4554717&end=4560717) | Timeovo | [小怪:加瓦兹特] 诱导力场 | hit | 2/2 | 0 | —→— | 纯裸吃 | 集结呐喊 | 无 | — |
+| [r06@2:02.7](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=4576367&end=4582367) | Timeovo | [小怪:加瓦兹特] 诱导力场 | dodged | 1/1 | 0 | —→— | 纯裸吃 | 集结呐喊 | 无 | — |
+| [r06@2:26.6](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=4600339&end=4606339) | Timeovo | [小怪:加瓦兹特] 诱导力场 | dodged | 1/1 | 0 | —→— | 纯裸吃 | 集结呐喊 | 无 | — |
+| [r06@3:36.3](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=4669969&end=4675969) | Timeovo | [小怪:加瓦兹特] 诱导力场 | hit | 1/1 | 0 | —→— | 纯裸吃 | 集结呐喊 | 无 | — |
+| [r06@3:44.4](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=4678096&end=4684096) | Timeovo | [小怪:加瓦兹特] 诱导力场 | hit | 1/1 | 0 | —→— | 纯裸吃 | 集结呐喊 | 无 | — |
+| [r08@0:47.9](https://www.warcraftlogs.com/reports/rwyxM3Th9DFbqB8v#fight=17&view=events&start=6047834&end=6053834) | Engelwarrior | [小怪:加瓦兹特] 诱导力场 | dodged | 1/1 | 0 | —→— | 纯裸吃 | 全CD | 无 | — |
+| [r08@3:06.4](https://www.warcraftlogs.com/reports/rwyxM3Th9DFbqB8v#fight=17&view=events&start=6186285&end=6192285) | Engelwarrior | [小怪:加瓦兹特] 诱导力场 | dodged | 1/1 | 0 | —→— | 纯裸吃 | 集结呐喊 | 无 | — |
+| [r10@3:30.0](https://www.warcraftlogs.com/reports/q6mAK3DwvBV2FtGT#fight=22&view=events&start=7309882&end=7315882) | Genjibb | [小怪:加瓦兹特] 诱导力场 | hit | 1/1 | 0 | —→— | 纯裸吃 | 全CD | 无 | — |
+| [r11@1:34.2](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=14823774&end=14829774) | 不睡午觉 | [小怪:加瓦兹特] 诱导力场 | dodged | 1/1 | 0 | —→— | 纯裸吃 | 集结呐喊 | 无 | — |
+| [r11@3:06.4](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=14915965&end=14921965) | 不睡午觉 | [小怪:加瓦兹特] 诱导力场 | dodged | 1/1 | 0 | —→— | 纯裸吃 | 剑在人在 | 无 | — |
+| [r12@2:29.3](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=15970671&end=15976671) | 没事小红手丶 | [小怪:加瓦兹特] 诱导力场 | dodged | 1/0 | 0 | —→— | 被动:防御姿态+被动:法术反射 | 集结呐喊 | 无 | — |
+| [r12@3:51.4](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=16052738&end=16058738) | 没事小红手丶 | [小怪:加瓦兹特] 诱导力场 | dodged | 1/1 | 0 | —→— | 纯裸吃 | 剑在人在 | 无 | — |
+| [r13@0:47.8](https://www.warcraftlogs.com/reports/MVHjbrKhkRTBxvgz#fight=8&view=events&start=5609874&end=5615874) | 超大毛雷饱饱 | [小怪:加瓦兹特] 诱导力场 | dodged | 1/1 | 0 | —→— | 纯裸吃 | 剑在人在 | 无 | — |
+| [r13@1:10.9](https://www.warcraftlogs.com/reports/MVHjbrKhkRTBxvgz#fight=8&view=events&start=5632946&end=5638946) | 超大毛雷饱饱 | [小怪:加瓦兹特] 诱导力场 | dodged | 1/1 | 0 | —→— | 纯裸吃 | 剑在人在/集结呐喊 | 无 | — |
+| [r14@3:30.3](https://www.warcraftlogs.com/reports/Xra2gck8z4dD1VvF#fight=1&view=events&start=11188084&end=11194084) | 鏖世美 | [小怪:加瓦兹特] 诱导力场 | hit | 1/1 | 0 | —→— | 纯裸吃 | 全CD | 无 | — |
+| [r15@1:09.9](https://www.warcraftlogs.com/reports/nmjZHJXQPgzMYr2w#fight=12&view=events&start=7983472&end=7989472) | Grswarrior | [小怪:加瓦兹特] 诱导力场 | dodged | 2/2 | 0 | —→— | 纯裸吃 | 剑在人在/集结呐喊 | 无 | — |
+| [r15@2:42.9](https://www.warcraftlogs.com/reports/nmjZHJXQPgzMYr2w#fight=12&view=events&start=8076391&end=8082391) | Grswarrior | [小怪:加瓦兹特] 诱导力场 | dodged | 1/1 | 0 | —→— | 纯裸吃 | 剑在人在 | 无 | — |
+| [r15@3:06.5](https://www.warcraftlogs.com/reports/nmjZHJXQPgzMYr2w#fight=12&view=events&start=8100083&end=8106083) | Grswarrior | [小怪:加瓦兹特] 诱导力场 | dodged | 1/1 | 0 | —→— | 纯裸吃 | 全CD | 无 | — |
+| [r15@3:53.0](https://www.warcraftlogs.com/reports/nmjZHJXQPgzMYr2w#fight=12&view=events&start=8146513&end=8152513) | Grswarrior | [小怪:加瓦兹特] 诱导力场 | dodged | 1/1 | 0 | —→— | 纯裸吃 | 全CD | 无 | — |
+— WCL API (v1)：实时请求 0 次，缓存命中 196 次

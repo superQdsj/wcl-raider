@@ -1,0 +1,26 @@
+$ python3 guides/tools/diag.py inspect --runs guides/v3/sethraliss/drafts/warrior-arms/runs.json --class guides/tools/classes/warrior-arms.json --boss 1 --ability 1288092 --only-hit --only-bare
+# 双向反查明细（Boss 1）：1288092（共 14 条，按最低剩血升序）
+- **全量统计**：命中 14 / 免疫 0 / 未中 0
+| 覆盖分组(仅命中) | 条数 | 死亡 | 剩血<20% | 起手≥80% | 有牌就绪 | 最低/中位剩血 |
+|---|---|---|---|---|---|---|
+| 纯裸吃 | 14 | 0 | 0 | 13 | 6 | 26% / 49% |
+- **纯裸吃最危 Top 3**：[r04@1:51.6](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=19409750&end=19415750) 100%→26% 736K [纯裸吃 | 就绪:全CD] ；[r03@0:14.3](https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=485006&end=491006) 80%→32% 475K [纯裸吃 | 就绪:全CD] ；[r13@3:29.7](https://www.warcraftlogs.com/reports/MVHjbrKhkRTBxvgz#fight=8&view=events&start=4722419&end=4728419) 100%→37% 631K [纯裸吃 | 就绪:集结呐喊]
+
+## 逐条明细
+| 样本@时间 | 玩家 | 技能键 | 状态 | 队中/deb | 伤害 | 起手→剩血 | 减伤/其他覆盖 | 就绪牌(*大牌) | ±2s叠伤 | 窗内抬血 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| [r04@1:51.6](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=19409750&end=19415750) | 自走土元素 | 电闪雷鸣(1288092) | hit | 5/0 | 736K | 100%→26% | 纯裸吃 | 全CD | 无 | 669K |
+| [r03@0:14.3](https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=485006&end=491006) | 暗夜白昼 | 电闪雷鸣(1288092) | hit | 5/0 | 475K(吸17.6K) | 80%→32% | 纯裸吃 | 全CD | 729K(阵风) | 982K |
+| [r13@3:29.7](https://www.warcraftlogs.com/reports/MVHjbrKhkRTBxvgz#fight=8&view=events&start=4722419&end=4728419) | 超大毛雷饱饱 | 电闪雷鸣(1288092) | hit | 5/0 | 631K(吸52.0K) | 100%→37% | 纯裸吃 | 集结呐喊 | 无 | 266K |
+| [r13@1:00.3](https://www.warcraftlogs.com/reports/MVHjbrKhkRTBxvgz#fight=8&view=events&start=4573052&end=4579052) | 超大毛雷饱饱 | 电闪雷鸣(1288092) | hit | 5/0 | 624K | 100%→37% | 纯裸吃 | 全CD | 无 | 546K |
+| [r07@1:48.4](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=3063279&end=3069279) | 小道老来俏 | 电闪雷鸣(1288092) | hit | 5/0 | 601K(吸38.1K) | 100%→40% | 纯裸吃 | 全CD | 无 | 279K |
+| [r03@2:38.8](https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=629478&end=635478) | 暗夜白昼 | 电闪雷鸣(1288092) | hit | 5/0 | 572K | 100%→43% | 纯裸吃 | 剑在人在/集结呐喊 | 无 | 69.5K |
+| [r06@2:42.3](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=3576526&end=3582526) | Timeovo | 电闪雷鸣(1288092) | hit | 5/0 | 517K(吸20.4K) | 100%→48% | 纯裸吃 | 集结呐喊 | 无 | 115K |
+| [r13@2:38.7](https://www.warcraftlogs.com/reports/MVHjbrKhkRTBxvgz#fight=8&view=events&start=4671475&end=4677475) | 超大毛雷饱饱 | 电闪雷鸣(1288092) | hit | 5/0 | 495K(吸132K) | 100%→50% | 纯裸吃 | 全CD | 无 | 218K |
+| [r10@0:13.8](https://www.warcraftlogs.com/reports/q6mAK3DwvBV2FtGT#fight=22&view=events&start=6037246&end=6043246) | Genjibb | 电闪雷鸣(1288092) | hit | 5/0 | 474K | 100%→57% | 纯裸吃 | 全CD | 无 | 268K |
+| [r07@3:30.5](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=3165305&end=3171305) | 小道老来俏 | 电闪雷鸣(1288092) | hit | 5/0 | 417K(吸39.0K) | 100%→58% | 纯裸吃 | 剑在人在 | 无 | 73.3K |
+| [r02@0:14.4](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=5599320&end=5605320) | Crimsfeel | 电闪雷鸣(1288092) | hit | 5/0 | 336K(吸336K) | 98%→63% | 纯裸吃 | 全CD | 无 | 405K |
+| [r11@3:30.0](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=13843066&end=13849066) | 不睡午觉 | 电闪雷鸣(1288092) | hit | 5/0 | 284K(吸161K) | 92%→64% | 纯裸吃 | 集结呐喊 | 无 | 600K |
+| [r06@0:14.2](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=3428490&end=3434490) | Timeovo | 电闪雷鸣(1288092) | hit | 5/0 | 354K(吸161K) | 100%→65% | 纯裸吃 | 集结呐喊 | 无 | 342K |
+| [r07@2:39.4](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=3114245&end=3120245) | 小道老来俏 | 电闪雷鸣(1288092) | hit | 5/0 | 336K(吸131K) | 100%→67% | 纯裸吃 | 全CD | 无 | 171K |
+— WCL API (v1)：实时请求 0 次，缓存命中 196 次

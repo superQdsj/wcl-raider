@@ -1,0 +1,13 @@
+$ python3 guides/tools/diag.py inspect --runs guides/v3/sethraliss/drafts/warrior-arms/runs.json --class guides/tools/classes/warrior-arms.json --boss 2 --ability 264206 --only-hit --limit 100
+# 双向反查明细（Boss 2）：264206（共 1 条，按最低剩血升序）
+- **全量统计**：命中 1 / 免疫 0 / 未中 0
+| 覆盖分组(仅命中) | 条数 | 死亡 | 剩血<20% | 起手≥80% | 有牌就绪 | 最低/中位剩血 |
+|---|---|---|---|---|---|---|
+| 纯裸吃 | 1 | 1 | 1 | 0 | 1 | 0% / 0% |
+- **纯裸吃最危 Top 3**：[r09@2:43.6](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=4702578&end=4708578) 72%→0%(死) 723K [纯裸吃 | 就绪:剑在人在/集结呐喊]
+
+## 逐条明细
+| 样本@时间 | 玩家 | 技能键 | 状态 | 队中/deb | 伤害 | 起手→剩血 | 减伤/其他覆盖 | 就绪牌(*大牌) | ±2s叠伤 | 窗内抬血 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| [r09@2:43.6](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=4702578&end=4708578) | 一戰成名 | 钻地 | hit(死) | 2/1 | 723K | 72%→0% | 纯裸吃 | 剑在人在/集结呐喊 | 203K(钻地之震) | 17.5K |
+— WCL API (v1)：实时请求 0 次，缓存命中 196 次

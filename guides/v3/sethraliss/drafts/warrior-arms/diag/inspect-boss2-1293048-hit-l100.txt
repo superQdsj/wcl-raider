@@ -1,0 +1,51 @@
+$ python3 guides/tools/diag.py inspect --runs guides/v3/sethraliss/drafts/warrior-arms/runs.json --class guides/tools/classes/warrior-arms.json --boss 2 --ability 1293048 --only-hit --limit 100
+# 双向反查明细（Boss 2）：1293048（共 36 条，按最低剩血升序）
+- **全量统计**：命中 36 / 免疫 0 / 未中 0
+| 覆盖分组(仅命中) | 条数 | 死亡 | 剩血<20% | 起手≥80% | 有牌就绪 | 最低/中位剩血 |
+|---|---|---|---|---|---|---|
+| 纯裸吃 | 12 | 0 | 0 | 12 | 10 | 28% / 45% |
+| 有主动减伤 | 4 | 0 | 0 | 4 | 2 | 38% / 62% |
+| 仅被动或外减 | 20 | 0 | 0 | 20 | 19 | 38% / 56% |
+- **纯裸吃最危 Top 3**：[r08@2:23.0](https://www.warcraftlogs.com/reports/rwyxM3Th9DFbqB8v#fight=17&view=events&start=5711411&end=5717411) 100%→28% 1.99M [纯裸吃 | 就绪:剑在人在/集结呐喊] ；[r10@4:10.0](https://www.warcraftlogs.com/reports/q6mAK3DwvBV2FtGT#fight=22&view=events&start=6885182&end=6891182) 100%→34% 898K [纯裸吃 | 就绪:剑在人在] ；[r12@0:40.0](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=15421368&end=15427368) 100%→39% 1.81M [纯裸吃 | 就绪:剑在人在]
+- **非裸吃最危 Top 2（反例核查）**：[r13@2:15.3](https://www.warcraftlogs.com/reports/MVHjbrKhkRTBxvgz#fight=8&view=events&start=5281471&end=5287471) 100%→38% 1.85M [被动:法术反射 | 就绪:剑在人在/集结呐喊] ；[r04@2:17.1](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=20018325&end=20024325) 100%→38% 1.56M [剑在人在 | 就绪:集结呐喊]
+
+## 逐条明细
+| 样本@时间 | 玩家 | 技能键 | 状态 | 队中/deb | 伤害 | 起手→剩血 | 减伤/其他覆盖 | 就绪牌(*大牌) | ±2s叠伤 | 窗内抬血 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| [r08@2:23.0](https://www.warcraftlogs.com/reports/rwyxM3Th9DFbqB8v#fight=17&view=events&start=5711411&end=5717411) | Engelwarrior | 毒蛇风暴 | hit | 5/5 | 1.99M(吸66.4K) | 100%→28% | 纯裸吃 | 剑在人在/集结呐喊 | 无 | 2.03M |
+| [r10@4:10.0](https://www.warcraftlogs.com/reports/q6mAK3DwvBV2FtGT#fight=22&view=events&start=6885182&end=6891182) | Genjibb | 毒蛇风暴 | hit | 5/4 | 898K | 100%→34% | 纯裸吃 | 剑在人在 | 无 | 294K |
+| [r13@2:15.3](https://www.warcraftlogs.com/reports/MVHjbrKhkRTBxvgz#fight=8&view=events&start=5281471&end=5287471) | 超大毛雷饱饱 | 毒蛇风暴 | hit | 5/5 | 1.85M(吸172K) | 100%→38% | 被动:法术反射 | 剑在人在/集结呐喊 | 无 | 2.02M |
+| [r04@2:17.1](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=20018325&end=20024325) | 自走土元素 | 毒蛇风暴 | hit | 5/4 | 1.56M(吸136K) | 100%→38% | 剑在人在 | 集结呐喊 | 无 | 1.55M |
+| [r12@0:40.0](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=15421368&end=15427368) | 没事小红手丶 | 毒蛇风暴 | hit | 5/5 | 1.81M(吸103K) | 100%→39% | 纯裸吃 | 剑在人在 | 无 | 1.47M |
+| [r10@2:26.8](https://www.warcraftlogs.com/reports/q6mAK3DwvBV2FtGT#fight=22&view=events&start=6782006&end=6788006) | Genjibb | 毒蛇风暴 | hit | 5/5 | 2.03M | 100%→40% | 纯裸吃 | 集结呐喊 | 无 | 1.83M |
+| [r07@3:57.1](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=3847739&end=3853739) | 小道老来俏 | 毒蛇风暴 | hit | 5/5 | 919K(吸44.1K) | 100%→42% | 纯裸吃 | 剑在人在/集结呐喊 | 无 | 696K |
+| [r09@0:40.0](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=4579041&end=4585041) | 一戰成名 | 毒蛇风暴 | hit | 5/4 | 1.71M(吸89.0K) | 100%→42% | 被动:法术反射 | 集结呐喊 | 无 | 1.80M |
+| [r05@4:01.1](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=14205305&end=14211305) | Mjtwarrior | 毒蛇风暴 | hit | 5/5 | 1.43M(吸709K) | 100%→43% | 纯裸吃 | 剑在人在/集结呐喊 | 无 | 2.14M |
+| [r14@4:03.9](https://www.warcraftlogs.com/reports/Xra2gck8z4dD1VvF#fight=1&view=events&start=10784721&end=10790721) | 鏖世美 | 毒蛇风暴 | hit | 5/5 | 1.29M | 100%→45% | 被动:法术反射 | 剑在人在/集结呐喊 | 无 | 1.05M |
+| [r09@2:26.3](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=4685329&end=4691329) | 一戰成名 | 毒蛇风暴 | hit | 5/4 | 1.55M(吸34.2K) | 100%→46% | 被动:法术反射 | 剑在人在/集结呐喊 | 无 | 1.59M |
+| [r05@2:21.0](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=14105251&end=14111251) | Mjtwarrior | 毒蛇风暴 | hit | 5/5 | 1.83M(吸81.0K) | 100%→48% | 纯裸吃 | 集结呐喊 | 无 | 1.62M |
+| [r06@2:17.4](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=4147317&end=4153317) | Timeovo | 毒蛇风暴 | hit | 5/5 | 1.50M(吸171K) | 100%→49% | 被动:法术反射 | 剑在人在/集结呐喊 | 无 | 1.51M |
+| [r15@4:03.3](https://www.warcraftlogs.com/reports/nmjZHJXQPgzMYr2w#fight=12&view=events&start=7696690&end=7702690) | Grswarrior | 毒蛇风暴 | hit | 5/5 | 1.08M(吸22.7K) | 100%→49% | 被动:法术反射 | 剑在人在/集结呐喊 | 无 | 932K |
+| [r10@0:40.0](https://www.warcraftlogs.com/reports/q6mAK3DwvBV2FtGT#fight=22&view=events&start=6675217&end=6681217) | Genjibb | 毒蛇风暴 | hit | 5/5 | 1.78M | 100%→50% | 被动:法术反射 | 剑在人在/集结呐喊 | 无 | 1.46M |
+| [r12@2:23.0](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=15524397&end=15530397) | 没事小红手丶 | 毒蛇风暴 | hit | 5/5 | 1.74M(吸127K) | 100%→51% | 纯裸吃 | 全CD | 无 | 1.65M |
+| [r02@0:40.0](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=6252964&end=6258964) | Crimsfeel | 毒蛇风暴 | hit | 5/5 | 1.50M(吸423K) | 100%→52% | 被动:法术反射 | 集结呐喊 | 无 | 1.49M |
+| [r08@4:00.8](https://www.warcraftlogs.com/reports/rwyxM3Th9DFbqB8v#fight=17&view=events&start=5809141&end=5815141) | Engelwarrior | 毒蛇风暴 | hit | 5/5 | 477K(吸211K) | 100%→52% | 纯裸吃 | 剑在人在/集结呐喊 | 无 | 234K |
+| [r13@0:40.0](https://www.warcraftlogs.com/reports/MVHjbrKhkRTBxvgz#fight=8&view=events&start=5186181&end=5192181) | 超大毛雷饱饱 | 毒蛇风暴 | hit | 5/5 | 1.70M(吸180K) | 100%→53% | 被动:法术反射 | 集结呐喊 | 无 | 1.88M |
+| [r11@0:40.0](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=14333081&end=14339081) | 不睡午觉 | 毒蛇风暴 | hit | 5/5 | 1.65M(吸156K) | 100%→54% | 纯裸吃 | 全CD | 无 | 1.71M |
+| [r01@2:20.5](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=8599574&end=8605574) | Rosebankk | 毒蛇风暴 | hit | 5/5 | 1.55M(吸40.5K) | 100%→56% | 被动:法术反射 | 集结呐喊 | 无 | 1.58M |
+| [r03@2:24.6](https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=1217000&end=1223000) | 暗夜白昼 | 毒蛇风暴 | hit | 5/5 | 1.68M(吸35.7K) | 100%→56% | 被动:法术反射 | 剑在人在/集结呐喊 | 无 | 1.57M |
+| [r15@0:40.0](https://www.warcraftlogs.com/reports/nmjZHJXQPgzMYr2w#fight=12&view=events&start=7493357&end=7499357) | Grswarrior | 毒蛇风暴 | hit | 5/5 | 1.41M(吸414K) | 100%→57% | 被动:法术反射 | 集结呐喊 | 无 | 1.76M |
+| [r08@0:40.0](https://www.warcraftlogs.com/reports/rwyxM3Th9DFbqB8v#fight=17&view=events&start=5608393&end=5614393) | Engelwarrior | 毒蛇风暴 | hit | 5/5 | 1.18M(吸417K) | 100%→58% | 被动:法术反射 | 集结呐喊 | 无 | 1.20M |
+| [r14@2:19.9](https://www.warcraftlogs.com/reports/Xra2gck8z4dD1VvF#fight=1&view=events&start=10680786&end=10686786) | 鏖世美 | 毒蛇风暴 | hit | 5/5 | 1.61M(吸290K) | 100%→58% | 被动:法术反射 | 剑在人在/集结呐喊 | 无 | 1.78M |
+| [r04@0:40.0](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=19921309&end=19927309) | 自走土元素 | 毒蛇风暴 | hit | 5/4 | 1.51M(吸320K) | 100%→58% | 被动:法术反射 | 集结呐喊 | 无 | 1.47M |
+| [r07@0:40.0](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=3650614&end=3656614) | 小道老来俏 | 毒蛇风暴 | hit | 5/5 | 1.27M(吸784K) | 100%→60% | 纯裸吃 | 集结呐喊 | 无 | 1.99M |
+| [r03@0:40.0](https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=1112471&end=1118471) | 暗夜白昼 | 毒蛇风暴 | hit | 5/5 | 1.44M(吸143K) | 100%→61% | 剑在人在 | 全CD | 无 | 1.59M |
+| [r11@2:22.6](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=14435671&end=14441671) | 不睡午觉 | 毒蛇风暴 | hit | 5/5 | 1.17M(吸215K) | 100%→63% | 剑在人在+被动:法术反射 | 集结呐喊 | 无 | 1.32M |
+| [r02@2:19.3](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=6352215&end=6358215) | Crimsfeel | 毒蛇风暴 | hit | 5/4 | 1.33M(吸125K) | 100%→64% | 被动:法术反射 | 剑在人在/集结呐喊 | 无 | 1.46M |
+| [r01@0:40.0](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=8499046&end=8505046) | Rosebankk | 毒蛇风暴 | hit | 5/5 | 1.22M(吸96.5K) | 100%→68% | 剑在人在+被动:法术反射 | 全CD | 无 | 1.26M |
+| [r15@2:19.7](https://www.warcraftlogs.com/reports/nmjZHJXQPgzMYr2w#fight=12&view=events&start=7593082&end=7599082) | Grswarrior | 毒蛇风暴 | hit | 5/5 | 1.24M(吸340K) | 100%→69% | 被动:法术反射 | 剑在人在/集结呐喊 | 无 | 1.42M |
+| [r07@2:18.1](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=3748679&end=3754679) | 小道老来俏 | 毒蛇风暴 | hit | 5/5 | 1.10M(吸646K) | 100%→73% | 纯裸吃 | 剑在人在/集结呐喊 | 无 | 1.75M |
+| [r06@0:40.0](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=4049998&end=4055998) | Timeovo | 毒蛇风暴 | hit | 5/5 | 1.23M(吸484K) | 100%→77% | 被动:法术反射 | 剑在人在/集结呐喊 | 无 | 1.58M |
+| [r05@0:40.0](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=14004242&end=14010242) | Mjtwarrior | 毒蛇风暴 | hit | 5/5 | 1.10M(吸532K) | 100%→79% | 被动:法术反射 | 集结呐喊 | 无 | 1.63M |
+| [r14@0:40.0](https://www.warcraftlogs.com/reports/Xra2gck8z4dD1VvF#fight=1&view=events&start=10580883&end=10586883) | 鏖世美 | 毒蛇风暴 | hit | 5/5 | 858K(吸398K) | 100%→79% | 被动:法术反射 | 全CD | 无 | 1.22M |
+— WCL API (v1)：实时请求 0 次，缓存命中 196 次

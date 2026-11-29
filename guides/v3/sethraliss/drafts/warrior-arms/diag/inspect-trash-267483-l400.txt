@@ -1,0 +1,16 @@
+$ python3 guides/tools/diag.py inspect --runs guides/v3/sethraliss/drafts/warrior-arms/runs.json --class guides/tools/classes/warrior-arms.json --trash --ability 267483 --limit 400
+# 双向反查明细（全本小怪）：267483（共 4 条，按最低剩血升序）
+- **全量统计**：命中 1 / 免疫 3 / 未中 0
+| 覆盖分组(仅命中) | 条数 | 死亡 | 剩血<20% | 起手≥80% | 有牌就绪 | 最低/中位剩血 |
+|---|---|---|---|---|---|---|
+| 仅被动或外减 | 1 | 1 | 1 | 0 | 1 | 0% / 0% |
+- **非裸吃最危 Top 2（反例核查）**：[r09@23:36.4](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=5247293&end=5253293) 55%→0%(死) 1000K [被动:防御姿态 | 就绪:剑在人在]
+
+## 逐条明细
+| 样本@时间 | 玩家 | 技能键 | 状态 | 队中/deb | 伤害 | 起手→剩血 | 减伤/其他覆盖 | 就绪牌(*大牌) | ±2s叠伤 | 窗内抬血 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| [r09@23:36.4](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=5247293&end=5253293) | 一戰成名 | 火花引导者 · 不羁的火花 | hit(死) | 1/0 | 1000K(吸351K) | 55%→0% | 被动:防御姿态 | 剑在人在 | 无 | — |
+| [r06@15:53.5](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=4257849&end=4263849) | Timeovo | 环境 · 不羁的火花 | immune | 1/1 | 0 | —→— | 被动:法术反射 | 剑在人在/集结呐喊 | 无 | — |
+| [r08@15:58.3](https://www.warcraftlogs.com/reports/rwyxM3Th9DFbqB8v#fight=17&view=events&start=5824800&end=5830800) | Engelwarrior | 环境 · 不羁的火花 | immune | 1/1 | 0 | —→— | 被动:防御姿态+被动:法术反射 | 剑在人在/集结呐喊 | 405K(释放电荷) | — |
+| [r10@23:43.4](https://www.warcraftlogs.com/reports/q6mAK3DwvBV2FtGT#fight=22&view=events&start=7340724&end=7346724) | Genjibb | 火花引导者 · 不羁的火花 | immune | 1/0 | 0 | —→— | 被动:法术反射 | 全CD | 无 | — |
+— WCL API (v1)：实时请求 0 次，缓存命中 196 次

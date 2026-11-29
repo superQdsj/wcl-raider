@@ -1,0 +1,14 @@
+## 全本小怪（塞塔里斯神庙 · 武器战）
+
+> **一句话流程**：小怪中位总时长 14:01，常合成约 5 大波推进；**15 场小怪战死 3 次、残血 52 次，最多的是「暴怒云气·释放电荷」18 次，其次「蚀骨践踏」「锯齿冲锋」「震地」**。
+
+1. **【必交】「暴怒云气·释放电荷」→ 交「剑在人在」**：单次约 90 万。纯裸吃 11 次，7 次低于 20%、最低 6%（[r15@16:39.2](https://www.warcraftlogs.com/reports/nmjZHJXQPgzMYr2w#fight=12&view=events&start=7715965&end=7721965)，满血起手、两张牌都在手里），中位只剩 19%。集结呐喊单独扛不住：[r14@17:17.9](https://www.warcraftlogs.com/reports/Xra2gck8z4dD1VvF#fight=1&view=events&start=10862011&end=10868011) 开着集结呐喊仍吃 107 万打到 8%。队里有进攻驱散时先驱掉「积攒电荷」削弱它。
+2. **【必交】「沙怒石拳战士·震地」（物理）→ 交「剑在人在」**：单次约 80–87 万。纯裸吃命中 5 次，3 次低于 20%、最低 13%（[r04@1:16.7](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=19264933&end=19270933)），5 次起手都是满血。集结呐喊加法术反射也扛不住：[r03@1:19.6](https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=443742&end=449742) 吃 101 万打到 13%。
+3. **【免疫】「不羁的火花」开法术反射能吃成 0**：15 场武器战被火花打到 4 次，3 次 0 伤，3 次身上都开着法术反射（[r06@15:53.5](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=4257849&end=4263849)、[r08@15:58.3](https://www.warcraftlogs.com/reports/rwyxM3Th9DFbqB8v#fight=17&view=events&start=5824800&end=5830800)、[r10@23:43.4](https://www.warcraftlogs.com/reports/q6mAK3DwvBV2FtGT#fight=22&view=events&start=7340724&end=7346724)）；唯一没开反射的那次只有防御姿态，55% 吃 100 万直接死亡（[r09@23:36.4](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=5247293&end=5253293)）。武器战没有免疫大牌，也清不掉身上的 DoT。
+4. **【不交】「塞塔里斯之眼·能量虹吸」不交牌**：纯裸吃 66 次，其中 48 次是 0 伤空跳，有血线的 18 次 0 次低于 20%，最低剩 28%（[r09@23:50.9](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=5261758&end=5267758)，吃了 85.7 万）。单次最重约 111 万，满血还剩 45%（[r03@23:26.1](https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=1770269&end=1776269)）。
+5. **【控断】「拳击」锁死四条必断读条**：15 场小怪打断实锤 307 次、场均 20.5 次：唤雷者 / 风暴能手「闪电箭」、育巢者「毒箭」、无信征服者「扰乱心智」（5s 迷惑）、扭曲的妖术师「烈焰震击」。钢条和引导（唤雷者、神庙干扰者、流沙猎手「箭雨」）交风暴之锤或震荡波停。
+6. **【功能】「锯齿冲锋」叠上「细胞毒素」时第一时间叫队友驱毒**：细胞毒素可以驱毒，武器战自己驱不掉。三叶虫的锯齿冲锋光开减伤不够：[r06@6:48.7](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=3713040&end=3719040) 剑在人在、集结呐喊、防御姿态全开，叠上细胞毒素仍从满血掉到 10%。锯齿冲锋（群聚三叶虫和倒刺三叶虫合计）纯裸吃 32 次最低 14%（[r01@10:17.3](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=8366510&end=8372510)），开了主动减伤的 34 次最低 10%、中位 44%，不比裸吃好。
+7. **【避坑】老 3 后走廊远离「不羁的火花」**：清掉 2 波宝珠守望者后开门，没有搬运机制；走廊地面「极化力场」移速 −35%，火花会被秒杀。「三叶虫主母」近战平砍很高，不要抢仇恨。
+
+- *实测背书 ①（15 场死 3 / 残 52）*：[r02@1:09.4](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=5551252&end=5557252) 蜿蜒打击 40.6 万 + 震地 79.9 万同一秒打空，身上只有集结呐喊和法术反射；[r12@7:59.3](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=15142124&end=15148124) 细胞毒素两跳后被近战 41.5 万带走。
+- *实测背书 ②（蚀骨践踏）*：10s 10 跳不可驱散，纯裸吃中位约 244 万（约 2 倍血量）。纯裸吃 5 次最低 24%（[r12@26:11.4](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=16234313&end=16240313)）；55 次只开法术反射等被动或外减覆盖，最低 13%。

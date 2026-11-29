@@ -1,0 +1,29 @@
+$ python3 guides/tools/diag.py inspect --runs guides/v3/sethraliss/drafts/warrior-arms/runs.json --class guides/tools/classes/warrior-arms.json --boss 1 --ability 1311808 --only-hit --only-bare
+# 双向反查明细（Boss 1）：1311808（共 17 条，按最低剩血升序）
+- **全量统计**：命中 17 / 免疫 0 / 未中 0
+| 覆盖分组(仅命中) | 条数 | 死亡 | 剩血<20% | 起手≥80% | 有牌就绪 | 最低/中位剩血 |
+|---|---|---|---|---|---|---|
+| 纯裸吃 | 17 | 0 | 1 | 17 | 13 | 14% / 36% |
+- **纯裸吃最危 Top 3**：[r02@0:38.3](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=5623210&end=5629210) 85%→14% 674K [纯裸吃 | 就绪:全CD] ；[r03@3:05.1](https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=655765&end=661765) 100%→27% 727K [纯裸吃 | 就绪:剑在人在/集结呐喊] ；[r02@2:14.1](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=5719024&end=5725024) 100%→28% 690K [纯裸吃 | 就绪:全CD]
+
+## 逐条明细
+| 样本@时间 | 玩家 | 技能键 | 状态 | 队中/deb | 伤害 | 起手→剩血 | 减伤/其他覆盖 | 就绪牌(*大牌) | ±2s叠伤 | 窗内抬血 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| [r02@0:38.3](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=5623210&end=5629210) | Crimsfeel | 暴风 | hit | 2/0 | 674K(吸1.76K) | 85%→14% | 纯裸吃 | 全CD | 666K(阵风) | 908K |
+| [r03@3:05.1](https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=655765&end=661765) | 暗夜白昼 | 暴风 | hit | 2/0 | 727K | 100%→27% | 纯裸吃 | 剑在人在/集结呐喊 | 426K(阵风) | 515K |
+| [r02@2:14.1](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=5719024&end=5725024) | Crimsfeel | 暴风 | hit | 3/0 | 690K(吸20.8K) | 100%→28% | 纯裸吃 | 全CD | 无 | 177K |
+| [r08@4:23.9](https://www.warcraftlogs.com/reports/rwyxM3Th9DFbqB8v#fight=17&view=events&start=5204244&end=5210244) | Engelwarrior | 暴风 | hit | 3/0 | 717K | 100%→28% | 纯裸吃 | 剑在人在/集结呐喊 | 无 | 717K |
+| [r03@1:23.1](https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=553811&end=559811) | 暗夜白昼 | 暴风 | hit | 2/0 | 691K | 100%→31% | 纯裸吃 | 剑在人在 | 无 | 624K |
+| [r11@4:01.1](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=13874195&end=13880195) | 不睡午觉 | 暴风 | hit | 2/0 | 689K | 100%→31% | 纯裸吃 | 集结呐喊 | 无 | 245K |
+| [r11@0:38.3](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=13671347&end=13677347) | 不睡午觉 | 暴风 | hit | 2/0 | 688K(吸43.2K) | 100%→31% | 纯裸吃 | 集结呐喊 | 无 | 731K |
+| [r05@3:34.0](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=13579176&end=13585176) | Mjtwarrior | 暴风 | hit | 3/0 | 656K(吸16.6K) | 100%→34% | 纯裸吃 | 集结呐喊 | 无 | 673K |
+| [r15@4:23.5](https://www.warcraftlogs.com/reports/nmjZHJXQPgzMYr2w#fight=12&view=events&start=7062564&end=7068564) | Grswarrior | 暴风 | hit | 2/0 | 637K(吸18.1K) | 100%→36% | 纯裸吃 | 剑在人在 | 无 | 655K |
+| [r09@4:18.0](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=4179553&end=4185553) | 一戰成名 | 暴风 | hit | 2/0 | 612K(吸37.6K) | 100%→39% | 纯裸吃 | 剑在人在/集结呐喊 | 无 | 111K |
+| [r01@3:05.1](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=8044896&end=8050896) | Rosebankk | 暴风 | hit | 2/0 | 608K(吸18.7K) | 100%→39% | 纯裸吃 | 集结呐喊 | 无 | 507K |
+| [r06@3:04.9](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=3599168&end=3605168) | Timeovo | 暴风 | hit | 2/0 | 602K(吸20.1K) | 100%→40% | 纯裸吃 | 剑在人在/集结呐喊 | 无 | 231K |
+| [r07@4:12.6](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=3207436&end=3213436) | 小道老来俏 | 暴风 | hit | 2/0 | 596K(吸17.2K) | 100%→41% | 纯裸吃 | 剑在人在/集结呐喊 | 无 | 397K |
+| [r03@4:05.8](https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=716462&end=722462) | 暗夜白昼 | 暴风 | hit | 2/0 | 575K(吸79.3K) | 100%→42% | 纯裸吃 | 集结呐喊 | 无 | 116K |
+| [r08@3:05.0](https://www.warcraftlogs.com/reports/rwyxM3Th9DFbqB8v#fight=17&view=events&start=5125344&end=5131344) | Engelwarrior | 暴风 | hit | 2/0 | 473K(吸140K) | 100%→53% | 纯裸吃 | 全CD | 无 | 224K |
+| [r05@2:13.9](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=13499067&end=13505067) | Mjtwarrior | 暴风 | hit | 3/0 | 451K(吸188K) | 100%→54% | 纯裸吃 | 剑在人在/集结呐喊 | 无 | 459K |
+| [r10@3:53.3](https://www.warcraftlogs.com/reports/q6mAK3DwvBV2FtGT#fight=22&view=events&start=6256767&end=6262767) | Genjibb | 暴风 | hit | 2/0 | 458K(吸112K) | 100%→58% | 纯裸吃 | 全CD | 无 | 192K |
+— WCL API (v1)：实时请求 0 次，缓存命中 196 次

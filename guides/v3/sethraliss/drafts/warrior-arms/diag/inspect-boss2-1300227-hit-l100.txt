@@ -1,0 +1,43 @@
+$ python3 guides/tools/diag.py inspect --runs guides/v3/sethraliss/drafts/warrior-arms/runs.json --class guides/tools/classes/warrior-arms.json --boss 2 --ability 1300227 --only-hit --limit 100
+# 双向反查明细（Boss 2）：1300227（共 31 条，按最低剩血升序）
+- **全量统计**：命中 31 / 免疫 0 / 未中 0
+| 覆盖分组(仅命中) | 条数 | 死亡 | 剩血<20% | 起手≥80% | 有牌就绪 | 最低/中位剩血 |
+|---|---|---|---|---|---|---|
+| 纯裸吃 | 31 | 1 | 0 | 27 | 27 | 23% / 61% |
+- **纯裸吃最危 Top 3**：[r07@2:31.1](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=3761751&end=3767751) 100%→23% 1.01M [纯裸吃 | 就绪:剑在人在/集结呐喊] ；[r08@0:53.1](https://www.warcraftlogs.com/reports/rwyxM3Th9DFbqB8v#fight=17&view=events&start=5621454&end=5627454) 100%→23% 836K [纯裸吃 | 就绪:集结呐喊] ；[r09@2:48.5](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=4707538&end=4713538) 63%→39% 1.06M [纯裸吃 | 就绪:剑在人在/集结呐喊]
+
+## 逐条明细
+| 样本@时间 | 玩家 | 技能键 | 状态 | 队中/deb | 伤害 | 起手→剩血 | 减伤/其他覆盖 | 就绪牌(*大牌) | ±2s叠伤 | 窗内抬血 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| [r07@2:31.1](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=3761751&end=3767751) | 小道老来俏 | 钻地之震 | hit | 5/5 | 1.01M(吸157K) | 100%→23% | 纯裸吃 | 剑在人在/集结呐喊 | 无 | 1.53M |
+| [r08@0:53.1](https://www.warcraftlogs.com/reports/rwyxM3Th9DFbqB8v#fight=17&view=events&start=5621454&end=5627454) | Engelwarrior | 钻地之震 | hit | 5/5 | 836K(吸157K) | 100%→23% | 纯裸吃 | 集结呐喊 | 无 | 1.09M |
+| [r09@2:48.5](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=4707538&end=4713538) | 一戰成名 | 钻地之震 | hit | 1/1 | 1.06M | 63%→39% | 纯裸吃 | 剑在人在/集结呐喊 | 无 | 1.11M |
+| [r04@2:30.2](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=20031446&end=20037446) | 自走土元素 | 钻地之震 | hit | 5/5 | 1.14M(吸41.5K) | 100%→45% | 纯裸吃 | 集结呐喊 | 无 | 1.07M |
+| [r02@0:53.1](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=6266022&end=6272022) | Crimsfeel | 钻地之震 | hit | 5/5 | 1.04M(吸19.1K) | 68%→46% | 纯裸吃 | 集结呐喊 | 无 | 1.02M |
+| [r04@0:53.1](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=19934324&end=19940324) | 自走土元素 | 钻地之震 | hit | 5/5 | 1.02M(吸19.3K) | 94%→46% | 纯裸吃 | 集结呐喊 | 无 | 2.22M |
+| [r10@2:39.9](https://www.warcraftlogs.com/reports/q6mAK3DwvBV2FtGT#fight=22&view=events&start=6795109&end=6801109) | Genjibb | 钻地之震 | hit | 5/5 | 1.04M(吸26.2K) | 100%→47% | 纯裸吃 | 集结呐喊 | 无 | 608K |
+| [r11@0:53.0](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=14346120&end=14352120) | 不睡午觉 | 钻地之震 | hit | 5/5 | 1.01M(吸42.5K) | 100%→47% | 纯裸吃 | 全CD | 无 | 1.15M |
+| [r02@2:32.3](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=6365263&end=6371263) | Crimsfeel | 钻地之震 | hit | 5/5 | 1.07M | 100%→49% | 纯裸吃 | 剑在人在/集结呐喊 | 无 | 886K |
+| [r10@0:53.1](https://www.warcraftlogs.com/reports/q6mAK3DwvBV2FtGT#fight=22&view=events&start=6688286&end=6694286) | Genjibb | 钻地之震 | hit | 5/5 | 1.12M(吸54.2K) | 89%→51% | 纯裸吃 | 剑在人在/集结呐喊 | 无 | 1.37M |
+| [r12@2:36.1](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=15537492&end=15543492) | 没事小红手丶 | 钻地之震 | hit | 5/5 | 985K(吸57.5K) | 100%→56% | 纯裸吃 | 全CD | 无 | 670K |
+| [r06@2:30.4](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=4160406&end=4166406) | Timeovo | 钻地之震 | hit | 5/5 | 993K(吸31.3K) | 100%→58% | 纯裸吃 | 剑在人在/集结呐喊 | 无 | 946K |
+| [r01@2:33.6](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=8612596&end=8618596) | Rosebankk | 钻地之震 | hit | 5/5 | 1.04M(吸17.0K) | 100%→59% | 纯裸吃 | 剑在人在/集结呐喊 | 无 | 1.03M |
+| [r01@0:53.1](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=8512183&end=8518183) | Rosebankk | 钻地之震 | hit | 5/5 | 1.08M | 100%→59% | 纯裸吃 | 全CD | 无 | 988K |
+| [r09@2:39.4](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=4698382&end=4704382) | 一戰成名 | 钻地之震 | hit(死) | 5/5 | 538K(吸39.0K) | 100%→59% | 纯裸吃 | 剑在人在/集结呐喊 | 723K(钻地) | 300K |
+| [r12@0:53.1](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=15434431&end=15440431) | 没事小红手丶 | 钻地之震 | hit | 5/5 | 1.00M(吸45.6K) | 70%→61% | 纯裸吃 | 剑在人在 | 无 | 1.09M |
+| [r11@2:35.6](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=14448701&end=14454701) | 不睡午觉 | 钻地之震 | hit | 5/5 | 1.16M(吸20.0K) | 100%→61% | 纯裸吃 | 集结呐喊 | 无 | 1.17M |
+| [r06@0:53.1](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=4063091&end=4069091) | Timeovo | 钻地之震 | hit | 5/5 | 967K(吸30.2K) | 100%→61% | 纯裸吃 | 剑在人在/集结呐喊 | 无 | 980K |
+| [r13@2:28.4](https://www.warcraftlogs.com/reports/MVHjbrKhkRTBxvgz#fight=8&view=events&start=5294541&end=5300541) | 超大毛雷饱饱 | 钻地之震 | hit | 5/5 | 1.24M(吸6.81K) | 100%→61% | 纯裸吃 | 剑在人在/集结呐喊 | 无 | 1.28M |
+| [r03@0:53.0](https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=1125479&end=1131479) | 暗夜白昼 | 钻地之震 | hit | 5/5 | 1.08M | 100%→62% | 纯裸吃 | 全CD | 无 | 1.19M |
+| [r09@0:53.1](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=4592070&end=4598070) | 一戰成名 | 钻地之震 | hit | 5/5 | 999K(吸22.6K) | 100%→63% | 纯裸吃 | 集结呐喊 | 无 | 1.11M |
+| [r03@2:37.6](https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=1230086&end=1236086) | 暗夜白昼 | 钻地之震 | hit | 5/5 | 1.01M(吸36.3K) | 100%→64% | 纯裸吃 | 剑在人在/集结呐喊 | 无 | 1.08M |
+| [r08@2:36.1](https://www.warcraftlogs.com/reports/rwyxM3Th9DFbqB8v#fight=17&view=events&start=5724452&end=5730452) | Engelwarrior | 钻地之震 | hit | 5/5 | 1.05M(吸23.9K) | 100%→66% | 纯裸吃 | 剑在人在/集结呐喊 | 无 | 836K |
+| [r15@0:53.1](https://www.warcraftlogs.com/reports/nmjZHJXQPgzMYr2w#fight=12&view=events&start=7506485&end=7512485) | Grswarrior | 钻地之震 | hit | 5/5 | 1.02M(吸39.4K) | 100%→66% | 纯裸吃 | 集结呐喊 | 无 | 990K |
+| [r15@2:32.8](https://www.warcraftlogs.com/reports/nmjZHJXQPgzMYr2w#fight=12&view=events&start=7606161&end=7612161) | Grswarrior | 钻地之震 | hit | 5/5 | 945K(吸130K) | 100%→67% | 纯裸吃 | 剑在人在/集结呐喊 | 无 | 1.01M |
+| [r07@0:53.0](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=3663650&end=3669650) | 小道老来俏 | 钻地之震 | hit | 5/5 | 777K(吸235K) | —→67% | 纯裸吃 | 集结呐喊 | 无 | 1.01M |
+| [r13@0:53.1](https://www.warcraftlogs.com/reports/MVHjbrKhkRTBxvgz#fight=8&view=events&start=5199205&end=5205205) | 超大毛雷饱饱 | 钻地之震 | hit | 5/5 | 849K(吸389K) | 100%→68% | 纯裸吃 | 集结呐喊 | 无 | 1.28M |
+| [r14@0:53.1](https://www.warcraftlogs.com/reports/Xra2gck8z4dD1VvF#fight=1&view=events&start=10593915&end=10599915) | 鏖世美 | 钻地之震 | hit | 5/5 | 944K(吸137K) | 100%→72% | 纯裸吃 | 集结呐喊 | 无 | 1.08M |
+| [r05@2:34.1](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=14118295&end=14124295) | Mjtwarrior | 钻地之震 | hit | 5/5 | 995K(吸55.3K) | 100%→74% | 纯裸吃 | 集结呐喊 | 无 | 963K |
+| [r14@2:33.0](https://www.warcraftlogs.com/reports/Xra2gck8z4dD1VvF#fight=1&view=events&start=10693809&end=10699809) | 鏖世美 | 钻地之震 | hit | 5/5 | 888K(吸174K) | 100%→74% | 纯裸吃 | 剑在人在/集结呐喊 | 无 | 1.04M |
+| [r05@0:53.1](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=14017307&end=14023307) | Mjtwarrior | 钻地之震 | hit | 5/5 | 1.02M(吸19.9K) | 100%→76% | 纯裸吃 | 剑在人在/集结呐喊 | 无 | 884K |
+— WCL API (v1)：实时请求 2 次，缓存命中 194 次；v1 限额剩余 795/800 次

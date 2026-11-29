@@ -1,0 +1,68 @@
+$ python3 guides/tools/diag.py inspect --runs guides/v3/sethraliss/drafts/warrior-arms/runs.json --class guides/tools/classes/warrior-arms.json --boss 1 --ability 1314051
+# 双向反查明细（Boss 1）：1314051（共 69 条，按最低剩血升序）
+- **全量统计**：命中 0 / 免疫 0 / 未中 69
+
+## 逐条明细
+| 样本@时间 | 玩家 | 技能键 | 状态 | 队中/deb | 伤害 | 起手→剩血 | 减伤/其他覆盖 | 就绪牌(*大牌) | ±2s叠伤 | 窗内抬血 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| [r01@0:14.1](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=7873891&end=7879891) | Rosebankk | 电闪雷鸣(1314051) | dodged | 2/0 | 0 | —→— | 被动:法术反射 | 剑在人在 | 无 | — |
+| [r01@1:00.2](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=7919992&end=7925992) | Rosebankk | 电闪雷鸣(1314051) | dodged | 1/0 | 0 | —→— | 被动:法术反射 | 剑在人在 | 无 | — |
+| [r01@1:51.2](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=7970929&end=7976929) | Rosebankk | 电闪雷鸣(1314051) | dodged | 1/0 | 0 | —→— | 被动:法术反射 | 剑在人在 | 无 | — |
+| [r01@2:38.6](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=8018331&end=8024331) | Rosebankk | 电闪雷鸣(1314051) | dodged | 0/0 | 0 | —→— | 剑在人在 | 集结呐喊 | 无 | — |
+| [r02@0:14.1](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=5599028&end=5605028) | Crimsfeel | 电闪雷鸣(1314051) | dodged | 0/0 | 0 | —→— | 纯裸吃 | 全CD | 无 | — |
+| [r02@1:00.2](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=5645105&end=5651105) | Crimsfeel | 电闪雷鸣(1314051) | dodged | 1/0 | 0 | —→— | 被动:防御姿态 | 剑在人在 | 无 | — |
+| [r02@1:51.2](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=5696070&end=5702070) | Crimsfeel | 电闪雷鸣(1314051) | dodged | 0/0 | 0 | —→— | 被动:法术反射 | 全CD | 无 | — |
+| [r02@2:38.5](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=5743398&end=5749398) | Crimsfeel | 电闪雷鸣(1314051) | dodged | 0/0 | 0 | —→— | 被动:法术反射 | 集结呐喊 | 无 | — |
+| [r02@3:29.6](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=5794465&end=5800465) | Crimsfeel | 电闪雷鸣(1314051) | dodged | 0/0 | 0 | —→— | 被动:法术反射 | 剑在人在/集结呐喊 | 无 | — |
+| [r03@0:14.1](https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=484753&end=490753) | 暗夜白昼 | 电闪雷鸣(1314051) | dodged | 1/0 | 0 | —→— | 纯裸吃 | 全CD | 无 | — |
+| [r03@1:00.2](https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=530886&end=536886) | 暗夜白昼 | 电闪雷鸣(1314051) | dodged | 2/0 | 0 | —→— | 被动:法术反射 | 剑在人在 | 无 | — |
+| [r03@1:51.2](https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=581866&end=587866) | 暗夜白昼 | 电闪雷鸣(1314051) | dodged | 1/0 | 0 | —→— | 纯裸吃 | 剑在人在 | 无 | — |
+| [r03@2:38.5](https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=629183&end=635183) | 暗夜白昼 | 电闪雷鸣(1314051) | dodged | 1/0 | 0 | —→— | 纯裸吃 | 剑在人在/集结呐喊 | 无 | — |
+| [r03@3:25.0](https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=675669&end=681669) | 暗夜白昼 | 电闪雷鸣(1314051) | dodged | 0/0 | 0 | —→— | 纯裸吃 | 集结呐喊 | 无 | — |
+| [r04@0:14.1](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=19312323&end=19318323) | 自走土元素 | 电闪雷鸣(1314051) | dodged | 2/0 | 0 | —→— | 被动:法术反射 | 全CD | 无 | — |
+| [r04@1:00.3](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=19358485&end=19364485) | 自走土元素 | 电闪雷鸣(1314051) | dodged | 1/0 | 0 | —→— | 被动:防御姿态 | 全CD | 无 | — |
+| [r04@1:51.3](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=19409527&end=19415527) | 自走土元素 | 电闪雷鸣(1314051) | dodged | 1/0 | 0 | —→— | 纯裸吃 | 全CD | 无 | — |
+| [r04@2:42.3](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=19460507&end=19466507) | 自走土元素 | 电闪雷鸣(1314051) | dodged | 1/0 | 0 | —→— | 剑在人在 | 集结呐喊 | 无 | — |
+| [r05@0:13.8](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=13378946&end=13384946) | Mjtwarrior | 电闪雷鸣(1314051) | dodged | 2/0 | 0 | —→— | 纯裸吃 | 全CD | 无 | — |
+| [r05@0:59.9](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=13425084&end=13431084) | Mjtwarrior | 电闪雷鸣(1314051) | dodged | 1/0 | 0 | —→— | 被动:法术反射 | 剑在人在 | 无 | — |
+| [r05@1:51.0](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=13476110&end=13482110) | Mjtwarrior | 电闪雷鸣(1314051) | dodged | 1/0 | 0 | —→— | 被动:法术反射 | 剑在人在/集结呐喊 | 无 | — |
+| [r05@2:41.9](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=13527062&end=13533062) | Mjtwarrior | 电闪雷鸣(1314051) | dodged | 1/0 | 0 | —→— | 被动:法术反射 | 剑在人在/集结呐喊 | 无 | — |
+| [r06@0:13.9](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=3428179&end=3434179) | Timeovo | 电闪雷鸣(1314051) | dodged | 1/0 | 0 | —→— | 纯裸吃 | 集结呐喊 | 无 | — |
+| [r06@1:00.1](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=3474339&end=3480339) | Timeovo | 电闪雷鸣(1314051) | dodged | 1/0 | 0 | —→— | 剑在人在+被动:防御姿态 | 集结呐喊 | 无 | — |
+| [r06@1:51.0](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=3525293&end=3531293) | Timeovo | 电闪雷鸣(1314051) | dodged | 2/0 | 0 | —→— | 被动:防御姿态 | 集结呐喊 | 无 | — |
+| [r06@2:41.9](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=3576218&end=3582218) | Timeovo | 电闪雷鸣(1314051) | dodged | 0/0 | 0 | —→— | 纯裸吃 | 集结呐喊 | 无 | — |
+| [r07@0:14.6](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=2969411&end=2975411) | 小道老来俏 | 电闪雷鸣(1314051) | dodged | 2/0 | 0 | —→— | 被动:法术反射 | 集结呐喊 | 无 | — |
+| [r07@1:00.8](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=3015584&end=3021584) | 小道老来俏 | 电闪雷鸣(1314051) | dodged | 1/0 | 0 | —→— | 被动:防御姿态 | 全CD | 无 | — |
+| [r07@1:48.2](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=3063023&end=3069023) | 小道老来俏 | 电闪雷鸣(1314051) | dodged | 1/0 | 0 | —→— | 纯裸吃 | 全CD | 无 | — |
+| [r07@2:39.2](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=3114016&end=3120016) | 小道老来俏 | 电闪雷鸣(1314051) | dodged | 1/0 | 0 | —→— | 纯裸吃 | 全CD | 无 | — |
+| [r07@3:30.2](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=3165069&end=3171069) | 小道老来俏 | 电闪雷鸣(1314051) | dodged | 1/0 | 0 | —→— | 纯裸吃 | 剑在人在 | 无 | — |
+| [r08@0:13.9](https://www.warcraftlogs.com/reports/rwyxM3Th9DFbqB8v#fight=17&view=events&start=4954242&end=4960242) | Engelwarrior | 电闪雷鸣(1314051) | dodged | 2/0 | 0 | —→— | 被动:防御姿态+被动:法术反射 | 集结呐喊 | 无 | — |
+| [r08@1:00.0](https://www.warcraftlogs.com/reports/rwyxM3Th9DFbqB8v#fight=17&view=events&start=5000393&end=5006393) | Engelwarrior | 电闪雷鸣(1314051) | dodged | 1/0 | 0 | —→— | 被动:防御姿态 | 全CD | 无 | — |
+| [r08@1:51.0](https://www.warcraftlogs.com/reports/rwyxM3Th9DFbqB8v#fight=17&view=events&start=5051353&end=5057353) | Engelwarrior | 电闪雷鸣(1314051) | dodged | 1/0 | 0 | —→— | 剑在人在 | 全CD | 无 | — |
+| [r08@2:38.4](https://www.warcraftlogs.com/reports/rwyxM3Th9DFbqB8v#fight=17&view=events&start=5098724&end=5104724) | Engelwarrior | 电闪雷鸣(1314051) | dodged | 2/0 | 0 | —→— | 被动:法术反射 | 全CD | 无 | — |
+| [r08@3:29.4](https://www.warcraftlogs.com/reports/rwyxM3Th9DFbqB8v#fight=17&view=events&start=5149765&end=5155765) | Engelwarrior | 电闪雷鸣(1314051) | dodged | 1/0 | 0 | —→— | 被动:防御姿态 | 全CD | 无 | — |
+| [r09@0:14.0](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=3935635&end=3941635) | 一戰成名 | 电闪雷鸣(1314051) | dodged | 1/0 | 0 | —→— | 被动:防御姿态+被动:法术反射 | 全CD | 无 | — |
+| [r09@1:00.2](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=3981827&end=3987827) | 一戰成名 | 电闪雷鸣(1314051) | dodged | 1/0 | 0 | —→— | 被动:防御姿态 | 剑在人在 | 无 | — |
+| [r09@1:51.2](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=4032743&end=4038743) | 一戰成名 | 电闪雷鸣(1314051) | dodged | 1/0 | 0 | —→— | 被动:防御姿态+被动:法术反射 | 剑在人在 | 无 | — |
+| [r09@2:38.5](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=4080106&end=4086106) | 一戰成名 | 电闪雷鸣(1314051) | dodged | 2/0 | 0 | —→— | 被动:防御姿态+被动:法术反射 | 剑在人在 | 无 | — |
+| [r09@3:29.5](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=4131113&end=4137113) | 一戰成名 | 电闪雷鸣(1314051) | dodged | 1/0 | 0 | —→— | 被动:防御姿态 | 剑在人在/集结呐喊 | 无 | — |
+| [r10@0:13.6](https://www.warcraftlogs.com/reports/q6mAK3DwvBV2FtGT#fight=22&view=events&start=6037032&end=6043032) | Genjibb | 电闪雷鸣(1314051) | dodged | 1/0 | 0 | —→— | 纯裸吃 | 全CD | 无 | — |
+| [r10@0:59.8](https://www.warcraftlogs.com/reports/q6mAK3DwvBV2FtGT#fight=22&view=events&start=6083245&end=6089245) | Genjibb | 电闪雷鸣(1314051) | dodged | 1/0 | 0 | —→— | 被动:法术反射 | 剑在人在 | 无 | — |
+| [r10@1:50.8](https://www.warcraftlogs.com/reports/q6mAK3DwvBV2FtGT#fight=22&view=events&start=6134212&end=6140212) | Genjibb | 电闪雷鸣(1314051) | dodged | 2/0 | 0 | —→— | 被动:防御姿态 | 全CD | 无 | — |
+| [r10@2:41.8](https://www.warcraftlogs.com/reports/q6mAK3DwvBV2FtGT#fight=22&view=events&start=6185253&end=6191253) | Genjibb | 电闪雷鸣(1314051) | dodged | 1/0 | 0 | —→— | 被动:法术反射 | 集结呐喊 | 无 | — |
+| [r11@0:14.1](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=13647191&end=13653191) | 不睡午觉 | 电闪雷鸣(1314051) | dodged | 1/0 | 0 | —→— | 被动:防御姿态+被动:法术反射 | 集结呐喊 | 无 | — |
+| [r11@1:00.3](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=13693317&end=13699317) | 不睡午觉 | 电闪雷鸣(1314051) | dodged | 1/0 | 0 | —→— | 被动:防御姿态 | 集结呐喊 | 无 | — |
+| [r11@1:51.3](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=13744320&end=13750320) | 不睡午觉 | 电闪雷鸣(1314051) | dodged | 1/0 | 0 | —→— | 被动:法术反射 | 剑在人在/集结呐喊 | 无 | — |
+| [r11@2:38.7](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=13791724&end=13797724) | 不睡午觉 | 电闪雷鸣(1314051) | dodged | 1/0 | 0 | —→— | 剑在人在 | 集结呐喊 | 无 | — |
+| [r11@3:29.7](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=13842763&end=13848763) | 不睡午觉 | 电闪雷鸣(1314051) | dodged | 1/0 | 0 | —→— | 纯裸吃 | 集结呐喊 | 无 | — |
+| [r12@0:13.9](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=14787079&end=14793079) | 没事小红手丶 | 电闪雷鸣(1314051) | dodged | 2/0 | 0 | —→— | 被动:防御姿态 | 集结呐喊 | 无 | — |
+| [r12@1:00.0](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=14833263&end=14839263) | 没事小红手丶 | 电闪雷鸣(1314051) | dodged | 1/0 | 0 | —→— | 剑在人在 | 集结呐喊 | 无 | — |
+| [r12@1:51.0](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=14884251&end=14890251) | 没事小红手丶 | 电闪雷鸣(1314051) | dodged | 1/0 | 0 | —→— | 集结呐喊+被动:法术反射 | 全CD | 无 | — |
+| [r12@2:42.0](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=14935214&end=14941214) | 没事小红手丶 | 电闪雷鸣(1314051) | dodged | 1/0 | 0 | —→— | 被动:防御姿态 | 全CD | 无 | — |
+| [r13@0:13.9](https://www.warcraftlogs.com/reports/MVHjbrKhkRTBxvgz#fight=8&view=events&start=4526642&end=4532642) | 超大毛雷饱饱 | 电闪雷鸣(1314051) | dodged | 0/0 | 0 | —→— | 被动:法术反射 | 全CD | 无 | — |
+| [r13@1:00.1](https://www.warcraftlogs.com/reports/MVHjbrKhkRTBxvgz#fight=8&view=events&start=4572812&end=4578812) | 超大毛雷饱饱 | 电闪雷鸣(1314051) | dodged | 0/0 | 0 | —→— | 纯裸吃 | 全CD | 无 | — |
+| [r13@1:51.1](https://www.warcraftlogs.com/reports/MVHjbrKhkRTBxvgz#fight=8&view=events&start=4623846&end=4629846) | 超大毛雷饱饱 | 电闪雷鸣(1314051) | dodged | 0/0 | 0 | —→— | 被动:法术反射 | 剑在人在 | 无 | — |
+| [r13@2:38.5](https://www.warcraftlogs.com/reports/MVHjbrKhkRTBxvgz#fight=8&view=events&start=4671188&end=4677188) | 超大毛雷饱饱 | 电闪雷鸣(1314051) | dodged | 2/0 | 0 | —→— | 纯裸吃 | 全CD | 无 | — |
+| [r13@3:29.5](https://www.warcraftlogs.com/reports/MVHjbrKhkRTBxvgz#fight=8&view=events&start=4722193&end=4728193) | 超大毛雷饱饱 | 电闪雷鸣(1314051) | dodged | 1/0 | 0 | —→— | 纯裸吃 | 集结呐喊 | 无 | — |
+| [r14@0:14.0](https://www.warcraftlogs.com/reports/Xra2gck8z4dD1VvF#fight=1&view=events&start=9941326&end=9947326) | 鏖世美 | 电闪雷鸣(1314051) | dodged | 1/0 | 0 | —→— | 被动:防御姿态+被动:法术反射 | 全CD | 无 | — |
+— WCL API (v1)：实时请求 0 次，缓存命中 196 次

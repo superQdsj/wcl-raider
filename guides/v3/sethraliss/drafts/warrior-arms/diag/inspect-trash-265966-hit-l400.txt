@@ -1,0 +1,67 @@
+$ python3 guides/tools/diag.py inspect --runs guides/v3/sethraliss/drafts/warrior-arms/runs.json --class guides/tools/classes/warrior-arms.json --trash --ability 265966 --only-hit --limit 400
+# 双向反查明细（全本小怪）：265966（共 52 条，按最低剩血升序）
+- **全量统计**：命中 47 / 免疫 5 / 未中 0（命中缺血线 2 条）
+| 覆盖分组(仅命中) | 条数 | 死亡 | 剩血<20% | 起手≥80% | 有牌就绪 | 最低/中位剩血 |
+|---|---|---|---|---|---|---|
+| 纯裸吃 | 5 | 0 | 3 | 5 | 5 | 13% / 19% |
+| 有主动减伤 | 32 | 1 | 3 | 27 | 24 | 0% / 46% |
+| 仅被动或外减 | 10 | 0 | 2 | 9 | 5 | 8% / 42% |
+- **纯裸吃最危 Top 3**：[r04@1:16.7](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=19264933&end=19270933) 100%→13% 873K [纯裸吃 | 就绪:集结呐喊] ；[r06@1:45.5](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=3409868&end=3415868) 100%→15% 850K [纯裸吃 | 就绪:集结呐喊] ；[r07@0:44.6](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=2923163&end=2929163) 100%→19% 810K [纯裸吃 | 就绪:集结呐喊]
+- **非裸吃最危 Top 2（反例核查）**：[r02@1:09.4](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=5551241&end=5557241) 54%→0%(死) 799K [集结呐喊+被动:法术反射 | 就绪:全CD] ；[r10@1:34.1](https://www.warcraftlogs.com/reports/q6mAK3DwvBV2FtGT#fight=22&view=events&start=6011441&end=6017441) 100%→8% 1.01M [被动:法术反射 | 就绪:全CD]
+
+## 逐条明细
+| 样本@时间 | 玩家 | 技能键 | 状态 | 队中/deb | 伤害 | 起手→剩血 | 减伤/其他覆盖 | 就绪牌(*大牌) | ±2s叠伤 | 窗内抬血 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| [r02@1:09.4](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=5551241&end=5557241) | Crimsfeel | 沙怒石拳战士 · 震地 | hit(死) | 1/0 | 799K | 54%→0% | 集结呐喊+被动:法术反射 | 全CD | 406K(蜿蜒打击) | — |
+| [r10@1:34.1](https://www.warcraftlogs.com/reports/q6mAK3DwvBV2FtGT#fight=22&view=events&start=6011441&end=6017441) | Genjibb | 沙怒石拳战士 · 震地 | hit | 1/0 | 1.01M | 100%→8% | 被动:法术反射 | 全CD | 无 | — |
+| [r11@0:46.8](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=13597774&end=13603774) | 不睡午觉 | 沙怒石拳战士 · 震地 | hit | 1/0 | 685K | 78%→9% | 剑在人在+被动:法术反射 | 集结呐喊 | 724K(锯齿冲锋) | — |
+| [r11@1:11.8](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=13622812&end=13628812) | 不睡午觉 | 沙怒石拳战士 · 震地 | hit | 1/0 | 897K | 100%→10% | 被动:法术反射 | 集结呐喊 | 无 | — |
+| [r04@1:16.7](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=19264933&end=19270933) | 自走土元素 | 沙怒石拳战士 · 震地 | hit | 1/0 | 873K(吸17.2K) | 100%→13% | 纯裸吃 | 集结呐喊 | 无 | — |
+| [r03@1:19.6](https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=443742&end=449742) | 暗夜白昼 | 沙怒石拳战士 · 震地 | hit | 1/0 | 1.01M | 100%→13% | 集结呐喊+被动:法术反射 | 全CD | 无 | — |
+| [r06@1:45.5](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=3409868&end=3415868) | Timeovo | 沙怒石拳战士 · 震地 | hit | 1/0 | 850K(吸60.2K) | 100%→15% | 纯裸吃 | 集结呐喊 | 无 | — |
+| [r07@0:44.6](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=2923163&end=2929163) | 小道老来俏 | 沙怒石拳战士 · 震地 | hit | 1/0 | 810K(吸2.80K) | 100%→19% | 纯裸吃 | 集结呐喊 | 无 | — |
+| [r15@0:48.4](https://www.warcraftlogs.com/reports/nmjZHJXQPgzMYr2w#fight=12&view=events&start=6765173&end=6771173) | Grswarrior | 沙怒石拳战士 · 震地 | hit | 1/0 | 922K(吸17.6K) | 100%→21% | 集结呐喊 | 全CD | 无 | — |
+| [r10@0:35.8](https://www.warcraftlogs.com/reports/q6mAK3DwvBV2FtGT#fight=22&view=events&start=5953200&end=5959200) | Genjibb | 沙怒石拳战士 · 震地 | hit | 1/0 | 591K | 75%→22% | 剑在人在+被动:法术反射 | 集结呐喊 | 325K(蜿蜒打击) | — |
+| [r08@1:12.3](https://www.warcraftlogs.com/reports/rwyxM3Th9DFbqB8v#fight=17&view=events&start=4938761&end=4944761) | Engelwarrior | 沙怒石拳战士 · 震地 | hit | 1/0 | 431K(吸78.4K) | 69%→26% | 剑在人在+被动:防御姿态 | 集结呐喊 | 350K(锯齿冲锋+蜿蜒打击) | — |
+| [r10@0:43.1](https://www.warcraftlogs.com/reports/q6mAK3DwvBV2FtGT#fight=22&view=events&start=5960478&end=5966478) | Genjibb | 沙怒石拳战士 · 震地 | hit | 1/0 | 803K | 100%→27% | 纯裸吃 | 集结呐喊 | 399K(蜿蜒打击) | — |
+| [r05@1:47.0](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=13350509&end=13356509) | Mjtwarrior | 沙怒石拳战士 · 震地 | hit | 1/0 | 717K(吸127K) | 100%→28% | 被动:防御姿态 | 全CD | 326K(箭雨) | — |
+| [r11@0:41.5](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=13592505&end=13598505) | 不睡午觉 | 沙怒石拳战士 · 震地 | hit | 1/0 | 685K | 100%→31% | 剑在人在 | 集结呐喊 | 396K(蜿蜒打击) | — |
+| [r06@1:13.9](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=3378263&end=3384263) | Timeovo | 沙怒石拳战士 · 震地 | hit | 1/0 | 671K(吸84.0K) | 100%→33% | 纯裸吃 | 集结呐喊 | 594K(箭雨+蜿蜒打击) | — |
+| [r07@1:15.0](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=2953525&end=2959525) | 小道老来俏 | 沙怒石拳战士 · 震地 | hit | 1/0 | 620K(吸136K) | 100%→38% | 被动:防御姿态 | 集结呐喊 | 无 | — |
+| [r15@0:40.3](https://www.warcraftlogs.com/reports/nmjZHJXQPgzMYr2w#fight=12&view=events&start=6757086&end=6763086) | Grswarrior | 沙怒石拳战士 · 震地 | hit | 1/0 | 603K(吸21.6K) | 100%→40% | 剑在人在 | 集结呐喊 | 无 | — |
+| [r09@0:39.9](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=3870792&end=3876792) | 一戰成名 | 沙怒石拳战士 · 震地 | hit | 1/0 | 598K | 100%→40% | 剑在人在+被动:法术反射 | 集结呐喊 | 无 | — |
+| [r12@0:39.2](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=14702030&end=14708030) | 没事小红手丶 | 沙怒石拳战士 · 震地 | hit | 1/0 | 588K | 100%→41% | 剑在人在 | 集结呐喊 | 无 | — |
+| [r15@1:19.9](https://www.warcraftlogs.com/reports/nmjZHJXQPgzMYr2w#fight=12&view=events&start=6796687&end=6802687) | Grswarrior | 沙怒石拳战士 · 震地 | hit | 1/0 | 580K(吸262K) | 100%→42% | 被动:防御姿态 | 全CD | 无 | — |
+| [r02@0:45.1](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=5526947&end=5532947) | Crimsfeel | 沙怒石拳战士 · 震地 | hit | 1/0 | 548K | 100%→42% | 剑在人在 | 集结呐喊 | 无 | — |
+| [r14@1:15.1](https://www.warcraftlogs.com/reports/Xra2gck8z4dD1VvF#fight=1&view=events&start=9899201&end=9905201) | 鏖世美 | 沙怒石拳战士 · 震地 | hit | 1/0 | 488K(吸351K) | 85%→43% | 集结呐喊+被动:防御姿态 | 全CD | 293K(蜿蜒打击) | — |
+| [r14@1:07.8](https://www.warcraftlogs.com/reports/Xra2gck8z4dD1VvF#fight=1&view=events&start=9891926&end=9897926) | 鏖世美 | 沙怒石拳战士 · 震地 | hit | 1/0 | 642K(吸113K) | 99%→44% | 集结呐喊+被动:防御姿态+被动:石像形态 | 全CD | 无 | — |
+| [r06@0:43.6](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=3347941&end=3353941) | Timeovo | 沙怒石拳战士 · 震地 | hit | 1/0 | 557K(吸86.4K) | 100%→44% | 剑在人在 | 集结呐喊 | 无 | — |
+| [r05@1:15.4](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=13318983&end=13324983) | Mjtwarrior | 沙怒石拳战士 · 震地 | hit | 1/0 | 547K(吸216K) | 100%→45% | 被动:防御姿态 | 全CD | 无 | — |
+| [r13@1:18.9](https://www.warcraftlogs.com/reports/MVHjbrKhkRTBxvgz#fight=8&view=events&start=4510358&end=4516358) | 超大毛雷饱饱 | 沙怒石拳战士 · 震地 | hit | 1/0 | 635K(吸232K) | 100%→46% | 集结呐喊+被动:防御姿态 | 全CD | 无 | — |
+| [r12@0:44.4](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=14707280&end=14713280) | 没事小红手丶 | 沙怒石拳战士 · 震地 | hit | 1/0 | 538K(吸20.0K) | 100%→46% | 剑在人在 | 集结呐喊 | 277K(蜿蜒打击) | — |
+| [r02@0:39.1](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=5520882&end=5526882) | Crimsfeel | 沙怒石拳战士 · 震地 | hit | 1/0 | 510K(吸19.9K) | 100%→46% | 剑在人在+被动:法术反射 | 集结呐喊 | 无 | — |
+| [r05@0:42.7](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=13286193&end=13292193) | Mjtwarrior | 沙怒石拳战士 · 震地 | hit | 1/0 | 508K(吸2.96K) | 100%→49% | 剑在人在 | 集结呐喊 | 447K(锯齿冲锋) | — |
+| [r05@0:36.6](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=13280136&end=13286136) | Mjtwarrior | 沙怒石拳战士 · 震地 | hit | 1/0 | 502K(吸19.1K) | 100%→49% | 剑在人在 | 集结呐喊 | 无 | — |
+| [r04@0:39.5](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=19227680&end=19233680) | 自走土元素 | 沙怒石拳战士 · 震地 | hit | 1/0 | 503K(吸19.7K) | 100%→50% | 剑在人在 | 集结呐喊 | 无 | — |
+| [r05@1:07.0](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=13310495&end=13316495) | Mjtwarrior | 沙怒石拳战士 · 震地 | hit | 1/0 | 475K(吸460K) | 100%→52% | 被动:石像形态 | 全CD | 515K(蜿蜒打击) | — |
+| [r14@0:37.5](https://www.warcraftlogs.com/reports/Xra2gck8z4dD1VvF#fight=1&view=events&start=9861597&end=9867597) | 鏖世美 | 沙怒石拳战士 · 震地 | hit | 1/0 | 462K(吸85.9K) | 100%→53% | 剑在人在 | 集结呐喊 | 无 | — |
+| [r13@0:38.0](https://www.warcraftlogs.com/reports/MVHjbrKhkRTBxvgz#fight=8&view=events&start=4469477&end=4475477) | 超大毛雷饱饱 | 沙怒石拳战士 · 震地 | hit | 1/0 | 456K(吸163K) | 100%→54% | 剑在人在 | 集结呐喊 | 无 | — |
+| [r14@0:44.8](https://www.warcraftlogs.com/reports/Xra2gck8z4dD1VvF#fight=1&view=events&start=9868869&end=9874869) | 鏖世美 | 沙怒石拳战士 · 震地 | hit | 1/0 | 420K(吸68.0K) | 100%→58% | 剑在人在 | 集结呐喊 | 无 | — |
+| [r01@1:45.6](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=7854779&end=7860779) | Rosebankk | 沙怒石拳战士 · 震地 | hit | 1/0 | 410K(吸423K) | 100%→59% | 被动:防御姿态 | 剑在人在 | 无 | — |
+| [r04@0:45.1](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=19233345&end=19239345) | 自走土元素 | 沙怒石拳战士 · 震地 | hit | 1/0 | 398K(吸93.2K) | 100%→60% | 剑在人在+被动:防御姿态 | 集结呐喊 | 96.5K(箭雨) | — |
+| [r07@0:34.9](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=2913468&end=2919468) | 小道老来俏 | 沙怒石拳战士 · 震地 | hit | 1/0 | 395K(吸136K) | 100%→61% | 剑在人在 | 集结呐喊 | 无 | — |
+| [r03@0:41.2](https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=405322&end=411322) | 暗夜白昼 | 沙怒石拳战士 · 震地 | hit | 1/0 | 392K(吸167K) | 100%→61% | 剑在人在 | 集结呐喊 | 239K(蜿蜒打击) | — |
+| [r10@1:04.9](https://www.warcraftlogs.com/reports/q6mAK3DwvBV2FtGT#fight=22&view=events&start=5982303&end=5988303) | Genjibb | 沙怒石拳战士 · 震地 | hit | 1/0 | 467K(吸261K) | 100%→64% | 集结呐喊+被动:防御姿态+被动:法术反射+外减:灵魂链接 | 全CD | 721K(锯齿冲锋) | — |
+| [r01@1:13.9](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=7823170&end=7829170) | Rosebankk | 沙怒石拳战士 · 震地 | hit | 1/0 | 391K(吸423K) | 100%→67% | 集结呐喊+被动:防御姿态+被动:法术反射 | 剑在人在 | 无 | — |
+| [r06@0:36.3](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=3340679&end=3346679) | Timeovo | 沙怒石拳战士 · 震地 | hit | 1/0 | 301K(吸342K) | 100%→70% | 剑在人在 | 集结呐喊 | 无 | — |
+| [r09@1:19.9](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=3910840&end=3916840) | 一戰成名 | 沙怒石拳战士 · 震地 | hit | 1/0 | 220K(吸516K) | 100%→81% | 集结呐喊+被动:防御姿态+被动:法术反射 | 全CD | 无 | — |
+| [r09@0:47.2](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=3878064&end=3884064) | 一戰成名 | 沙怒石拳战士 · 震地 | hit | 1/0 | 185K(吸253K) | 100%→82% | 剑在人在+被动:防御姿态 | 集结呐喊 | 315K(蜿蜒打击) | — |
+| [r12@1:16.0](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=14738827&end=14744827) | 没事小红手丶 | 沙怒石拳战士 · 震地 | hit | 1/0 | 166K(吸590K) | 100%→83% | 被动:防御姿态+外减:牺牲祝福 | 集结呐喊 | 146K(蜿蜒打击) | — |
+| [r01@0:38.0](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=7787193&end=7793193) | Rosebankk | 沙怒石拳战士 · 震地 | immune | 1/0 | 0 | —→— | 纯裸吃 | 剑在人在/集结呐喊 | 无 | — |
+| [r01@0:44.8](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=7794041&end=7800041) | Rosebankk | 沙怒石拳战士 · 震地 | immune | 1/0 | 0 | —→— | 纯裸吃 | 剑在人在/集结呐喊 | 无 | — |
+| [r02@1:15.5](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=5557296&end=5563296) | Crimsfeel | 沙怒石拳战士 · 震地 | immune | 1/0 | 0 | —→— | 集结呐喊+被动:防御姿态 | 全CD | 无 | — |
+| [r03@0:46.4](https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=410568&end=416568) | 暗夜白昼 | 沙怒石拳战士 · 震地 | hit | 1/0 | 0(吸567K) | —→— | 剑在人在 | 集结呐喊 | 258K(锯齿冲锋) | — |
+| [r08@0:40.7](https://www.warcraftlogs.com/reports/rwyxM3Th9DFbqB8v#fight=17&view=events&start=4907185&end=4913185) | Engelwarrior | 沙怒石拳战士 · 震地 | immune | 1/0 | 0 | —→— | 纯裸吃 | 剑在人在/集结呐喊 | 无 | — |
+| [r08@0:46.0](https://www.warcraftlogs.com/reports/rwyxM3Th9DFbqB8v#fight=17&view=events&start=4912460&end=4918460) | Engelwarrior | 沙怒石拳战士 · 震地 | immune | 1/0 | 0 | —→— | 纯裸吃 | 剑在人在/集结呐喊 | 无 | — |
+| [r13@0:47.3](https://www.warcraftlogs.com/reports/MVHjbrKhkRTBxvgz#fight=8&view=events&start=4478813&end=4484813) | 超大毛雷饱饱 | 沙怒石拳战士 · 震地 | hit | 1/0 | 0(吸681K) | —→— | 被动:防御姿态+外减:作茧缚命 | 集结呐喊 | 184K(锯齿冲锋) | — |
+— WCL API (v1)：实时请求 0 次，缓存命中 196 次
