@@ -1,0 +1,21 @@
+$ python3 guides/tools/diag.py inspect --runs guides/v3/sethraliss/drafts/shaman-elemental/runs.json --class guides/tools/classes/shaman-elemental.json --boss 1 --ability 1291399 --only-hit --only-bare --limit 30
+# 双向反查明细（Boss 1）：1291399（共 9 条，按最低剩血升序）
+- **全量统计**：命中 9 / 免疫 0 / 未中 0
+| 覆盖分组(仅命中) | 条数 | 死亡 | 剩血<20% | 起手≥80% | 有牌就绪 | 最低/中位剩血 |
+|---|---|---|---|---|---|---|
+| 纯裸吃 | 9 | 0 | 2 | 5 | 8 | 10% / 34% |
+- **纯裸吃最危 Top 3**：[r10@3:26.5](https://www.warcraftlogs.com/reports/4PZxpvB9dMcD8Jgw#fight=1&view=events&start=11079198&end=11085198) 72%→10% 1.85M [纯裸吃 | 就绪:*土元素] ；[r11@2:02.6](https://www.warcraftlogs.com/reports/V6KjQCWmBZp9tq3a#fight=3&view=events&start=911543&end=917543) 88%→19% 1.96M [纯裸吃 | 就绪:全CD] ；[r05@3:24.4](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=3618699&end=3624699) 69%→28% 434K [纯裸吃 | 就绪:*土元素]
+
+## 逐条明细
+| 样本@时间 | 玩家 | 技能键 | 状态 | 队中/deb | 伤害 | 起手→剩血 | 减伤/其他覆盖 | 就绪牌(*大牌) | ±2s叠伤 | 窗内抬血 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| [r10@3:26.5](https://www.warcraftlogs.com/reports/4PZxpvB9dMcD8Jgw#fight=1&view=events&start=11079198&end=11085198) | 一期一会 | [小怪:倒刺三叶虫] 锯齿冲锋 | hit | 1/1 | 1.85M(吸114K) | 72%→10% | 纯裸吃 | *土元素 | 440K(狂风之力) | 2.25M |
+| [r11@2:02.6](https://www.warcraftlogs.com/reports/V6KjQCWmBZp9tq3a#fight=3&view=events&start=911543&end=917543) | 一苇之航 | [小怪:倒刺三叶虫] 锯齿冲锋 | hit | 1/1 | 1.96M(吸50.5K) | 88%→19% | 纯裸吃 | 全CD | 374K(阵风) | 2.41M |
+| [r05@3:24.4](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=3618699&end=3624699) | 简披萨 | [小怪:倒刺三叶虫] 锯齿冲锋 | hit | 1/1 | 434K(吸2.04K) | 69%→28% | 纯裸吃 | *土元素 | 325K(狂风之力) | 548K |
+| [r12@2:47.2](https://www.warcraftlogs.com/reports/GmjDn46rYhbKHzfw#fight=49&view=events&start=38909041&end=38915041) | 坦克不许动 | [小怪:倒刺三叶虫] 锯齿冲锋 | hit | 1/1 | 398K(吸2.13K) | 66%→28% | 纯裸吃 | 星界转移/*土元素 | 725K(阵风+蜿蜒打击) | 786K |
+| [r15@2:51.7](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=14944889&end=14950889) | 給少女一个家 | [小怪:倒刺三叶虫] 锯齿冲锋 | hit | 1/1 | 665K(吸46.3K) | 81%→34% | 纯裸吃 | 星界转移/*土元素 | 无 | 550K |
+| [r04@2:45.1](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=13530278&end=13536278) | 回城补个妆丶 | [小怪:倒刺三叶虫] 锯齿冲锋 | hit | 1/1 | 637K(吸4.05K) | 78%→41% | 纯裸吃 | 星界转移/*土元素 | 390K(阵风) | 819K |
+| [r05@3:43.9](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=3638139&end=3644139) | 简披萨 | [小怪:倒刺三叶虫] 锯齿冲锋 | hit | 1/1 | 1.97M(吸44.2K) | 100%→46% | 纯裸吃 | *土元素 | 476K(狂风之力) | 2.53M |
+| [r01@2:11.0](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=7990731&end=7996731) | 孤独咩 | [小怪:倒刺三叶虫] 锯齿冲锋 | hit | 1/1 | 421K | 90%→50% | 纯裸吃 | 星界转移/*土元素 | 758K(箭雨+阵风) | 1.03M |
+| [r08@3:37.2](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=4138739&end=4144739) | Noobsham | [小怪:倒刺三叶虫] 锯齿冲锋 | hit | 1/1 | 419K(吸22.9K) | 100%→60% | 纯裸吃 | *土元素 | 503K(阵风) | 808K |
+— WCL API (v1)：实时请求 0 次，缓存命中 180 次

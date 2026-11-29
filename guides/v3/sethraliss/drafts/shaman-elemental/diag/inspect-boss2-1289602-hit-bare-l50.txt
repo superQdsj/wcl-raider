@@ -1,0 +1,30 @@
+$ python3 guides/tools/diag.py inspect --runs guides/v3/sethraliss/drafts/shaman-elemental/runs.json --class guides/tools/classes/shaman-elemental.json --boss 2 --ability 1289602 --only-hit --only-bare --limit 50
+# 双向反查明细（Boss 2）：1289602（共 18 条，按最低剩血升序）
+- **全量统计**：命中 18 / 免疫 0 / 未中 0（命中缺血线 1 条）
+| 覆盖分组(仅命中) | 条数 | 死亡 | 剩血<20% | 起手≥80% | 有牌就绪 | 最低/中位剩血 |
+|---|---|---|---|---|---|---|
+| 纯裸吃 | 18 | 0 | 1 | 13 | 17 | 14% / 36% |
+- **纯裸吃最危 Top 3**：[r03@3:47.6](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=20108906&end=20114906) 100%→14% 1.32M [纯裸吃 | 就绪:星界转移/*土元素] ；[r13@3:44.3](https://www.warcraftlogs.com/reports/fap9JHybDMvNTcgZ#fight=19&view=events&start=13926224&end=13932224) —→23% 1.32M [纯裸吃 | 就绪:星界转移/*土元素] ；[r07@2:06.1](https://www.warcraftlogs.com/reports/vwJN42fQXTk9Am83#fight=4&view=events&start=2079757&end=2085757) 100%→26% 1.57M [纯裸吃 | 就绪:星界转移/*土元素]
+
+## 逐条明细
+| 样本@时间 | 玩家 | 技能键 | 状态 | 队中/deb | 伤害 | 起手→剩血 | 减伤/其他覆盖 | 就绪牌(*大牌) | ±2s叠伤 | 窗内抬血 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| [r03@3:47.6](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=20108906&end=20114906) | 乐趣萨 | 雷霆喷吐 | hit | 2/2 | 1.32M(吸453K) | 100%→14% | 纯裸吃 | 星界转移/*土元素 | 无 | 1.44M |
+| [r13@3:44.3](https://www.warcraftlogs.com/reports/fap9JHybDMvNTcgZ#fight=19&view=events&start=13926224&end=13932224) | 红眼眶 | 雷霆喷吐 | hit | 2/2 | 1.32M(吸458K) | —→23% | 纯裸吃 | 星界转移/*土元素 | 无 | 1.44M |
+| [r07@2:06.1](https://www.warcraftlogs.com/reports/vwJN42fQXTk9Am83#fight=4&view=events&start=2079757&end=2085757) | 小锦零三 | 雷霆喷吐 | hit | 2/2 | 1.57M(吸259K) | 100%→26% | 纯裸吃 | 星界转移/*土元素 | 无 | 1.82M |
+| [r12@3:52.2](https://www.warcraftlogs.com/reports/GmjDn46rYhbKHzfw#fight=49&view=events&start=39597903&end=39603903) | 坦克不许动 | 雷霆喷吐 | hit | 2/2 | 1.67M(吸80.8K) | 92%→29% | 纯裸吃 | 星界转移/*土元素 | 无 | 1.84M |
+| [r14@2:11.1](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=14424185&end=14430185) | 秃头少女 | 雷霆喷吐 | hit | 2/2 | 1.51M(吸242K) | 100%→31% | 纯裸吃 | 星界转移/*土元素 | 无 | 1.76M |
+| [r11@0:28.5](https://www.warcraftlogs.com/reports/V6KjQCWmBZp9tq3a#fight=3&view=events&start=1461755&end=1467755) | 一苇之航 | 雷霆喷吐 | hit | 2/2 | 1.57M(吸123K) | 100%→34% | 纯裸吃 | *土元素 | 无 | 1.41M |
+| [r01@0:28.5](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=8487577&end=8493577) | 孤独咩 | 雷霆喷吐 | hit | 2/2 | 1.67M(吸93.7K) | 100%→36% | 纯裸吃 | 星界转移/*土元素 | 无 | 1.76M |
+| [r07@3:36.9](https://www.warcraftlogs.com/reports/vwJN42fQXTk9Am83#fight=4&view=events&start=2170515&end=2176515) | 小锦零三 | 雷霆喷吐 | hit | 2/2 | 1.31M(吸485K) | —→36% | 纯裸吃 | *土元素 | 无 | 1.61M |
+| [r02@3:50.0](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=6442964&end=6448964) | Fauni | 雷霆喷吐 | hit | 2/2 | 1.47M(吸146K) | 100%→36% | 纯裸吃 | 星界转移/*土元素 | 无 | 1.28M |
+| [r15@2:11.6](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=15512922&end=15518922) | 給少女一个家 | 雷霆喷吐 | hit | 2/2 | 1.48M(吸268K) | 100%→38% | 纯裸吃 | 星界转移/*土元素 | 无 | 1.41M |
+| [r06@0:28.5](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=3639126&end=3645126) | 朱贫穷 | 雷霆喷吐 | hit | 2/2 | 1.64M(吸79.6K) | 100%→38% | 纯裸吃 | 星界转移/*土元素 | 无 | 1.40M |
+| [r10@2:16.6](https://www.warcraftlogs.com/reports/4PZxpvB9dMcD8Jgw#fight=1&view=events&start=11612905&end=11618905) | 一期一会 | 雷霆喷吐 | hit | 2/2 | 1.01M(吸507K) | —→39% | 纯裸吃 | 星界转移/*土元素 | 无 | 1.30M |
+| [r01@2:09.0](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=8588083&end=8594083) | 孤独咩 | 雷霆喷吐 | hit | 2/2 | 1.54M(吸235K) | 100%→40% | 纯裸吃 | 星界转移/*土元素 | 无 | 1.77M |
+| [r10@0:28.5](https://www.warcraftlogs.com/reports/4PZxpvB9dMcD8Jgw#fight=1&view=events&start=11504886&end=11510886) | 一期一会 | 雷霆喷吐 | hit | 2/2 | 1.29M(吸354K) | 100%→42% | 纯裸吃 | *土元素 | 无 | 1.60M |
+| [r05@3:42.3](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=4232292&end=4238292) | 简披萨 | 雷霆喷吐 | hit | 2/2 | 1.25M(吸495K) | —→47% | 纯裸吃 | 星界转移/*土元素 | 无 | 1.71M |
+| [r07@0:28.5](https://www.warcraftlogs.com/reports/vwJN42fQXTk9Am83#fight=4&view=events&start=1982133&end=1988133) | 小锦零三 | 雷霆喷吐 | hit | 2/2 | 1.35M(吸350K) | 100%→54% | 纯裸吃 | 星界转移/*土元素 | 无 | 1.45M |
+| [r09@2:06.5](https://www.warcraftlogs.com/reports/rYp2DhjnJdKQmfq8#fight=17&view=events&start=3699091&end=3705091) | 玻璃 | 雷霆喷吐 | hit | 2/2 | 1.49M(吸290K) | 100%→55% | 纯裸吃 | 全CD | 无 | 1.47M |
+| [r08@3:59.8](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=4778793&end=4784793) | Noobsham | 雷霆喷吐 | hit | 0/2 | 0 | —→— | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+— WCL API (v1)：实时请求 0 次，缓存命中 180 次

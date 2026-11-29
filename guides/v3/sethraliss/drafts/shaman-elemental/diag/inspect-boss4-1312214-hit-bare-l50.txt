@@ -1,0 +1,27 @@
+$ python3 guides/tools/diag.py inspect --runs guides/v3/sethraliss/drafts/shaman-elemental/runs.json --class guides/tools/classes/shaman-elemental.json --boss 4 --ability 1312214 --only-hit --only-bare --limit 50
+# 双向反查明细（Boss 4）：1312214（共 15 条，按最低剩血升序）
+- **全量统计**：命中 15 / 免疫 0 / 未中 0
+| 覆盖分组(仅命中) | 条数 | 死亡 | 剩血<20% | 起手≥80% | 有牌就绪 | 最低/中位剩血 |
+|---|---|---|---|---|---|---|
+| 纯裸吃 | 15 | 5 | 9 | 9 | 13 | 0% / 17% |
+- **纯裸吃最危 Top 3**：[r11@2:46.5](https://www.warcraftlogs.com/reports/V6KjQCWmBZp9tq3a#fight=3&view=events&start=2530004&end=2536004) 100%→0%(死) 1.24M [纯裸吃 | 就绪:全CD] ；[r09@0:45.0](https://www.warcraftlogs.com/reports/rYp2DhjnJdKQmfq8#fight=17&view=events&start=4543830&end=4549830) 100%→0%(死) 1.06M [纯裸吃 | 就绪:星界转移/*土元素] ；[r08@0:43.2](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=5500080&end=5506080) 100%→0%(死) 1.04M [纯裸吃 | 就绪:星界转移/*土元素]
+
+## 逐条明细
+| 样本@时间 | 玩家 | 技能键 | 状态 | 队中/deb | 伤害 | 起手→剩血 | 减伤/其他覆盖 | 就绪牌(*大牌) | ±2s叠伤 | 窗内抬血 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| [r11@2:46.5](https://www.warcraftlogs.com/reports/V6KjQCWmBZp9tq3a#fight=3&view=events&start=2530004&end=2536004) | 一苇之航 | [小怪:塞塔里斯的化身] 腐化 | hit(死) | 1/1 | 1.24M(吸88.1K) | 100%→0% | 纯裸吃 | 全CD | 无 | 756K |
+| [r09@0:45.0](https://www.warcraftlogs.com/reports/rYp2DhjnJdKQmfq8#fight=17&view=events&start=4543830&end=4549830) | 玻璃 | [小怪:塞塔里斯的化身] 腐化 | hit(死) | 1/1 | 1.06M | 100%→0% | 纯裸吃 | 星界转移/*土元素 | 无 | 11.5K |
+| [r08@0:43.2](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=5500080&end=5506080) | Noobsham | [小怪:塞塔里斯的化身] 腐化 | hit(死) | 1/1 | 1.04M(吸62.8K) | 100%→0% | 纯裸吃 | 星界转移/*土元素 | 无 | 65.4K |
+| [r12@0:43.0](https://www.warcraftlogs.com/reports/GmjDn46rYhbKHzfw#fight=49&view=events&start=40306926&end=40312926) | 坦克不许动 | [小怪:塞塔里斯的化身] 腐化 | hit(死) | 2/2 | 849K(吸1.82K) | 80%→0% | 纯裸吃 | 星界转移/*土元素 | 450K(邪恶冲锋) | 12.4K |
+| [r07@2:35.7](https://www.warcraftlogs.com/reports/vwJN42fQXTk9Am83#fight=4&view=events&start=3042401&end=3048401) | 小锦零三 | [小怪:塞塔里斯的化身] 腐化 | hit(死) | 1/1 | 811K | 76%→0% | 纯裸吃 | 星界转移/*土元素 | 407K(潜藏妖术) | 174K |
+| [r13@0:52.1](https://www.warcraftlogs.com/reports/fap9JHybDMvNTcgZ#fight=19&view=events&start=14689320&end=14695320) | 红眼眶 | [小怪:塞塔里斯的化身] 腐化 | hit | 2/0 | 497K(吸26.0K) | 59%→13% | 纯裸吃 | *土元素 | 无 | 70.2K |
+| [r08@2:49.8](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=5626677&end=5632677) | Noobsham | [小怪:塞塔里斯的化身] 腐化 | hit | 2/0 | 488K(吸2.91K) | 39%→14% | 纯裸吃 | *土元素 | 无 | 338K |
+| [r02@0:55.4](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=7166013&end=7172013) | Fauni | [小怪:塞塔里斯的化身] 腐化 | hit | 2/0 | 253K | 41%→17% | 纯裸吃 | 全CD | 无 | 449K |
+| [r15@0:59.2](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=16367312&end=16373312) | 給少女一个家 | [小怪:塞塔里斯的化身] 腐化 | hit | 1/0 | 220K | 39%→18% | 纯裸吃 | *土元素 | 无 | 389K |
+| [r04@1:04.5](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=14962025&end=14968025) | 回城补个妆丶 | [小怪:塞塔里斯的化身] 腐化 | hit | 2/0 | 249K | 56%→32% | 纯裸吃 | *土元素 | 无 | 25.4K |
+| [r05@2:27.5](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=5074996&end=5080996) | 简披萨 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/3 | 490K | 100%→53% | 纯裸吃 | 星界转移 | 无 | 309K |
+| [r14@1:01.4](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=15284833&end=15290833) | 秃头少女 | [小怪:塞塔里斯的化身] 腐化 | hit | 1/0 | 213K(吸1.52K) | 84%→63% | 纯裸吃 | *土元素 | 无 | 859K |
+| [r14@2:38.4](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=15381847&end=15387847) | 秃头少女 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/3 | 423K(吸61.5K) | 100%→75% | 纯裸吃 | 星界转移/*土元素 | 无 | 714K |
+| [r03@3:09.9](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=20980442&end=20986442) | 乐趣萨 | [小怪:塞塔里斯的化身] 腐化 | hit | 2/0 | 249K(吸997) | 100%→76% | 纯裸吃 | *土元素 | 无 | 257K |
+| [r13@0:39.1](https://www.warcraftlogs.com/reports/fap9JHybDMvNTcgZ#fight=19&view=events&start=14676320&end=14682320) | 红眼眶 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/3 | 123K(吸52.2K) | 100%→88% | 纯裸吃 | 星界转移/*土元素 | 无 | 61.1K |
+— WCL API (v1)：实时请求 0 次，缓存命中 180 次

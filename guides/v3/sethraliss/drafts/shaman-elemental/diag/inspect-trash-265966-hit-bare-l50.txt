@@ -1,0 +1,22 @@
+$ python3 guides/tools/diag.py inspect --runs guides/v3/sethraliss/drafts/shaman-elemental/runs.json --class guides/tools/classes/shaman-elemental.json --trash --ability 265966 --only-hit --only-bare --limit 50
+# 双向反查明细（全本小怪）：265966（共 10 条，按最低剩血升序）
+- **全量统计**：命中 10 / 免疫 0 / 未中 0
+| 覆盖分组(仅命中) | 条数 | 死亡 | 剩血<20% | 起手≥80% | 有牌就绪 | 最低/中位剩血 |
+|---|---|---|---|---|---|---|
+| 纯裸吃 | 10 | 0 | 4 | 10 | 8 | 7% / 27% |
+- **纯裸吃最危 Top 3**：[r03@1:16.7](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=19264933&end=19270933) 100%→7% 971K [纯裸吃 | 就绪:*土元素] ；[r10@1:40.6](https://www.warcraftlogs.com/reports/4PZxpvB9dMcD8Jgw#fight=1&view=events&start=10863494&end=10869494) 100%→16% 871K [纯裸吃 | 就绪:*土元素] ；[r01@1:45.6](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=7854779&end=7860779) 100%→18% 860K [纯裸吃 | 就绪:*土元素]
+
+## 逐条明细
+| 样本@时间 | 玩家 | 技能键 | 状态 | 队中/deb | 伤害 | 起手→剩血 | 减伤/其他覆盖 | 就绪牌(*大牌) | ±2s叠伤 | 窗内抬血 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| [r03@1:16.7](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=19264933&end=19270933) | 乐趣萨 | 沙怒石拳战士 · 震地 | hit | 1/0 | 971K(吸2.31K) | 100%→7% | 纯裸吃 | *土元素 | 180K(箭雨) | — |
+| [r10@1:40.6](https://www.warcraftlogs.com/reports/4PZxpvB9dMcD8Jgw#fight=1&view=events&start=10863494&end=10869494) | 一期一会 | 沙怒石拳战士 · 震地 | hit | 1/0 | 871K(吸203K) | 100%→16% | 纯裸吃 | *土元素 | 无 | — |
+| [r01@1:45.6](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=7854779&end=7860779) | 孤独咩 | 沙怒石拳战士 · 震地 | hit | 1/0 | 860K(吸81.5K) | 100%→18% | 纯裸吃 | *土元素 | 无 | — |
+| [r04@1:47.0](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=13350509&end=13356509) | 回城补个妆丶 | 沙怒石拳战士 · 震地 | hit | 1/0 | 850K(吸184K) | 100%→19% | 纯裸吃 | 全CD | 无 | — |
+| [r06@1:15.0](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=2953525&end=2959525) | 朱贫穷 | 沙怒石拳战士 · 震地 | hit | 1/0 | 826K(吸63.9K) | 100%→21% | 纯裸吃 | *土元素 | 无 | — |
+| [r05@1:45.5](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=3409868&end=3415868) | 简披萨 | 沙怒石拳战士 · 震地 | hit | 1/0 | 692K(吸360K) | 100%→34% | 纯裸吃 | 全CD | 无 | — |
+| [r14@1:11.8](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=13622812&end=13628812) | 秃头少女 | 沙怒石拳战士 · 震地 | hit | 1/0 | 607K(吸244K) | 100%→42% | 纯裸吃 | *土元素 | 无 | — |
+| [r15@1:16.0](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=14738827&end=14744827) | 給少女一个家 | 沙怒石拳战士 · 震地 | hit | 1/0 | 585K(吸484K) | 100%→44% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+| [r11@1:17.3](https://www.warcraftlogs.com/reports/V6KjQCWmBZp9tq3a#fight=3&view=events&start=782827&end=788827) | 一苇之航 | 沙怒石拳战士 · 震地 | hit | 1/0 | 497K(吸433K) | 100%→52% | 纯裸吃 | *土元素 | 无 | — |
+| [r07@1:18.0](https://www.warcraftlogs.com/reports/vwJN42fQXTk9Am83#fight=4&view=events&start=1362824&end=1368824) | 小锦零三 | 沙怒石拳战士 · 震地 | hit | 1/0 | 391K(吸409K) | 100%→63% | 纯裸吃 | *土元素 | 无 | — |
+— WCL API (v1)：实时请求 0 次，缓存命中 180 次

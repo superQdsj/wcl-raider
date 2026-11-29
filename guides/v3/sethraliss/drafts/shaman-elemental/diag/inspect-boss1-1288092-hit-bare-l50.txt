@@ -1,0 +1,47 @@
+$ python3 guides/tools/diag.py inspect --runs guides/v3/sethraliss/drafts/shaman-elemental/runs.json --class guides/tools/classes/shaman-elemental.json --boss 1 --ability 1288092 --only-hit --only-bare --limit 50
+# 双向反查明细（Boss 1）：1288092（共 35 条，按最低剩血升序）
+- **全量统计**：命中 35 / 免疫 0 / 未中 0
+| 覆盖分组(仅命中) | 条数 | 死亡 | 剩血<20% | 起手≥80% | 有牌就绪 | 最低/中位剩血 |
+|---|---|---|---|---|---|---|
+| 纯裸吃 | 35 | 0 | 6 | 25 | 26 | 0% / 47% |
+- **纯裸吃最危 Top 3**：[r15@2:42.3](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=14935502&end=14941502) 43%→0% 442K [纯裸吃 | 就绪:星界转移/*土元素] ；[r09@1:51.2](https://www.warcraftlogs.com/reports/rYp2DhjnJdKQmfq8#fight=17&view=events&start=3036062&end=3042062) 74%→10% 668K [纯裸吃 | 就绪:星界转移] ；[r13@1:51.3](https://www.warcraftlogs.com/reports/fap9JHybDMvNTcgZ#fight=19&view=events&start=13180734&end=13186734) 70%→12% 614K [纯裸吃 | 就绪:全CD]
+
+## 逐条明细
+| 样本@时间 | 玩家 | 技能键 | 状态 | 队中/deb | 伤害 | 起手→剩血 | 减伤/其他覆盖 | 就绪牌(*大牌) | ±2s叠伤 | 窗内抬血 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| [r15@2:42.3](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=14935502&end=14941502) | 給少女一个家 | 电闪雷鸣(1288092) | hit | 5/0 | 442K | 43%→0% | 纯裸吃 | 星界转移/*土元素 | 1.05M(蜿蜒打击+阵风) | 1.06M |
+| [r09@1:51.2](https://www.warcraftlogs.com/reports/rYp2DhjnJdKQmfq8#fight=17&view=events&start=3036062&end=3042062) | 玻璃 | 电闪雷鸣(1288092) | hit | 5/0 | 668K(吸20.3K) | 74%→10% | 纯裸吃 | 星界转移 | 561K(阵风) | 701K |
+| [r13@1:51.3](https://www.warcraftlogs.com/reports/fap9JHybDMvNTcgZ#fight=19&view=events&start=13180734&end=13186734) | 红眼眶 | 电闪雷鸣(1288092) | hit | 5/0 | 614K(吸1.88K) | 70%→12% | 纯裸吃 | 全CD | 637K(阵风) | 1.06M |
+| [r01@1:51.4](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=7971155&end=7977155) | 孤独咩 | 电闪雷鸣(1288092) | hit | 5/0 | 582K | 68%→12% | 纯裸吃 | 星界转移/*土元素 | 387K(阵风) | 602K |
+| [r12@0:14.0](https://www.warcraftlogs.com/reports/GmjDn46rYhbKHzfw#fight=49&view=events&start=38755883&end=38761883) | 坦克不许动 | 电闪雷鸣(1288092) | hit | 5/0 | 552K(吸1.92K) | 71%→18% | 纯裸吃 | 全CD | 525K(阵风) | 877K |
+| [r04@2:42.2](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=13527374&end=13533374) | 回城补个妆丶 | 电闪雷鸣(1288092) | hit | 5/0 | 564K(吸1.77K) | 73%→18% | 纯裸吃 | 星界转移/*土元素 | 540K(阵风) | 813K |
+| [r15@1:00.3](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=14833500&end=14839500) | 給少女一个家 | 电闪雷鸣(1288092) | hit | 5/0 | 508K(吸2.00K) | 69%→21% | 纯裸吃 | 星界转移/*土元素 | 593K(阵风) | 574K |
+| [r09@3:29.6](https://www.warcraftlogs.com/reports/rYp2DhjnJdKQmfq8#fight=17&view=events&start=3134462&end=3140462) | 玻璃 | 电闪雷鸣(1288092) | hit | 5/0 | 502K(吸1.84K) | 73%→25% | 纯裸吃 | 全CD | 547K(阵风) | 778K |
+| [r12@2:38.6](https://www.warcraftlogs.com/reports/GmjDn46rYhbKHzfw#fight=49&view=events&start=38900421&end=38906421) | 坦克不许动 | 电闪雷鸣(1288092) | hit | 5/0 | 467K(吸67.5K) | 78%→33% | 纯裸吃 | 星界转移/*土元素 | 无 | 636K |
+| [r06@1:48.4](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=3063279&end=3069279) | 朱贫穷 | 电闪雷鸣(1288092) | hit | 5/0 | 478K(吸20.3K) | 79%→34% | 纯裸吃 | 星界转移 | 480K(阵风) | 662K |
+| [r12@1:51.2](https://www.warcraftlogs.com/reports/GmjDn46rYhbKHzfw#fight=49&view=events&start=38853031&end=38859031) | 坦克不许动 | 电闪雷鸣(1288092) | hit | 5/0 | 451K(吸20.1K) | 82%→39% | 纯裸吃 | 星界转移 | 572K(阵风+箭雨) | 285K |
+| [r13@2:38.6](https://www.warcraftlogs.com/reports/fap9JHybDMvNTcgZ#fight=19&view=events&start=13228077&end=13234077) | 红眼眶 | 电闪雷鸣(1288092) | hit | 5/0 | 600K(吸38.7K) | 100%→43% | 纯裸吃 | 星界转移 | 无 | 185K |
+| [r14@2:38.9](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=13791965&end=13797965) | 秃头少女 | 电闪雷鸣(1288092) | hit | 5/0 | 599K(吸23.1K) | 100%→43% | 纯裸吃 | *土元素 | 无 | 623K |
+| [r07@0:14.3](https://www.warcraftlogs.com/reports/vwJN42fQXTk9Am83#fight=4&view=events&start=1385044&end=1391044) | 小锦零三 | 电闪雷鸣(1288092) | hit | 5/0 | 591K(吸19.1K) | 100%→43% | 纯裸吃 | *土元素 | 353K(阵风) | 678K |
+| [r02@2:38.8](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=5743717&end=5749717) | Fauni | 电闪雷鸣(1288092) | hit | 5/0 | 566K(吸1.94K) | 100%→46% | 纯裸吃 | 星界转移/*土元素 | 254K(阵风) | 708K |
+| [r15@0:14.1](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=14787368&end=14793368) | 給少女一个家 | 电闪雷鸣(1288092) | hit | 5/0 | 565K | 100%→46% | 纯裸吃 | 星界转移/*土元素 | 494K(阵风) | 832K |
+| [r02@3:29.8](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=5794718&end=5800718) | Fauni | 电闪雷鸣(1288092) | hit | 5/0 | 544K(吸23.3K) | 98%→46% | 纯裸吃 | 星界转移/*土元素 | 无 | 158K |
+| [r14@1:00.5](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=13693606&end=13699606) | 秃头少女 | 电闪雷鸣(1288092) | hit | 5/0 | 555K(吸43.9K) | 100%→47% | 纯裸吃 | 星界转移/*土元素 | 无 | 85.3K |
+| [r01@1:00.4](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=7920204&end=7926204) | 孤独咩 | 电闪雷鸣(1288092) | hit | 5/0 | 549K(吸20.9K) | 100%→47% | 纯裸吃 | 星界转移/*土元素 | 588K(阵风) | 794K |
+| [r04@1:51.2](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=13476379&end=13482379) | 回城补个妆丶 | 电闪雷鸣(1288092) | hit | 5/0 | 495K(吸1.55K) | 100%→53% | 纯裸吃 | 全CD | 438K(阵风) | 481K |
+| [r10@1:00.8](https://www.warcraftlogs.com/reports/4PZxpvB9dMcD8Jgw#fight=1&view=events&start=10933432&end=10939432) | 一期一会 | 电闪雷鸣(1288092) | hit | 5/0 | 490K(吸39.5K) | 100%→53% | 纯裸吃 | 星界转移/*土元素 | 无 | 65.1K |
+| [r10@0:14.7](https://www.warcraftlogs.com/reports/4PZxpvB9dMcD8Jgw#fight=1&view=events&start=10887334&end=10893334) | 一期一会 | 电闪雷鸣(1288092) | hit | 5/0 | 343K(吸242K) | 86%→53% | 纯裸吃 | *土元素 | 400K(阵风) | 917K |
+| [r02@1:51.4](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=5696319&end=5702319) | Fauni | 电闪雷鸣(1288092) | hit | 5/0 | 441K(吸34.9K) | 100%→58% | 纯裸吃 | 全CD | 无 | 90.1K |
+| [r05@0:14.2](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=3428490&end=3434490) | 简披萨 | 电闪雷鸣(1288092) | hit | 5/0 | 419K(吸18.5K) | 98%→58% | 纯裸吃 | 星界转移 | 无 | 128K |
+| [r08@3:29.8](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=4131346&end=4137346) | Noobsham | 电闪雷鸣(1288092) | hit | 5/0 | 432K(吸133K) | 100%→59% | 纯裸吃 | *土元素 | 无 | 223K |
+| [r11@2:38.8](https://www.warcraftlogs.com/reports/V6KjQCWmBZp9tq3a#fight=3&view=events&start=947808&end=953808) | 一苇之航 | 电闪雷鸣(1288092) | hit | 5/0 | 350K(吸352K) | 96%→63% | 纯裸吃 | 全CD | 无 | 370K |
+| [r02@0:14.4](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=5599320&end=5605320) | Fauni | 电闪雷鸣(1288092) | hit | 5/0 | 360K(吸223K) | 100%→66% | 纯裸吃 | 全CD | 521K(阵风) | 464K |
+| [r10@2:39.0](https://www.warcraftlogs.com/reports/4PZxpvB9dMcD8Jgw#fight=1&view=events&start=11031693&end=11037693) | 一期一会 | 电闪雷鸣(1288092) | hit | 5/0 | 339K(吸382K) | 100%→67% | 纯裸吃 | *土元素 | 无 | 459K |
+| [r11@3:29.0](https://www.warcraftlogs.com/reports/V6KjQCWmBZp9tq3a#fight=3&view=events&start=997991&end=1003991) | 一苇之航 | 电闪雷鸣(1288092) | hit | 5/0 | 338K(吸19.9K) | 100%→68% | 纯裸吃 | 星界转移/*土元素 | 无 | 358K |
+| [r08@1:51.4](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=4033024&end=4039024) | Noobsham | 电闪雷鸣(1288092) | hit | 5/0 | 330K(吸350K) | 100%→68% | 纯裸吃 | 星界转移 | 无 | 409K |
+| [r11@1:00.7](https://www.warcraftlogs.com/reports/V6KjQCWmBZp9tq3a#fight=3&view=events&start=849622&end=855622) | 一苇之航 | 电闪雷鸣(1288092) | hit | 5/0 | 322K(吸82.3K) | 100%→69% | 纯裸吃 | 星界转移 | 无 | 405K |
+| [r03@0:14.4](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=19312583&end=19318583) | 乐趣萨 | 电闪雷鸣(1288092) | hit | 5/0 | 281K(吸122K) | 100%→73% | 纯裸吃 | *土元素 | 无 | 404K |
+| [r09@2:38.5](https://www.warcraftlogs.com/reports/rYp2DhjnJdKQmfq8#fight=17&view=events&start=3083425&end=3089425) | 玻璃 | 电闪雷鸣(1288092) | hit | 5/0 | 210K(吸224K) | 94%→74% | 纯裸吃 | 全CD | 无 | 295K |
+| [r05@1:00.4](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=3474635&end=3480635) | 简披萨 | 电闪雷鸣(1288092) | hit | 5/0 | 223K(吸244K) | 100%→79% | 纯裸吃 | 全CD | 无 | 337K |
+| [r03@1:00.5](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=19358734&end=19364734) | 乐趣萨 | 电闪雷鸣(1288092) | hit | 5/0 | 207K(吸108K) | 100%→80% | 纯裸吃 | 星界转移/*土元素 | 无 | 168K |
+— WCL API (v1)：实时请求 0 次，缓存命中 180 次

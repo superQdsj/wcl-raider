@@ -1,0 +1,135 @@
+$ python3 guides/tools/diag.py inspect --runs guides/v3/sethraliss/drafts/shaman-elemental/runs.json --class guides/tools/classes/shaman-elemental.json --boss 4 --ability 1312214 --only-hit --limit 150
+# 双向反查明细（Boss 4）：1312214（共 120 条，按最低剩血升序）
+- **全量统计**：命中 120 / 免疫 0 / 未中 0（命中缺血线 2 条）
+| 覆盖分组(仅命中) | 条数 | 死亡 | 剩血<20% | 起手≥80% | 有牌就绪 | 最低/中位剩血 |
+|---|---|---|---|---|---|---|
+| 纯裸吃 | 15 | 5 | 9 | 9 | 13 | 0% / 17% |
+| 有主动减伤 | 97 | 1 | 1 | 62 | 53 | 0% / 63% |
+| 仅被动或外减 | 8 | 2 | 2 | 3 | 6 | 0% / 45% |
+- **纯裸吃最危 Top 3**：[r11@2:46.5](https://www.warcraftlogs.com/reports/V6KjQCWmBZp9tq3a#fight=3&view=events&start=2530004&end=2536004) 100%→0%(死) 1.24M [纯裸吃 | 就绪:全CD] ；[r09@0:45.0](https://www.warcraftlogs.com/reports/rYp2DhjnJdKQmfq8#fight=17&view=events&start=4543830&end=4549830) 100%→0%(死) 1.06M [纯裸吃 | 就绪:星界转移/*土元素] ；[r08@0:43.2](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=5500080&end=5506080) 100%→0%(死) 1.04M [纯裸吃 | 就绪:星界转移/*土元素]
+- **非裸吃最危 Top 2（反例核查）**：[r13@2:35.9](https://www.warcraftlogs.com/reports/fap9JHybDMvNTcgZ#fight=19&view=events&start=14793102&end=14799102) 27%→0%(死) 329K [外减:集结呐喊 | 就绪:星界转移/*土元素] ；[r10@2:24.9](https://www.warcraftlogs.com/reports/4PZxpvB9dMcD8Jgw#fight=1&view=events&start=12543163&end=12549163) 25%→0%(死) 324K [星界转移 | 就绪:全CD]
+
+## 逐条明细
+| 样本@时间 | 玩家 | 技能键 | 状态 | 队中/deb | 伤害 | 起手→剩血 | 减伤/其他覆盖 | 就绪牌(*大牌) | ±2s叠伤 | 窗内抬血 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| [r11@2:46.5](https://www.warcraftlogs.com/reports/V6KjQCWmBZp9tq3a#fight=3&view=events&start=2530004&end=2536004) | 一苇之航 | [小怪:塞塔里斯的化身] 腐化 | hit(死) | 1/1 | 1.24M(吸88.1K) | 100%→0% | 纯裸吃 | 全CD | 无 | 756K |
+| [r09@0:45.0](https://www.warcraftlogs.com/reports/rYp2DhjnJdKQmfq8#fight=17&view=events&start=4543830&end=4549830) | 玻璃 | [小怪:塞塔里斯的化身] 腐化 | hit(死) | 1/1 | 1.06M | 100%→0% | 纯裸吃 | 星界转移/*土元素 | 无 | 11.5K |
+| [r08@0:43.2](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=5500080&end=5506080) | Noobsham | [小怪:塞塔里斯的化身] 腐化 | hit(死) | 1/1 | 1.04M(吸62.8K) | 100%→0% | 纯裸吃 | 星界转移/*土元素 | 无 | 65.4K |
+| [r12@0:43.0](https://www.warcraftlogs.com/reports/GmjDn46rYhbKHzfw#fight=49&view=events&start=40306926&end=40312926) | 坦克不许动 | [小怪:塞塔里斯的化身] 腐化 | hit(死) | 2/2 | 849K(吸1.82K) | 80%→0% | 纯裸吃 | 星界转移/*土元素 | 450K(邪恶冲锋) | 12.4K |
+| [r07@2:35.7](https://www.warcraftlogs.com/reports/vwJN42fQXTk9Am83#fight=4&view=events&start=3042401&end=3048401) | 小锦零三 | [小怪:塞塔里斯的化身] 腐化 | hit(死) | 1/1 | 811K | 76%→0% | 纯裸吃 | 星界转移/*土元素 | 407K(潜藏妖术) | 174K |
+| [r13@2:35.9](https://www.warcraftlogs.com/reports/fap9JHybDMvNTcgZ#fight=19&view=events&start=14793102&end=14799102) | 红眼眶 | [小怪:塞塔里斯的化身] 腐化 | hit(死) | 1/0 | 329K(吸3.83K) | 27%→0% | 外减:集结呐喊 | 星界转移/*土元素 | 无 | 23.7K |
+| [r10@2:24.9](https://www.warcraftlogs.com/reports/4PZxpvB9dMcD8Jgw#fight=1&view=events&start=12543163&end=12549163) | 一期一会 | [小怪:塞塔里斯的化身] 腐化 | hit(死) | 2/0 | 324K(吸22.1K) | 25%→0% | 星界转移 | 全CD | 无 | 87.8K |
+| [r13@2:32.9](https://www.warcraftlogs.com/reports/fap9JHybDMvNTcgZ#fight=19&view=events&start=14790094&end=14796094) | 红眼眶 | [小怪:塞塔里斯的化身] 腐化 | hit(死) | 1/1 | 1.80M(吸54.6K) | 100%→1% | 外减:集结呐喊 | 星界转移/*土元素 | 无 | 1.01M |
+| [r13@0:52.1](https://www.warcraftlogs.com/reports/fap9JHybDMvNTcgZ#fight=19&view=events&start=14689320&end=14695320) | 红眼眶 | [小怪:塞塔里斯的化身] 腐化 | hit | 2/0 | 497K(吸26.0K) | 59%→13% | 纯裸吃 | *土元素 | 无 | 70.2K |
+| [r08@2:49.8](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=5626677&end=5632677) | Noobsham | [小怪:塞塔里斯的化身] 腐化 | hit | 2/0 | 488K(吸2.91K) | 39%→14% | 纯裸吃 | *土元素 | 无 | 338K |
+| [r02@0:55.4](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=7166013&end=7172013) | Fauni | [小怪:塞塔里斯的化身] 腐化 | hit | 2/0 | 253K | 41%→17% | 纯裸吃 | 全CD | 无 | 449K |
+| [r15@0:59.2](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=16367312&end=16373312) | 給少女一个家 | [小怪:塞塔里斯的化身] 腐化 | hit | 1/0 | 220K | 39%→18% | 纯裸吃 | *土元素 | 无 | 389K |
+| [r10@2:21.9](https://www.warcraftlogs.com/reports/4PZxpvB9dMcD8Jgw#fight=1&view=events&start=12540168&end=12546168) | 一期一会 | [小怪:塞塔里斯的化身] 腐化 | hit | 2/2 | 840K(吸62.2K) | 100%→23% | 星界转移 | 全CD | 无 | 143K |
+| [r12@2:39.1](https://www.warcraftlogs.com/reports/GmjDn46rYhbKHzfw#fight=49&view=events&start=40423010&end=40429010) | 坦克不许动 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/0 | 858K(吸87.5K) | 70%→27% | 土元素+外减:集结呐喊 | 全CD | 无 | 946K |
+| [r02@0:51.4](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=7162020&end=7168020) | Fauni | [小怪:塞塔里斯的化身] 腐化 | hit | 3/0 | 911K | 90%→28% | 星界转移 | 全CD | 无 | 437K |
+| [r10@0:53.0](https://www.warcraftlogs.com/reports/4PZxpvB9dMcD8Jgw#fight=1&view=events&start=12451215&end=12457215) | 一期一会 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/0 | 762K | 87%→28% | 土元素 | 全CD | 无 | 153K |
+| [r09@2:58.3](https://www.warcraftlogs.com/reports/rYp2DhjnJdKQmfq8#fight=17&view=events&start=4677063&end=4683063) | 玻璃 | [小怪:塞塔里斯的化身] 腐化 | hit | 2/0 | 543K | 60%→29% | 土元素 | 全CD | 无 | 1.03M |
+| [r15@0:55.2](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=16363319&end=16369319) | 給少女一个家 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/0 | 699K(吸4.45K) | 91%→30% | 星界转移 | *土元素 | 无 | 578K |
+| [r05@2:29.5](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=5076997&end=5082997) | 简披萨 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/0 | 555K(吸22.1K) | 53%→30% | 星界转移 | 全CD | 无 | 1.19M |
+| [r05@0:48.5](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=4976032&end=4982032) | 简披萨 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/0 | 547K(吸21.5K) | 51%→30% | 星界转移 | 全CD | 无 | 1.21M |
+| [r04@1:04.5](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=14962025&end=14968025) | 回城补个妆丶 | [小怪:塞塔里斯的化身] 腐化 | hit | 2/0 | 249K | 56%→32% | 纯裸吃 | *土元素 | 无 | 25.4K |
+| [r03@3:05.9](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=20976445&end=20982445) | 乐趣萨 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/0 | 697K(吸1.73K) | 75%→33% | 星界转移 | *土元素 | 无 | 1.30M |
+| [r06@0:52.9](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=4573924&end=4579924) | 朱贫穷 | [小怪:塞塔里斯的化身] 腐化 | hit | 2/0 | 180K(吸17.9K) | 49%→34% | 土元素 | 全CD | 无 | 187K |
+| [r14@0:57.4](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=15280831&end=15286831) | 秃头少女 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/0 | 589K(吸6.20K) | 85%→34% | 星界转移 | *土元素 | 无 | 930K |
+| [r02@2:41.3](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=7271930&end=7277930) | Fauni | [小怪:塞塔里斯的化身] 腐化 | hit | 3/0 | 715K(吸7.07K) | 74%→35% | 星界转移+外减:集结呐喊 | *土元素 | 无 | 719K |
+| [r15@0:51.2](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=16359319&end=16365319) | 給少女一个家 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/0 | 527K(吸8.04K) | 73%→35% | 星界转移 | *土元素 | 无 | 755K |
+| [r14@0:49.4](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=15272831&end=15278831) | 秃头少女 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/0 | 545K | 71%→36% | 星界转移 | *土元素 | 无 | 783K |
+| [r04@2:37.5](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=15055049&end=15061049) | 回城补个妆丶 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/0 | 808K(吸7.27K) | 59%→36% | 星界转移+土元素+外减:集结呐喊 | 全CD | 无 | 807K |
+| [r02@2:37.3](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=7267923&end=7273923) | Fauni | [小怪:塞塔里斯的化身] 腐化 | hit | 3/0 | 453K(吸40.2K) | 50%→37% | 星界转移+外减:集结呐喊 | *土元素 | 无 | 801K |
+| [r01@0:50.0](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=9408274&end=9414274) | 孤独咩 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/0 | 488K(吸21.1K) | 69%→37% | 星界转移 | *土元素 | 无 | 923K |
+| [r08@2:45.8](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=5622688&end=5628688) | Noobsham | [小怪:塞塔里斯的化身] 腐化 | hit | 2/0 | 635K(吸7.47K) | 56%→38% | 星界转移+外减:反魔法领域 | *土元素 | 无 | 691K |
+| [r12@2:43.1](https://www.warcraftlogs.com/reports/GmjDn46rYhbKHzfw#fight=49&view=events&start=40427006&end=40433006) | 坦克不许动 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/0 | 651K(吸228K) | 56%→41% | 土元素+外减:牺牲祝福+外减:集结呐喊 | 全CD | 无 | 1.06M |
+| [r04@2:41.5](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=15059042&end=15065042) | 回城补个妆丶 | [小怪:塞塔里斯的化身] 腐化 | hit | 2/0 | 200K(吸17.0K) | 59%→42% | 外减:集结呐喊 | 全CD | 无 | 524K |
+| [r15@2:53.4](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=16481519&end=16487519) | 給少女一个家 | [小怪:塞塔里斯的化身] 腐化 | hit | 2/0 | 213K | 60%→42% | 外减:集结呐喊 | *土元素 | 无 | 153K |
+| [r12@2:47.1](https://www.warcraftlogs.com/reports/GmjDn46rYhbKHzfw#fight=49&view=events&start=40431004&end=40437004) | 坦克不许动 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/0 | 146K(吸65.1K) | 53%→43% | 土元素+外减:牺牲祝福+外减:集结呐喊 | 全CD | 无 | 265K |
+| [r06@2:41.8](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=4682829&end=4688829) | 朱贫穷 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/0 | 714K(吸194K) | 92%→44% | 星界转移 | 全CD | 无 | 899K |
+| [r06@0:48.9](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=4569913&end=4575913) | 朱贫穷 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/0 | 688K(吸17.9K) | 71%→45% | 星界转移+土元素 | 全CD | 无 | 477K |
+| [r11@1:06.1](https://www.warcraftlogs.com/reports/V6KjQCWmBZp9tq3a#fight=3&view=events&start=2429622&end=2435622) | 一苇之航 | [小怪:塞塔里斯的化身] 腐化 | hit | 2/0 | 253K | 66%→45% | 土元素 | 全CD | 无 | 281K |
+| [r02@2:33.3](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=7263918&end=7269918) | Fauni | [小怪:塞塔里斯的化身] 腐化 | hit | 3/0 | 551K | 86%→46% | 星界转移+外减:集结呐喊 | *土元素 | 无 | 201K |
+| [r13@0:48.1](https://www.warcraftlogs.com/reports/fap9JHybDMvNTcgZ#fight=19&view=events&start=14685323&end=14691323) | 红眼眶 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/0 | 621K(吸5.83K) | 87%→47% | 星界转移 | *土元素 | 无 | 359K |
+| [r05@2:33.5](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=5081003&end=5087003) | 简披萨 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/0 | 482K | 59%→47% | 星界转移+外减:集结呐喊 | 全CD | 无 | 557K |
+| [r05@0:44.5](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=4972035&end=4978035) | 简披萨 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/0 | 618K(吸18.1K) | 87%→48% | 星界转移+土元素 | 全CD | 无 | 419K |
+| [r11@1:02.1](https://www.warcraftlogs.com/reports/V6KjQCWmBZp9tq3a#fight=3&view=events&start=2425624&end=2431624) | 一苇之航 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/0 | 703K(吸5.99K) | 76%→48% | 星界转移+土元素 | 全CD | 无 | 583K |
+| [r02@2:45.3](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=7275927&end=7281927) | Fauni | [小怪:塞塔里斯的化身] 腐化 | hit | 1/0 | 229K(吸2.99K) | 67%→48% | 外减:集结呐喊 | *土元素 | 无 | 533K |
+| [r07@0:53.1](https://www.warcraftlogs.com/reports/vwJN42fQXTk9Am83#fight=4&view=events&start=2939817&end=2945817) | 小锦零三 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/0 | 642K | 100%→49% | 星界转移+外减:集结呐喊 | *土元素 | 无 | 1.01M |
+| [r04@2:33.5](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=15051046&end=15057046) | 回城补个妆丶 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/0 | 581K(吸6.01K) | 75%→50% | 星界转移+土元素+外减:反魔法领域+外减:集结呐喊 | 全CD | 无 | 370K |
+| [r11@0:58.1](https://www.warcraftlogs.com/reports/V6KjQCWmBZp9tq3a#fight=3&view=events&start=2421626&end=2427626) | 一苇之航 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/0 | 578K(吸6.95K) | 80%→52% | 星界转移+土元素+外减:反魔法领域 | 全CD | 无 | 822K |
+| [r01@0:57.9](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=9416269&end=9422269) | 孤独咩 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/0 | 717K | 86%→52% | 星界转移 | *土元素 | 无 | 413K |
+| [r11@0:54.1](https://www.warcraftlogs.com/reports/V6KjQCWmBZp9tq3a#fight=3&view=events&start=2417612&end=2423612) | 一苇之航 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/0 | 513K(吸3.00K) | 95%→53% | 星界转移+土元素+外减:反魔法领域 | 全CD | 无 | 427K |
+| [r05@2:27.5](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=5074996&end=5080996) | 简披萨 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/3 | 490K | 100%→53% | 纯裸吃 | 星界转移 | 无 | 309K |
+| [r08@2:41.8](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=5618679&end=5624679) | Noobsham | [小怪:塞塔里斯的化身] 腐化 | hit | 2/0 | 472K(吸75.7K) | 80%→53% | 星界转移+外减:集结呐喊+外减:反魔法领域 | *土元素 | 无 | 689K |
+| [r10@0:49.0](https://www.warcraftlogs.com/reports/4PZxpvB9dMcD8Jgw#fight=1&view=events&start=12447221&end=12453221) | 一期一会 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/0 | 545K(吸18.9K) | 85%→54% | 星界转移+土元素 | 全CD | 无 | 628K |
+| [r04@0:56.5](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=14954036&end=14960036) | 回城补个妆丶 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/0 | 586K(吸5.79K) | 89%→54% | 星界转移 | *土元素 | 无 | 833K |
+| [r14@2:40.4](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=15383858&end=15389858) | 秃头少女 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/0 | 816K(吸4.72K) | 92%→54% | 外减:集结呐喊 | 星界转移/*土元素 | 无 | 918K |
+| [r15@2:49.4](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=16477504&end=16483504) | 給少女一个家 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/0 | 433K(吸221K) | 85%→55% | 星界转移+外减:集结呐喊 | *土元素 | 无 | 424K |
+| [r09@2:54.3](https://www.warcraftlogs.com/reports/rYp2DhjnJdKQmfq8#fight=17&view=events&start=4673057&end=4679057) | 玻璃 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/0 | 752K | 67%→55% | 星界转移+土元素+外减:集结呐喊 | 全CD | 无 | 762K |
+| [r04@1:00.5](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=14958038&end=14964038) | 回城补个妆丶 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/0 | 789K(吸4.61K) | 100%→55% | 星界转移 | *土元素 | 无 | 341K |
+| [r07@1:01.1](https://www.warcraftlogs.com/reports/vwJN42fQXTk9Am83#fight=4&view=events&start=2947815&end=2953815) | 小锦零三 | [小怪:塞塔里斯的化身] 腐化 | hit | 2/0 | 462K | 74%→56% | 外减:反魔法领域+外减:集结呐喊 | *土元素 | 无 | 477K |
+| [r14@0:53.4](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=15276844&end=15282844) | 秃头少女 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/0 | 475K(吸17.4K) | 94%→57% | 星界转移 | *土元素 | 无 | 815K |
+| [r01@2:38.6](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=9516887&end=9522887) | 孤独咩 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/0 | 454K(吸56.7K) | 90%→57% | 星界转移+外减:集结呐喊 | *土元素 | 无 | 509K |
+| [r14@2:44.4](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=15387842&end=15393842) | 秃头少女 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/0 | 503K(吸18.0K) | 84%→59% | 星界转移+外减:集结呐喊 | *土元素 | 无 | 710K |
+| [r01@2:46.6](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=9524889&end=9530889) | 孤独咩 | [小怪:塞塔里斯的化身] 腐化 | hit | 2/0 | 799K(吸78.6K) | 94%→60% | 星界转移+外减:集结呐喊 | *土元素 | 无 | 548K |
+| [r03@3:01.9](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=20972446&end=20978446) | 乐趣萨 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/0 | 536K(吸39.2K) | 80%→61% | 星界转移 | *土元素 | 无 | 530K |
+| [r05@2:37.5](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=5084999&end=5090999) | 简披萨 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/0 | 490K(吸19.0K) | 71%→61% | 星界转移+外减:集结呐喊 | 全CD | 无 | 662K |
+| [r06@2:33.8](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=4674837&end=4680837) | 朱贫穷 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/0 | 413K(吸38.1K) | 78%→61% | 星界转移+外减:反魔法领域+外减:集结呐喊 | 全CD | 无 | 743K |
+| [r14@1:01.4](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=15284833&end=15290833) | 秃头少女 | [小怪:塞塔里斯的化身] 腐化 | hit | 1/0 | 213K(吸1.52K) | 84%→63% | 纯裸吃 | *土元素 | 无 | 859K |
+| [r05@0:40.5](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=4968027&end=4974027) | 简披萨 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/0 | 558K(吸410K) | 78%→63% | 星界转移+土元素 | 全CD | 无 | 1.09M |
+| [r05@2:41.5](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=5088997&end=5094997) | 简披萨 | [小怪:塞塔里斯的化身] 腐化 | hit | 2/0 | 232K | 83%→64% | 外减:集结呐喊 | 全CD | 无 | 5.26K |
+| [r06@0:40.9](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=4561922&end=4567922) | 朱贫穷 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/0 | 386K(吸243K) | 95%→64% | 星界转移+土元素 | 全CD | 无 | 822K |
+| [r14@0:47.4](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=15270835&end=15276835) | 秃头少女 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/3 | 374K(吸41.8K) | 100%→64% | 星界转移 | *土元素 | 无 | 114K |
+| [r14@2:48.4](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=15391851&end=15397851) | 秃头少女 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/0 | 493K(吸3.01K) | 94%→64% | 星界转移+外减:集结呐喊 | *土元素 | 无 | 582K |
+| [r03@0:46.0](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=20836522&end=20842522) | 乐趣萨 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/3 | 371K(吸74.8K) | 75%→65% | 星界转移 | *土元素 | 无 | 762K |
+| [r13@0:40.1](https://www.warcraftlogs.com/reports/fap9JHybDMvNTcgZ#fight=19&view=events&start=14677323&end=14683323) | 红眼眶 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/0 | 340K(吸127K) | 88%→66% | 星界转移 | *土元素 | 无 | 572K |
+| [r09@2:50.3](https://www.warcraftlogs.com/reports/rYp2DhjnJdKQmfq8#fight=17&view=events&start=4669056&end=4675056) | 玻璃 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/0 | 536K(吸65.3K) | 94%→67% | 星界转移+土元素+外减:反魔法领域+外减:集结呐喊 | 全CD | 无 | 665K |
+| [r01@2:42.6](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=9520882&end=9526882) | 孤独咩 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/0 | 483K(吸96.6K) | 89%→67% | 星界转移+外减:集结呐喊 | *土元素 | 无 | 640K |
+| [r13@0:44.1](https://www.warcraftlogs.com/reports/fap9JHybDMvNTcgZ#fight=19&view=events&start=14681320&end=14687320) | 红眼眶 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/0 | 305K(吸297K) | 88%→67% | 星界转移 | *土元素 | 无 | 808K |
+| [r03@0:49.0](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=20839507&end=20845507) | 乐趣萨 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/0 | 460K(吸50.8K) | 100%→68% | 星界转移 | *土元素 | 无 | 327K |
+| [r12@2:36.1](https://www.warcraftlogs.com/reports/GmjDn46rYhbKHzfw#fight=49&view=events&start=40420011&end=40426011) | 坦克不许动 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/0 | 458K(吸33.1K) | 98%→68% | 土元素+外减:反魔法领域+外减:集结呐喊 | 全CD | 无 | 122K |
+| [r03@0:57.0](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=20847515&end=20853515) | 乐趣萨 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/0 | 535K(吸78.1K) | 80%→68% | 星界转移+外减:反魔法领域+外减:集结呐喊 | *土元素 | 无 | 562K |
+| [r07@0:49.1](https://www.warcraftlogs.com/reports/vwJN42fQXTk9Am83#fight=4&view=events&start=2935813&end=2941813) | 小锦零三 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/0 | 325K(吸316K) | 94%→69% | 星界转移+外减:集结呐喊 | *土元素 | 无 | 722K |
+| [r01@0:47.0](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=9405276&end=9411276) | 孤独咩 | [小怪:塞塔里斯的化身] 腐化 | hit | 2/3 | 501K(吸19.9K) | 100%→69% | 星界转移 | *土元素 | 无 | 202K |
+| [r03@0:53.0](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=20843520&end=20849520) | 乐趣萨 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/0 | 467K(吸53.2K) | 80%→70% | 星界转移+外减:集结呐喊 | *土元素 | 无 | 786K |
+| [r15@0:47.2](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=16355322&end=16361322) | 給少女一个家 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/0 | 307K(吸296K) | 92%→70% | 星界转移 | *土元素 | 无 | 411K |
+| [r06@0:44.9](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=4565926&end=4571926) | 朱贫穷 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/0 | 621K | 88%→71% | 星界转移+土元素 | 全CD | 无 | 407K |
+| [r07@0:57.1](https://www.warcraftlogs.com/reports/vwJN42fQXTk9Am83#fight=4&view=events&start=2943815&end=2949815) | 小锦零三 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/0 | 709K | 87%→73% | 星界转移+外减:集结呐喊+外减:反魔法领域 | *土元素 | 无 | 1.03M |
+| [r03@2:58.9](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=20969454&end=20975454) | 乐趣萨 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/0 | 335K(吸131K) | 97%→74% | 星界转移 | *土元素 | 无 | 358K |
+| [r04@2:29.5](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=15047048&end=15053048) | 回城补个妆丶 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/1 | 443K(吸75.4K) | 100%→75% | 星界转移+土元素+外减:反魔法领域+外减:集结呐喊 | 全CD | 无 | 165K |
+| [r14@2:38.4](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=15381847&end=15387847) | 秃头少女 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/3 | 423K(吸61.5K) | 100%→75% | 纯裸吃 | 星界转移/*土元素 | 无 | 714K |
+| [r03@3:09.9](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=20980442&end=20986442) | 乐趣萨 | [小怪:塞塔里斯的化身] 腐化 | hit | 2/0 | 249K(吸997) | 100%→76% | 纯裸吃 | *土元素 | 无 | 257K |
+| [r08@2:37.8](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=5614677&end=5620677) | Noobsham | [小怪:塞塔里斯的化身] 腐化 | hit | 2/0 | 307K(吸313K) | 97%→77% | 星界转移+外减:集结呐喊 | *土元素 | 无 | 456K |
+| [r06@2:30.8](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=4671838&end=4677838) | 朱贫穷 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/3 | 303K(吸42.7K) | 100%→78% | 星界转移+外减:集结呐喊+外减:反魔法领域 | 全CD | 无 | 281K |
+| [r05@0:39.5](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=4967030&end=4973030) | 简披萨 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/3 | 261K | 100%→78% | 土元素 | 星界转移 | 无 | 352K |
+| [r15@2:45.4](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=16473510&end=16479510) | 給少女一个家 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/0 | 244K(吸248K) | 99%→79% | 星界转移+外减:反魔法领域+外减:集结呐喊 | *土元素 | 无 | 436K |
+| [r15@2:41.4](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=16469514&end=16475514) | 給少女一个家 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/0 | 233K(吸236K) | 91%→80% | 星界转移+外减:集结呐喊+外减:反魔法领域 | *土元素 | 无 | 622K |
+| [r01@0:54.0](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=9412275&end=9418275) | 孤独咩 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/0 | 594K(吸20.9K) | 95%→81% | 星界转移 | *土元素 | 无 | 829K |
+| [r06@2:37.8](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=4678830&end=4684830) | 朱贫穷 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/0 | 315K(吸245K) | 100%→81% | 星界转移+外减:反魔法领域+外减:集结呐喊 | 全CD | 无 | 561K |
+| [r09@2:46.3](https://www.warcraftlogs.com/reports/rYp2DhjnJdKQmfq8#fight=17&view=events&start=4665059&end=4671059) | 玻璃 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/0 | 251K(吸268K) | 96%→82% | 星界转移+土元素+外减:反魔法领域+外减:集结呐喊 | 全CD | 无 | 573K |
+| [r10@0:46.0](https://www.warcraftlogs.com/reports/4PZxpvB9dMcD8Jgw#fight=1&view=events&start=12444207&end=12450207) | 一期一会 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/0 | 164K(吸164K) | 95%→83% | 星界转移+土元素+外减:反魔法领域 | 全CD | 无 | 282K |
+| [r02@2:31.3](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=7261919&end=7267919) | Fauni | [小怪:塞塔里斯的化身] 腐化 | hit | 3/3 | 241K(吸62.6K) | 100%→85% | 星界转移 | *土元素 | 无 | 156K |
+| [r05@0:52.5](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=4980032&end=4986032) | 简披萨 | [小怪:塞塔里斯的化身] 腐化 | hit | 2/0 | 245K(吸21.6K) | 100%→87% | 星界转移 | 全CD | 无 | 500K |
+| [r02@0:43.4](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=7154027&end=7160027) | Fauni | [小怪:塞塔里斯的化身] 腐化 | hit | 3/0 | 239K(吸272K) | 100%→87% | 星界转移 | 全CD | 无 | 576K |
+| [r04@0:52.5](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=14950038&end=14956038) | 回城补个妆丶 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/0 | 347K(吸247K) | 94%→87% | 星界转移 | *土元素 | 无 | 572K |
+| [r14@2:52.4](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=15395854&end=15401854) | 秃头少女 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/0 | 156K | 100%→87% | 星界转移+外减:集结呐喊 | *土元素 | 无 | 438K |
+| [r02@0:47.4](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=7158012&end=7164012) | Fauni | [小怪:塞塔里斯的化身] 腐化 | hit | 3/0 | 282K(吸190K) | 100%→88% | 星界转移 | 全CD | 无 | 503K |
+| [r13@0:39.1](https://www.warcraftlogs.com/reports/fap9JHybDMvNTcgZ#fight=19&view=events&start=14676320&end=14682320) | 红眼眶 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/3 | 123K(吸52.2K) | 100%→88% | 纯裸吃 | 星界转移/*土元素 | 无 | 61.1K |
+| [r01@2:35.6](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=9513887&end=9519887) | 孤独咩 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/1 | 110K(吸232K) | —→89% | 星界转移+外减:集结呐喊 | *土元素 | 无 | 327K |
+| [r15@0:45.2](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=16353313&end=16359313) | 給少女一个家 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/3 | 108K(吸190K) | 100%→90% | 星界转移 | *土元素 | 无 | 291K |
+| [r10@0:42.0](https://www.warcraftlogs.com/reports/4PZxpvB9dMcD8Jgw#fight=1&view=events&start=12440223&end=12446223) | 一期一会 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/0 | 200K(吸200K) | 100%→90% | 星界转移+土元素+外减:反魔法领域 | 全CD | 无 | 407K |
+| [r15@2:39.4](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=16467511&end=16473511) | 給少女一个家 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/3 | 116K(吸180K) | 100%→91% | 星界转移+外减:集结呐喊 | *土元素 | 无 | 254K |
+| [r03@2:55.9](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=20966455&end=20972455) | 乐趣萨 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/3 | 241K(吸327K) | 100%→91% | 星界转移 | *土元素 | 无 | 612K |
+| [r11@0:52.1](https://www.warcraftlogs.com/reports/V6KjQCWmBZp9tq3a#fight=3&view=events&start=2415618&end=2421618) | 一苇之航 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/3 | 86.2K(吸254K) | —→92% | 星界转移+外减:反魔法领域 | *土元素 | 无 | 291K |
+| [r06@0:38.9](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=4559919&end=4565919) | 朱贫穷 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/3 | 129K(吸153K) | 98%→92% | 星界转移+土元素 | 全CD | 无 | 332K |
+| [r07@0:48.1](https://www.warcraftlogs.com/reports/vwJN42fQXTk9Am83#fight=4&view=events&start=2934812&end=2940812) | 小锦零三 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/3 | 81.5K(吸81.5K) | 100%→92% | 星界转移 | *土元素 | 无 | 184K |
+| [r04@0:50.5](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=14948030&end=14954030) | 回城补个妆丶 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/3 | 122K(吸186K) | 100%→93% | 星界转移 | *土元素 | 无 | 462K |
+| [r09@2:45.3](https://www.warcraftlogs.com/reports/rYp2DhjnJdKQmfq8#fight=17&view=events&start=4664056&end=4670056) | 玻璃 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/3 | 71.1K(吸71.1K) | 100%→95% | 星界转移+土元素+外减:集结呐喊 | 全CD | 无 | 154K |
+| [r12@2:33.1](https://www.warcraftlogs.com/reports/GmjDn46rYhbKHzfw#fight=49&view=events&start=40417004&end=40423004) | 坦克不许动 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/3 | 70.4K(吸406K) | —→95% | 土元素+外减:反魔法领域+外减:集结呐喊 | 全CD | 无 | 486K |
+| [r08@2:36.8](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=5613677&end=5619677) | Noobsham | [小怪:塞塔里斯的化身] 腐化 | hit | 2/2 | 33.0K(吸106K) | 100%→97% | 星界转移+外减:集结呐喊 | *土元素 | 无 | 184K |
+| [r10@0:41.0](https://www.warcraftlogs.com/reports/4PZxpvB9dMcD8Jgw#fight=1&view=events&start=12439210&end=12445210) | 一期一会 | [小怪:塞塔里斯的化身] 腐化 | hit | 3/3 | 2.08K(吸88.1K) | 100%→100% | 星界转移+外减:反魔法领域 | *土元素 | 无 | 138K |
+| [r02@0:41.4](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=7152012&end=7158012) | Fauni | [小怪:塞塔里斯的化身] 腐化 | hit | 3/3 | 0(吸241K) | —→— | 星界转移 | 全CD | 无 | 369K |
+| [r04@2:27.5](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=15045053&end=15051053) | 回城补个妆丶 | [小怪:塞塔里斯的化身] 腐化 | hit | 2/2 | 0(吸238K) | —→— | 星界转移+土元素+外减:集结呐喊+外减:反魔法领域 | 全CD | 无 | 367K |
+— WCL API (v1)：实时请求 0 次，缓存命中 180 次

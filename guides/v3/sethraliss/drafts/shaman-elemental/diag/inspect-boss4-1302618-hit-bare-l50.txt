@@ -1,0 +1,31 @@
+$ python3 guides/tools/diag.py inspect --runs guides/v3/sethraliss/drafts/shaman-elemental/runs.json --class guides/tools/classes/shaman-elemental.json --boss 4 --ability 1302618 --only-hit --only-bare --limit 50
+# 双向反查明细（Boss 4）：1302618（共 19 条，按最低剩血升序）
+- **全量统计**：命中 19 / 免疫 0 / 未中 0
+| 覆盖分组(仅命中) | 条数 | 死亡 | 剩血<20% | 起手≥80% | 有牌就绪 | 最低/中位剩血 |
+|---|---|---|---|---|---|---|
+| 纯裸吃 | 19 | 1 | 4 | 18 | 17 | 8% / 34% |
+- **纯裸吃最危 Top 3**：[r03@0:23.1](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=20813650&end=20819650) 100%→8% 2.12M [纯裸吃 | 就绪:星界转移/*土元素] ；[r09@2:19.0](https://www.warcraftlogs.com/reports/rYp2DhjnJdKQmfq8#fight=17&view=events&start=4637845&end=4643845) 100%→9% 2.31M [纯裸吃 | 就绪:星界转移/*土元素] ；[r14@2:24.7](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=15368130&end=15374130) 100%→14% 2.04M [纯裸吃 | 就绪:星界转移/*土元素]
+
+## 逐条明细
+| 样本@时间 | 玩家 | 技能键 | 状态 | 队中/deb | 伤害 | 起手→剩血 | 减伤/其他覆盖 | 就绪牌(*大牌) | ±2s叠伤 | 窗内抬血 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| [r03@0:23.1](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=20813650&end=20819650) | 乐趣萨 | [小怪:堕落的守护者] 邪恶冲锋 | hit | 1/1 | 2.12M(吸53.1K) | 100%→8% | 纯裸吃 | 星界转移/*土元素 | 无 | 2.17M |
+| [r09@2:19.0](https://www.warcraftlogs.com/reports/rYp2DhjnJdKQmfq8#fight=17&view=events&start=4637845&end=4643845) | 玻璃 | [小怪:堕落的守护者] 邪恶冲锋 | hit | 1/1 | 2.31M(吸112K) | 100%→9% | 纯裸吃 | 星界转移/*土元素 | 无 | 1.96M |
+| [r14@2:24.7](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=15368130&end=15374130) | 秃头少女 | [小怪:堕落的守护者] 邪恶冲锋 | hit | 1/1 | 2.04M(吸111K) | 100%→14% | 纯裸吃 | 星界转移/*土元素 | 无 | 2.16M |
+| [r15@0:23.5](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=16331581&end=16337581) | 給少女一个家 | [小怪:堕落的守护者] 邪恶冲锋 | hit | 1/1 | 2.28M(吸30.7K) | 79%→18% | 纯裸吃 | 星界转移/*土元素 | 无 | 2.37M |
+| [r03@0:12.5](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=20803004&end=20809004) | 乐趣萨 | [小怪:堕落的守护者] 邪恶冲锋 | hit | 1/1 | 2.17M(吸111K) | 100%→22% | 纯裸吃 | *土元素 | 无 | 2.15M |
+| [r01@0:33.4](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=9391728&end=9397728) | 孤独咩 | [小怪:堕落的守护者] 邪恶冲锋 | hit | 1/1 | 2.15M(吸52.4K) | 99%→26% | 纯裸吃 | 星界转移/*土元素 | 无 | 2.12M |
+| [r06@2:15.7](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=4656747&end=4662747) | 朱贫穷 | [小怪:堕落的守护者] 邪恶冲锋 | hit | 1/1 | 2.16M(吸47.5K) | 100%→31% | 纯裸吃 | 星界转移 | 无 | 1.96M |
+| [r11@0:12.5](https://www.warcraftlogs.com/reports/V6KjQCWmBZp9tq3a#fight=3&view=events&start=2376012&end=2382012) | 一苇之航 | [小怪:堕落的守护者] 邪恶冲锋 | hit | 1/1 | 1.98M(吸312K) | 100%→32% | 纯裸吃 | 星界转移/*土元素 | 无 | 2.00M |
+| [r03@0:34.3](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=20824782&end=20830782) | 乐趣萨 | [小怪:堕落的守护者] 邪恶冲锋 | hit | 1/1 | 1.44M(吸612K) | 100%→33% | 纯裸吃 | 星界转移/*土元素 | 579K(妖术淤泥) | 1.92M |
+| [r15@0:12.6](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=16320671&end=16326671) | 給少女一个家 | [小怪:堕落的守护者] 邪恶冲锋 | hit | 1/1 | 2.26M(吸121K) | 100%→34% | 纯裸吃 | *土元素 | 无 | 2.06M |
+| [r02@0:12.3](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=7122902&end=7128902) | Fauni | [小怪:堕落的守护者] 邪恶冲锋 | hit | 1/1 | 1.89M(吸338K) | 100%→35% | 纯裸吃 | 星界转移 | 无 | 1.74M |
+| [r01@2:17.5](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=9495856&end=9501856) | 孤独咩 | [小怪:堕落的守护者] 邪恶冲锋 | hit | 1/1 | 1.89M(吸148K) | 100%→36% | 纯裸吃 | 星界转移/*土元素 | 无 | 1.79M |
+| [r01@0:23.3](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=9381627&end=9387627) | 孤独咩 | [小怪:堕落的守护者] 邪恶冲锋 | hit | 1/1 | 1.98M(吸278K) | 100%→36% | 纯裸吃 | 星界转移/*土元素 | 无 | 2.23M |
+| [r06@2:04.6](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=4645588&end=4651588) | 朱贫穷 | [小怪:堕落的守护者] 邪恶冲锋 | hit | 1/1 | 2.23M(吸86.2K) | 100%→37% | 纯裸吃 | 全CD | 无 | 2.32M |
+| [r11@2:07.2](https://www.warcraftlogs.com/reports/V6KjQCWmBZp9tq3a#fight=3&view=events&start=2490740&end=2496740) | 一苇之航 | [小怪:堕落的守护者] 邪恶冲锋 | hit | 1/1 | 1.74M(吸501K) | 100%→38% | 纯裸吃 | 全CD | 无 | 1.87M |
+| [r12@0:34.2](https://www.warcraftlogs.com/reports/GmjDn46rYhbKHzfw#fight=49&view=events&start=40298174&end=40304174) | 坦克不许动 | [小怪:堕落的守护者] 邪恶冲锋 | hit(死) | 1/1 | 2.23M(吸178K) | 100%→45% | 纯裸吃 | 星界转移/*土元素 | 849K(腐化) | 2.22M |
+| [r03@2:32.5](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=20943017&end=20949017) | 乐趣萨 | [小怪:堕落的守护者] 邪恶冲锋 | hit | 1/1 | 1.79M(吸114K) | 100%→49% | 纯裸吃 | 星界转移/*土元素 | 无 | 1.91M |
+| [r14@0:12.8](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=15236214&end=15242214) | 秃头少女 | [小怪:堕落的守护者] 邪恶冲锋 | hit | 1/1 | 2.22M(吸155K) | 100%→55% | 纯裸吃 | 星界转移/*土元素 | 无 | 2.36M |
+| [r14@0:33.5](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=15256929&end=15262929) | 秃头少女 | [小怪:堕落的守护者] 邪恶冲锋 | hit | 1/1 | 1.85M(吸152K) | 100%→57% | 纯裸吃 | 星界转移/*土元素 | 无 | 2.00M |
+— WCL API (v1)：实时请求 0 次，缓存命中 180 次

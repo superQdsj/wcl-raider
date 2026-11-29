@@ -1,0 +1,62 @@
+$ python3 guides/tools/diag.py inspect --runs guides/v3/sethraliss/drafts/shaman-elemental/runs.json --class guides/tools/classes/shaman-elemental.json --trash --ability 1303486 --only-hit --only-bare --limit 80
+# 双向反查明细（全本小怪）：1303486（共 50 条，按最低剩血升序）
+- **全量统计**：命中 50 / 免疫 0 / 未中 0
+| 覆盖分组(仅命中) | 条数 | 死亡 | 剩血<20% | 起手≥80% | 有牌就绪 | 最低/中位剩血 |
+|---|---|---|---|---|---|---|
+| 纯裸吃 | 50 | 0 | 4 | 50 | 39 | 8% / 33% |
+- **纯裸吃最危 Top 3**：[r13@26:19.2](https://www.warcraftlogs.com/reports/fap9JHybDMvNTcgZ#fight=19&view=events&start=14562766&end=14568766) 100%→8% 2.67M [纯裸吃 | 就绪:*土元素] ；[r08@24:28.2](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=5299083&end=5305083) 100%→18% 2.27M [纯裸吃 | 就绪:*土元素] ；[r14@26:41.8](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=15152732&end=15158732) 100%→18% 2.12M [纯裸吃 | 就绪:星界转移/*土元素]
+
+## 逐条明细
+| 样本@时间 | 玩家 | 技能键 | 状态 | 队中/deb | 伤害 | 起手→剩血 | 减伤/其他覆盖 | 就绪牌(*大牌) | ±2s叠伤 | 窗内抬血 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| [r13@26:19.2](https://www.warcraftlogs.com/reports/fap9JHybDMvNTcgZ#fight=19&view=events&start=14562766&end=14568766) | 红眼眶 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.67M(吸186K) | 100%→8% | 纯裸吃 | *土元素 | 无 | — |
+| [r08@24:28.2](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=5299083&end=5305083) | Noobsham | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.27M(吸122K) | 100%→18% | 纯裸吃 | *土元素 | 无 | — |
+| [r14@26:41.8](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=15152732&end=15158732) | 秃头少女 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.12M(吸346K) | 100%→18% | 纯裸吃 | 星界转移/*土元素 | 87.7K(Falling) | — |
+| [r04@26:10.9](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=14814408&end=14820408) | 回城补个妆丶 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.35M(吸93.4K) | 100%→19% | 纯裸吃 | 星界转移/*土元素 | 62.1K(Falling) | — |
+| [r11@24:52.3](https://www.warcraftlogs.com/reports/V6KjQCWmBZp9tq3a#fight=3&view=events&start=2197828&end=2203828) | 一苇之航 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.22M(吸153K) | 100%→22% | 纯裸吃 | *土元素 | 无 | — |
+| [r07@24:26.8](https://www.warcraftlogs.com/reports/vwJN42fQXTk9Am83#fight=4&view=events&start=2751637&end=2757637) | 小锦零三 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.36M(吸484K) | 100%→24% | 纯裸吃 | 星界转移 | 无 | — |
+| [r02@26:00.4](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=7042253&end=7048253) | Fauni | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.55M(吸119K) | 100%→24% | 纯裸吃 | *土元素 | 无 | — |
+| [r05@24:23.1](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=4767519&end=4773519) | 简披萨 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.25M(吸287K) | 100%→25% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+| [r02@25:32.5](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=7014298&end=7020298) | Fauni | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.37M(吸100K) | 100%→27% | 纯裸吃 | *土元素 | 无 | — |
+| [r10@25:59.9](https://www.warcraftlogs.com/reports/4PZxpvB9dMcD8Jgw#fight=1&view=events&start=12322827&end=12328827) | 一期一会 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.45M(吸114K) | 100%→28% | 纯裸吃 | 全CD | 无 | — |
+| [r07@25:21.4](https://www.warcraftlogs.com/reports/vwJN42fQXTk9Am83#fight=4&view=events&start=2806246&end=2812246) | 小锦零三 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.68M(吸115K) | 100%→28% | 纯裸吃 | *土元素 | 无 | — |
+| [r07@23:04.2](https://www.warcraftlogs.com/reports/vwJN42fQXTk9Am83#fight=4&view=events&start=2669098&end=2675098) | 小锦零三 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.54M(吸95.0K) | 100%→28% | 纯裸吃 | 全CD | 无 | — |
+| [r09@25:39.3](https://www.warcraftlogs.com/reports/rYp2DhjnJdKQmfq8#fight=17&view=events&start=4380850&end=4386850) | 玻璃 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.56M(吸108K) | 100%→29% | 纯裸吃 | 全CD | 无 | — |
+| [r01@24:37.7](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=9226931&end=9232931) | 孤独咩 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.41M(吸110K) | 100%→29% | 纯裸吃 | 全CD | 无 | — |
+| [r14@26:13.8](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=15124788&end=15130788) | 秃头少女 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.56M(吸176K) | 100%→30% | 纯裸吃 | *土元素 | 无 | — |
+| [r12@24:32.9](https://www.warcraftlogs.com/reports/GmjDn46rYhbKHzfw#fight=49&view=events&start=40109348&end=40115348) | 坦克不许动 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.07M(吸150K) | 100%→30% | 纯裸吃 | 星界转移 | 无 | — |
+| [r08@24:01.5](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=5272355&end=5278355) | Noobsham | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.29M(吸116K) | 100%→30% | 纯裸吃 | *土元素 | 无 | — |
+| [r03@23:25.5](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=20593677&end=20599677) | 乐趣萨 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.58M(吸149K) | 100%→31% | 纯裸吃 | 星界转移 | 无 | — |
+| [r08@26:05.0](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=5395864&end=5401864) | Noobsham | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 1.95M(吸549K) | 100%→32% | 纯裸吃 | *土元素 | 无 | — |
+| [r09@26:35.1](https://www.warcraftlogs.com/reports/rYp2DhjnJdKQmfq8#fight=17&view=events&start=4436655&end=4442655) | 玻璃 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 1.78M(吸439K) | 100%→32% | 纯裸吃 | 全CD | 无 | — |
+| [r10@23:48.4](https://www.warcraftlogs.com/reports/4PZxpvB9dMcD8Jgw#fight=1&view=events&start=12191311&end=12197311) | 一期一会 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.17M(吸133K) | 100%→32% | 纯裸吃 | *土元素 | 无 | — |
+| [r04@25:41.7](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=14785273&end=14791273) | 回城补个妆丶 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.27M(吸131K) | 100%→33% | 纯裸吃 | *土元素 | 无 | — |
+| [r02@24:14.3](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=6936149&end=6942149) | Fauni | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.29M(吸98.2K) | 100%→33% | 纯裸吃 | 星界转移 | 无 | — |
+| [r15@24:31.0](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=16133890&end=16139890) | 給少女一个家 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.27M(吸111K) | 100%→33% | 纯裸吃 | *土元素 | 无 | — |
+| [r05@25:30.7](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=4835104&end=4841104) | 简披萨 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 1.52M(吸878K) | 100%→33% | 纯裸吃 | *土元素 | 无 | — |
+| [r11@25:42.1](https://www.warcraftlogs.com/reports/V6KjQCWmBZp9tq3a#fight=3&view=events&start=2247575&end=2253575) | 一苇之航 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.38M(吸40.2K) | 100%→33% | 纯裸吃 | *土元素 | 无 | — |
+| [r06@24:09.6](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=4328129&end=4334129) | 朱贫穷 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.34M(吸58.5K) | 100%→33% | 纯裸吃 | *土元素 | 无 | — |
+| [r05@23:55.2](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=4739623&end=4745623) | 简披萨 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.02M(吸175K) | 100%→34% | 纯裸吃 | *土元素 | 无 | — |
+| [r04@25:12.6](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=14756126&end=14762126) | 回城补个妆丶 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.20M(吸119K) | 100%→34% | 纯裸吃 | *土元素 | 无 | — |
+| [r01@25:15.4](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=9264585&end=9270585) | 孤独咩 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.20M(吸91.5K) | 100%→34% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+| [r02@24:41.1](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=6962872&end=6968872) | Fauni | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.24M(吸169K) | 100%→34% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+| [r15@25:16.8](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=16179664&end=16185664) | 給少女一个家 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.20M(吸437K) | 100%→35% | 纯裸吃 | *土元素 | 无 | — |
+| [r14@25:45.9](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=15096865&end=15102865) | 秃头少女 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.18M(吸233K) | 100%→35% | 纯裸吃 | *土元素 | 无 | — |
+| [r13@24:01.2](https://www.warcraftlogs.com/reports/fap9JHybDMvNTcgZ#fight=19&view=events&start=14424739&end=14430739) | 红眼眶 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.31M(吸223K) | 100%→36% | 纯裸吃 | 全CD | 无 | — |
+| [r02@23:46.4](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=6908236&end=6914236) | Fauni | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.38M(吸115K) | 100%→37% | 纯裸吃 | 全CD | 无 | — |
+| [r04@26:41.2](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=14844743&end=14850743) | 回城补个妆丶 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.56M(吸119K) | 100%→38% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+| [r03@24:38.7](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=20666903&end=20672903) | 乐趣萨 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.45M(吸130K) | 100%→38% | 纯裸吃 | *土元素 | 无 | — |
+| [r13@25:52.5](https://www.warcraftlogs.com/reports/fap9JHybDMvNTcgZ#fight=19&view=events&start=14536033&end=14542033) | 红眼眶 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 1.84M(吸495K) | 100%→39% | 纯裸吃 | *土元素 | 无 | — |
+| [r06@24:36.3](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=4354817&end=4360817) | 朱贫穷 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.47M(吸56.9K) | 100%→39% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+| [r06@25:42.0](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=4420502&end=4426502) | 朱贫穷 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 1.97M(吸480K) | 100%→39% | 纯裸吃 | 全CD | 无 | — |
+| [r08@25:38.2](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=5369128&end=5375128) | Noobsham | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 1.95M(吸192K) | 100%→39% | 纯裸吃 | *土元素 | 无 | — |
+| [r04@24:05.3](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=14688793&end=14694793) | 回城补个妆丶 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 1.82M(吸499K) | 100%→41% | 纯裸吃 | 星界转移/*土元素 | 222K(能量虹吸) | — |
+| [r03@25:07.8](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=20696008&end=20702008) | 乐趣萨 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.27M(吸153K) | 100%→42% | 纯裸吃 | *土元素 | 无 | — |
+| [r06@26:11.1](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=4449654&end=4455654) | 朱贫穷 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.21M(吸125K) | 98%→42% | 纯裸吃 | 全CD | 无 | — |
+| [r11@24:25.6](https://www.warcraftlogs.com/reports/V6KjQCWmBZp9tq3a#fight=3&view=events&start=2171126&end=2177126) | 一苇之航 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.05M(吸531K) | 100%→43% | 纯裸吃 | *土元素 | 无 | — |
+| [r12@24:05.0](https://www.warcraftlogs.com/reports/GmjDn46rYhbKHzfw#fight=49&view=events&start=40081409&end=40087409) | 坦克不许动 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.25M(吸128K) | 100%→45% | 纯裸吃 | 全CD | 无 | — |
+| [r01@24:08.2](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=9197429&end=9203429) | 孤独咩 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.01M(吸203K) | 100%→45% | 纯裸吃 | 全CD | 无 | — |
+| [r12@26:04.0](https://www.warcraftlogs.com/reports/GmjDn46rYhbKHzfw#fight=49&view=events&start=40200410&end=40206410) | 坦克不许动 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 1.01M(吸1.56M) | 100%→50% | 纯裸吃 | *土元素 | 58.1K(Falling) | — |
+| [r12@25:34.9](https://www.warcraftlogs.com/reports/GmjDn46rYhbKHzfw#fight=49&view=events&start=40171282&end=40177282) | 坦克不许动 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 2.02M(吸638K) | 100%→50% | 纯裸吃 | *土元素 | 无 | — |
+| [r13@24:29.5](https://www.warcraftlogs.com/reports/fap9JHybDMvNTcgZ#fight=19&view=events&start=14453048&end=14459048) | 红眼眶 | 宝珠守望者 · 蚀骨践踏 | hit | 1/1 | 1.78M(吸620K) | 100%→57% | 纯裸吃 | *土元素 | 无 | — |
+— WCL API (v1)：实时请求 0 次，缓存命中 180 次

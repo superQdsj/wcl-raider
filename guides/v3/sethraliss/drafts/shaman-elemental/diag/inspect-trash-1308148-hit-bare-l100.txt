@@ -1,0 +1,78 @@
+$ python3 guides/tools/diag.py inspect --runs guides/v3/sethraliss/drafts/shaman-elemental/runs.json --class guides/tools/classes/shaman-elemental.json --trash --ability 1308148 --only-hit --only-bare --limit 100
+# 双向反查明细（全本小怪）：1308148（共 66 条，按最低剩血升序）
+- **全量统计**：命中 66 / 免疫 0 / 未中 0
+| 覆盖分组(仅命中) | 条数 | 死亡 | 剩血<20% | 起手≥80% | 有牌就绪 | 最低/中位剩血 |
+|---|---|---|---|---|---|---|
+| 纯裸吃 | 66 | 0 | 1 | 63 | 57 | 18% / 64% |
+- **纯裸吃最危 Top 3**：[r07@9:17.4](https://www.warcraftlogs.com/reports/vwJN42fQXTk9Am83#fight=4&view=events&start=1842263&end=1848263) 100%→18% 502K [纯裸吃 | 就绪:星界转移/*土元素] ；[r07@8:08.6](https://www.warcraftlogs.com/reports/vwJN42fQXTk9Am83#fight=4&view=events&start=1773440&end=1779440) 79%→20% 640K [纯裸吃 | 就绪:星界转移/*土元素] ；[r10@11:29.3](https://www.warcraftlogs.com/reports/4PZxpvB9dMcD8Jgw#fight=1&view=events&start=11452179&end=11458179) 71%→28% 448K [纯裸吃 | 就绪:*土元素]
+
+## 逐条明细
+| 样本@时间 | 玩家 | 技能键 | 状态 | 队中/deb | 伤害 | 起手→剩血 | 减伤/其他覆盖 | 就绪牌(*大牌) | ±2s叠伤 | 窗内抬血 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| [r07@9:17.4](https://www.warcraftlogs.com/reports/vwJN42fQXTk9Am83#fight=4&view=events&start=1842263&end=1848263) | 小锦零三 | 剧毒蝰蛇 · 细胞毒素 | hit | 1/1 | 502K(吸60.7K) | 100%→18% | 纯裸吃 | 星界转移/*土元素 | 715K(锯齿冲锋) | — |
+| [r07@8:08.6](https://www.warcraftlogs.com/reports/vwJN42fQXTk9Am83#fight=4&view=events&start=1773440&end=1779440) | 小锦零三 | 剧毒蝰蛇 · 细胞毒素 | hit | 1/1 | 640K(吸19.8K) | 79%→20% | 纯裸吃 | 星界转移/*土元素 | 278K(锯齿冲锋) | — |
+| [r10@11:29.3](https://www.warcraftlogs.com/reports/4PZxpvB9dMcD8Jgw#fight=1&view=events&start=11452179&end=11458179) | 一期一会 | 剧毒蝰蛇 · 细胞毒素 | hit | 1/1 | 448K | 71%→28% | 纯裸吃 | *土元素 | 778K(锯齿冲锋) | — |
+| [r14@12:10.4](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=14281339&end=14287339) | 秃头少女 | 剧毒蝰蛇 · 细胞毒素 | hit | 1/1 | 964K(吸107K) | 100%→32% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+| [r02@11:07.0](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=6148822&end=6154822) | Fauni | 剧毒蝰蛇 · 细胞毒素 | hit | 1/1 | 593K(吸44.9K) | 100%→35% | 纯裸吃 | 星界转移/*土元素 | 563K(锯齿冲锋) | — |
+| [r01@9:37.1](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=8326319&end=8332319) | 孤独咩 | 剧毒蝰蛇 · 细胞毒素 | hit | 1/1 | 654K(吸65.0K) | 100%→41% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+| [r05@11:10.7](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=3975093&end=3981093) | 简披萨 | 剧毒蝰蛇 · 细胞毒素 | hit | 1/1 | 343K | 75%→42% | 纯裸吃 | *土元素 | 763K(锯齿冲锋) | — |
+| [r10@8:06.1](https://www.warcraftlogs.com/reports/4PZxpvB9dMcD8Jgw#fight=1&view=events&start=11249051&end=11255051) | 一期一会 | 剧毒蝰蛇 · 细胞毒素 | hit | 1/1 | 560K(吸84.9K) | 100%→46% | 纯裸吃 | 全CD | 无 | — |
+| [r12@10:22.8](https://www.warcraftlogs.com/reports/GmjDn46rYhbKHzfw#fight=49&view=events&start=39259200&end=39265200) | 坦克不许动 | 剧毒蝰蛇 · 细胞毒素 | hit | 1/1 | 1.05M(吸104K) | 100%→46% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+| [r13@7:29.1](https://www.warcraftlogs.com/reports/fap9JHybDMvNTcgZ#fight=19&view=events&start=13432666&end=13438666) | 红眼眶 | 剧毒蝰蛇 · 细胞毒素 | hit | 1/1 | 598K(吸84.6K) | 100%→48% | 纯裸吃 | *土元素 | 无 | — |
+| [r11@8:39.9](https://www.warcraftlogs.com/reports/V6KjQCWmBZp9tq3a#fight=3&view=events&start=1225427&end=1231427) | 一苇之航 | 剧毒蝰蛇 · 细胞毒素 | hit | 1/1 | 543K(吸64.6K) | 100%→48% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+| [r04@10:35.1](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=13878649&end=13884649) | 回城补个妆丶 | 剧毒蝰蛇 · 细胞毒素 | hit | 1/1 | 823K(吸65.0K) | 100%→48% | 纯裸吃 | 星界转移/*土元素 | 349K(锯齿冲锋) | — |
+| [r07@10:26.5](https://www.warcraftlogs.com/reports/vwJN42fQXTk9Am83#fight=4&view=events&start=1911400&end=1917400) | 小锦零三 | 剧毒蝰蛇 · 细胞毒素 | hit | 1/1 | 586K(吸81.5K) | 100%→50% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+| [r03@10:18.5](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=19806717&end=19812717) | 乐趣萨 | 剧毒蝰蛇 · 细胞毒素 | hit | 1/1 | 584K(吸419K) | 100%→52% | 纯裸吃 | *土元素 | 无 | — |
+| [r12@11:37.2](https://www.warcraftlogs.com/reports/GmjDn46rYhbKHzfw#fight=49&view=events&start=39333628&end=39339628) | 坦克不许动 | 剧毒蝰蛇 · 细胞毒素 | hit | 1/1 | 688K(吸121K) | 100%→52% | 纯裸吃 | *土元素 | 无 | — |
+| [r15@11:20.6](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=15343417&end=15349417) | 給少女一个家 | 剧毒蝰蛇 · 细胞毒素 | hit | 1/1 | 508K(吸83.4K) | 100%→53% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+| [r01@6:20.1](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=8129318&end=8135318) | 孤独咩 | 剧毒蝰蛇 · 细胞毒素 | hit | 1/1 | 527K(吸324K) | 100%→54% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+| [r07@10:04.7](https://www.warcraftlogs.com/reports/vwJN42fQXTk9Am83#fight=4&view=events&start=1889567&end=1895567) | 小锦零三 | 剧毒蝰蛇 · 细胞毒素 | hit | 1/1 | 501K(吸82.1K) | 100%→54% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+| [r02@8:31.2](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=5993062&end=5999062) | Fauni | 剧毒蝰蛇 · 细胞毒素 | hit | 1/1 | 653K(吸85.6K) | 100%→54% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+| [r14@8:56.0](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=14087020&end=14093020) | 秃头少女 | 剧毒蝰蛇 · 细胞毒素 | hit | 1/1 | 517K(吸82.6K) | 100%→54% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+| [r03@8:24.8](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=19693047&end=19699047) | 乐趣萨 | 剧毒蝰蛇 · 细胞毒素 | hit | 1/1 | 486K(吸81.8K) | 100%→56% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+| [r10@6:47.6](https://www.warcraftlogs.com/reports/4PZxpvB9dMcD8Jgw#fight=1&view=events&start=11170512&end=11176512) | 一期一会 | 剧毒蝰蛇 · 细胞毒素 | hit | 1/1 | 602K(吸134K) | 100%→57% | 纯裸吃 | 星界转移 | 无 | — |
+| [r02@11:49.9](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=6191711&end=6197711) | Fauni | 剧毒蝰蛇 · 细胞毒素 | hit | 1/1 | 497K(吸64.5K) | 100%→58% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+| [r10@10:22.5](https://www.warcraftlogs.com/reports/4PZxpvB9dMcD8Jgw#fight=1&view=events&start=11385451&end=11391451) | 一期一会 | 剧毒蝰蛇 · 细胞毒素 | hit | 1/1 | 346K(吸20.7K) | 91%→58% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+| [r08@7:40.2](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=4291122&end=4297122) | Noobsham | 剧毒蝰蛇 · 细胞毒素 | hit | 1/1 | 576K(吸2.82K) | 95%→58% | 纯裸吃 | 全CD | 1.24M(锯齿冲锋) | — |
+| [r02@10:20.5](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=6102307&end=6108307) | Fauni | 剧毒蝰蛇 · 细胞毒素 | hit | 1/1 | 360K(吸119K) | 90%→60% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+| [r05@11:17.6](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=3981958&end=3987958) | 简披萨 | 剧毒蝰蛇 · 细胞毒素 | hit | 1/1 | 330K(吸28.6K) | 93%→61% | 纯裸吃 | *土元素 | 无 | — |
+| [r12@6:22.9](https://www.warcraftlogs.com/reports/GmjDn46rYhbKHzfw#fight=49&view=events&start=39019285&end=39025285) | 坦克不许动 | 剧毒蝰蛇 · 细胞毒素 | hit | 1/1 | 393K(吸62.8K) | 100%→62% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+| [r03@9:36.0](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=19764235&end=19770235) | 乐趣萨 | 剧毒蝰蛇 · 细胞毒素 | hit | 1/1 | 941K(吸107K) | 100%→62% | 纯裸吃 | *土元素 | 393K(锯齿冲锋) | — |
+| [r13@9:24.9](https://www.warcraftlogs.com/reports/fap9JHybDMvNTcgZ#fight=19&view=events&start=13548432&end=13554432) | 红眼眶 | 剧毒蝰蛇 · 细胞毒素 | hit | 1/1 | 458K(吸102K) | 100%→63% | 纯裸吃 | *土元素 | 无 | — |
+| [r05@10:28.6](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=3933014&end=3939014) | 简披萨 | 剧毒蝰蛇 · 细胞毒素 | hit | 1/1 | 999K(吸193K) | 100%→63% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+| [r09@8:53.2](https://www.warcraftlogs.com/reports/rYp2DhjnJdKQmfq8#fight=17&view=events&start=3374754&end=3380754) | 玻璃 | 剧毒蝰蛇 · 细胞毒素 | hit | 1/1 | 608K(吸83.4K) | 100%→63% | 纯裸吃 | *土元素 | 无 | — |
+| [r01@7:25.6](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=8194835&end=8200835) | 孤独咩 | 剧毒蝰蛇 · 细胞毒素 | hit | 1/1 | 386K(吸62.8K) | 100%→63% | 纯裸吃 | *土元素 | 无 | — |
+| [r08@9:57.3](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=4428232&end=4434232) | Noobsham | 剧毒蝰蛇 · 细胞毒素 | hit | 1/1 | 609K(吸64.8K) | 100%→64% | 纯裸吃 | 星界转移 | 无 | — |
+| [r03@6:18.9](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=19567134&end=19573134) | 乐趣萨 | 剧毒蝰蛇 · 细胞毒素 | hit | 1/1 | 370K(吸59.1K) | 100%→65% | 纯裸吃 | 星界转移 | 674K(锯齿冲锋) | — |
+| [r08@11:43.0](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=4533882&end=4539882) | Noobsham | 剧毒蝰蛇 · 细胞毒素 | hit | 1/1 | 361K(吸62.8K) | 100%→65% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+| [r06@11:39.1](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=3577632&end=3583632) | 朱贫穷 | 剧毒蝰蛇 · 细胞毒素 | hit | 1/1 | 422K(吸101K) | 100%→66% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+| [r15@10:46.5](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=15309409&end=15315409) | 給少女一个家 | 剧毒蝰蛇 · 细胞毒素 | hit | 1/1 | 1.20M(吸349K) | 100%→67% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+| [r13@6:09.1](https://www.warcraftlogs.com/reports/fap9JHybDMvNTcgZ#fight=19&view=events&start=13352622&end=13358622) | 红眼眶 | 剧毒蝰蛇 · 细胞毒素 | hit | 1/1 | 342K(吸137K) | 100%→67% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+| [r13@11:11.8](https://www.warcraftlogs.com/reports/fap9JHybDMvNTcgZ#fight=19&view=events&start=13655360&end=13661360) | 红眼眶 | 剧毒蝰蛇 · 细胞毒素 | hit | 1/1 | 328K(吸62.8K) | 100%→69% | 纯裸吃 | *土元素 | 无 | — |
+| [r14@11:42.4](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=14253401&end=14259401) | 秃头少女 | 剧毒蝰蛇 · 细胞毒素 | hit | 1/1 | 328K(吸62.8K) | 100%→69% | 纯裸吃 | *土元素 | 无 | — |
+| [r15@8:39.5](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=15182332&end=15188332) | 給少女一个家 | 剧毒蝰蛇 · 细胞毒素 | hit | 1/1 | 325K(吸62.8K) | 100%→69% | 纯裸吃 | 星界转移 | 无 | — |
+| [r12@9:08.0](https://www.warcraftlogs.com/reports/GmjDn46rYhbKHzfw#fight=49&view=events&start=39184373&end=39190373) | 坦克不许动 | 剧毒蝰蛇 · 细胞毒素 | hit | 1/1 | 323K(吸62.8K) | 100%→69% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+| [r10@9:20.6](https://www.warcraftlogs.com/reports/4PZxpvB9dMcD8Jgw#fight=1&view=events&start=11323486&end=11329486) | 一期一会 | 剧毒蝰蛇 · 细胞毒素 | hit | 1/1 | 319K(吸62.2K) | 100%→69% | 纯裸吃 | 星界转移/*土元素 | 160K(箭雨) | — |
+| [r10@10:57.3](https://www.warcraftlogs.com/reports/4PZxpvB9dMcD8Jgw#fight=1&view=events&start=11420216&end=11426216) | 一期一会 | 剧毒蝰蛇 · 细胞毒素 | hit | 1/1 | 319K(吸62.2K) | 100%→69% | 纯裸吃 | 星界转移/*土元素 | 607K(锯齿冲锋) | — |
+| [r05@8:59.6](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=3843988&end=3849988) | 简披萨 | 剧毒蝰蛇 · 细胞毒素 | hit | 1/1 | 315K(吸41.9K) | 100%→70% | 纯裸吃 | 全CD | 无 | — |
+| [r01@10:18.8](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=8368018&end=8374018) | 孤独咩 | 剧毒蝰蛇 · 细胞毒素 | hit | 1/1 | 314K(吸62.8K) | 100%→70% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+| [r08@10:37.0](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=4467914&end=4473914) | Noobsham | 剧毒蝰蛇 · 细胞毒素 | hit | 1/1 | 311K(吸62.8K) | 100%→70% | 纯裸吃 | 全CD | 416K(锯齿冲锋) | — |
+| [r14@11:10.8](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=14221819&end=14227819) | 秃头少女 | 剧毒蝰蛇 · 细胞毒素 | hit | 1/1 | 306K(吸87.3K) | 100%→71% | 纯裸吃 | *土元素 | 无 | — |
+| [r08@11:07.7](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=4498637&end=4504637) | Noobsham | 剧毒蝰蛇 · 细胞毒素 | hit | 1/1 | 351K(吸446K) | 100%→74% | 纯裸吃 | 全CD | 312K(锯齿冲锋) | — |
+| [r12@7:24.7](https://www.warcraftlogs.com/reports/GmjDn46rYhbKHzfw#fight=49&view=events&start=39081122&end=39087122) | 坦克不许动 | 剧毒蝰蛇 · 细胞毒素 | hit | 1/1 | 270K(吸1.69K) | 100%→74% | 纯裸吃 | *土元素 | 711K(锯齿冲锋) | — |
+| [r14@7:07.6](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=13978557&end=13984557) | 秃头少女 | 剧毒蝰蛇 · 细胞毒素 | hit | 1/1 | 269K(吸62.8K) | 100%→74% | 纯裸吃 | 星界转移 | 无 | — |
+| [r06@11:02.7](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=3541263&end=3547263) | 朱贫穷 | 剧毒蝰蛇 · 细胞毒素 | hit | 1/1 | 267K(吸85.4K) | 100%→74% | 纯裸吃 | 星界转移 | 无 | — |
+| [r13@8:38.0](https://www.warcraftlogs.com/reports/fap9JHybDMvNTcgZ#fight=19&view=events&start=13501499&end=13507499) | 红眼眶 | 剧毒蝰蛇 · 细胞毒素 | hit | 1/1 | 321K(吸391K) | 100%→75% | 纯裸吃 | *土元素 | 无 | — |
+| [r01@8:58.7](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=8287903&end=8293903) | 孤独咩 | 剧毒蝰蛇 · 细胞毒素 | hit | 1/1 | 261K(吸80.4K) | 100%→75% | 纯裸吃 | 星界转移/*土元素 | 421K(锯齿冲锋) | — |
+| [r12@8:30.3](https://www.warcraftlogs.com/reports/GmjDn46rYhbKHzfw#fight=49&view=events&start=39146702&end=39152702) | 坦克不许动 | 剧毒蝰蛇 · 细胞毒素 | hit | 1/1 | 252K(吸79.5K) | 100%→76% | 纯裸吃 | *土元素 | 无 | — |
+| [r11@11:42.9](https://www.warcraftlogs.com/reports/V6KjQCWmBZp9tq3a#fight=3&view=events&start=1408370&end=1414370) | 一苇之航 | 剧毒蝰蛇 · 细胞毒素 | hit | 1/1 | 377K(吸121K) | 100%→77% | 纯裸吃 | *土元素 | 无 | — |
+| [r09@7:52.6](https://www.warcraftlogs.com/reports/rYp2DhjnJdKQmfq8#fight=17&view=events&start=3314087&end=3320087) | 玻璃 | 剧毒蝰蛇 · 细胞毒素 | hit | 1/1 | 380K(吸123K) | 100%→77% | 纯裸吃 | 全CD | 无 | — |
+| [r01@11:39.0](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=8448171&end=8454171) | 孤独咩 | 剧毒蝰蛇 · 细胞毒素 | hit | 1/1 | 231K(吸202K) | 100%→78% | 纯裸吃 | *土元素 | 无 | — |
+| [r15@6:24.7](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=15047604&end=15053604) | 給少女一个家 | 剧毒蝰蛇 · 细胞毒素 | hit | 1/1 | 196K(吸259K) | 100%→81% | 纯裸吃 | 全CD | 无 | — |
+| [r15@9:19.9](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=15222812&end=15228812) | 給少女一个家 | 剧毒蝰蛇 · 细胞毒素 | hit | 1/1 | 175K(吸237K) | 100%→83% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+| [r04@10:55.7](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=13899254&end=13905254) | 回城补个妆丶 | 剧毒蝰蛇 · 细胞毒素 | hit | 1/1 | 245K(吸301K) | 100%→85% | 纯裸吃 | 星界转移/*土元素 | 365K(锯齿冲锋) | — |
+| [r11@6:55.9](https://www.warcraftlogs.com/reports/V6KjQCWmBZp9tq3a#fight=3&view=events&start=1121397&end=1127397) | 一苇之航 | 剧毒蝰蛇 · 细胞毒素 | hit | 1/1 | 92.3K(吸203K) | 100%→91% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+| [r05@7:54.5](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=3778917&end=3784917) | 简披萨 | 剧毒蝰蛇 · 细胞毒素 | hit | 1/1 | 74.9K(吸377K) | 100%→93% | 纯裸吃 | 全CD | 无 | — |
+| [r05@9:47.3](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=3891692&end=3897692) | 简披萨 | 剧毒蝰蛇 · 细胞毒素 | hit | 1/1 | 59.6K(吸377K) | 100%→94% | 纯裸吃 | 全CD | 无 | — |
+| [r02@9:21.0](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=6042807&end=6048807) | Fauni | 剧毒蝰蛇 · 细胞毒素 | hit | 1/1 | 56.0K(吸300K) | 100%→95% | 纯裸吃 | 星界转移/*土元素 | 无 | — |
+— WCL API (v1)：实时请求 0 次，缓存命中 180 次

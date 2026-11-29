@@ -1,0 +1,97 @@
+$ python3 guides/tools/diag.py inspect --runs guides/v3/sethraliss/drafts/shaman-elemental/runs.json --class guides/tools/classes/shaman-elemental.json --boss 1 --ability 1289062 --only-hit --only-bare --limit 120
+# 双向反查明细（Boss 1）：1289062（共 85 条，按最低剩血升序）
+- **全量统计**：命中 85 / 免疫 0 / 未中 0
+| 覆盖分组(仅命中) | 条数 | 死亡 | 剩血<20% | 起手≥80% | 有牌就绪 | 最低/中位剩血 |
+|---|---|---|---|---|---|---|
+| 纯裸吃 | 85 | 0 | 1 | 80 | 71 | 16% / 65% |
+- **纯裸吃最危 Top 3**：[r05@3:44.1](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=3638407&end=3644407) 62%→16% 476K [纯裸吃 | 就绪:*土元素] ；[r09@0:09.2](https://www.warcraftlogs.com/reports/rYp2DhjnJdKQmfq8#fight=17&view=events&start=2934081&end=2940081) 69%→21% 504K [纯裸吃 | 就绪:*土元素] ；[r06@4:21.5](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=3216297&end=3222297) 65%→22% 458K [纯裸吃 | 就绪:星界转移]
+
+## 逐条明细
+| 样本@时间 | 玩家 | 技能键 | 状态 | 队中/deb | 伤害 | 起手→剩血 | 减伤/其他覆盖 | 就绪牌(*大牌) | ±2s叠伤 | 窗内抬血 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| [r05@3:44.1](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=3638407&end=3644407) | 简披萨 | 狂风之力 | hit | 5/0 | 476K(吸19.0K) | 62%→16% | 纯裸吃 | *土元素 | 849K(锯齿冲锋) | 937K |
+| [r09@0:09.2](https://www.warcraftlogs.com/reports/rYp2DhjnJdKQmfq8#fight=17&view=events&start=2934081&end=2940081) | 玻璃 | 狂风之力 | hit | 5/0 | 504K(吸2.02K) | 69%→21% | 纯裸吃 | *土元素 | 234K(阵风) | 405K |
+| [r06@4:21.5](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=3216297&end=3222297) | 朱贫穷 | 狂风之力 | hit | 5/0 | 458K(吸2.12K) | 65%→22% | 纯裸吃 | 星界转移 | 391K(阵风) | 888K |
+| [r13@3:57.5](https://www.warcraftlogs.com/reports/fap9JHybDMvNTcgZ#fight=19&view=events&start=13306968&end=13312968) | 红眼眶 | 狂风之力 | hit | 5/0 | 469K(吸1.98K) | 71%→26% | 纯裸吃 | 星界转移/*土元素 | 371K(阵风) | 1.15M |
+| [r01@3:51.6](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=8091345&end=8097345) | 孤独咩 | 狂风之力 | hit | 5/0 | 473K | 80%→35% | 纯裸吃 | 星界转移/*土元素 | 237K(阵风) | 851K |
+| [r02@4:00.2](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=5825071&end=5831071) | Fauni | 狂风之力 | hit | 5/0 | 461K(吸1.81K) | 82%→38% | 纯裸吃 | 星界转移/*土元素 | 374K(阵风) | 805K |
+| [r02@0:09.5](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=5594429&end=5600429) | Fauni | 狂风之力 | hit | 5/0 | 511K(吸1.45K) | 87%→38% | 纯裸吃 | 全CD | 286K(阵风) | 513K |
+| [r06@0:08.8](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=2963580&end=2969580) | 朱贫穷 | 狂风之力 | hit | 5/0 | 467K(吸766) | 86%→42% | 纯裸吃 | *土元素 | 410K(阵风) | 23.0K |
+| [r03@3:45.7](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=19523881&end=19529881) | 乐趣萨 | 狂风之力 | hit | 5/0 | 465K(吸1.59K) | 90%→46% | 纯裸吃 | 星界转移 | 408K(阵风) | 631K |
+| [r03@0:09.3](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=19307501&end=19313501) | 乐趣萨 | 狂风之力 | hit | 5/0 | 361K(吸83.4K) | 82%→48% | 纯裸吃 | *土元素 | 127K(阵风) | 702K |
+| [r04@3:42.9](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=13588037&end=13594037) | 回城补个妆丶 | 狂风之力 | hit | 5/0 | 452K | 92%→49% | 纯裸吃 | 星界转移/*土元素 | 373K(阵风) | 315K |
+| [r11@3:22.9](https://www.warcraftlogs.com/reports/V6KjQCWmBZp9tq3a#fight=3&view=events&start=991883&end=997883) | 一苇之航 | 狂风之力 | hit | 5/0 | 463K(吸22.1K) | 100%→56% | 纯裸吃 | 星界转移/*土元素 | 无 | 71.3K |
+| [r11@0:09.6](https://www.warcraftlogs.com/reports/V6KjQCWmBZp9tq3a#fight=3&view=events&start=798529&end=804529) | 一苇之航 | 狂风之力 | hit | 5/0 | 462K(吸43.8K) | 100%→56% | 纯裸吃 | *土元素 | 无 | 129K |
+| [r09@0:54.1](https://www.warcraftlogs.com/reports/rYp2DhjnJdKQmfq8#fight=17&view=events&start=2978999&end=2984999) | 玻璃 | 狂风之力 | hit | 5/0 | 443K(吸45.5K) | 100%→58% | 纯裸吃 | *土元素 | 无 | 378K |
+| [r14@4:10.0](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=13883040&end=13889040) | 秃头少女 | 狂风之力 | hit | 5/0 | 439K(吸62.8K) | 100%→58% | 纯裸吃 | 星界转移 | 无 | 79.0K |
+| [r15@3:24.7](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=14977958&end=14983958) | 給少女一个家 | 狂风之力 | hit | 5/0 | 438K(吸59.7K) | 100%→58% | 纯裸吃 | 星界转移/*土元素 | 无 | 68.4K |
+| [r13@3:23.5](https://www.warcraftlogs.com/reports/fap9JHybDMvNTcgZ#fight=19&view=events&start=13272994&end=13278994) | 红眼眶 | 狂风之力 | hit | 5/0 | 435K(吸62.8K) | 100%→58% | 纯裸吃 | 星界转移/*土元素 | 无 | 241K |
+| [r08@3:23.7](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=4125261&end=4131261) | Noobsham | 狂风之力 | hit | 5/0 | 434K(吸61.0K) | 100%→59% | 纯裸吃 | 全CD | 无 | 95.4K |
+| [r05@0:54.2](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=3468510&end=3474510) | 简披萨 | 狂风之力 | hit | 5/0 | 433K(吸62.8K) | 100%→59% | 纯裸吃 | 全CD | 无 | 277K |
+| [r09@1:45.1](https://www.warcraftlogs.com/reports/rYp2DhjnJdKQmfq8#fight=17&view=events&start=3029983&end=3035983) | 玻璃 | 狂风之力 | hit | 5/0 | 432K(吸62.8K) | 100%→59% | 纯裸吃 | 星界转移 | 无 | 113K |
+| [r09@3:23.4](https://www.warcraftlogs.com/reports/rYp2DhjnJdKQmfq8#fight=17&view=events&start=3128318&end=3134318) | 玻璃 | 狂风之力 | hit | 5/0 | 431K(吸11.9K) | 100%→59% | 纯裸吃 | 全CD | 无 | 490K |
+| [r13@1:45.2](https://www.warcraftlogs.com/reports/fap9JHybDMvNTcgZ#fight=19&view=events&start=13174653&end=13180653) | 红眼眶 | 狂风之力 | hit | 5/0 | 430K(吸62.8K) | 100%→59% | 纯裸吃 | 全CD | 无 | 493K |
+| [r12@3:52.6](https://www.warcraftlogs.com/reports/GmjDn46rYhbKHzfw#fight=49&view=events&start=38974425&end=38980425) | 坦克不许动 | 狂风之力 | hit | 5/0 | 429K(吸41.3K) | 100%→59% | 纯裸吃 | 星界转移/*土元素 | 无 | 136K |
+| [r14@3:49.4](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=13862431&end=13868431) | 秃头少女 | 狂风之力 | hit | 5/0 | 378K(吸89.5K) | 96%→59% | 纯裸吃 | 星界转移 | 无 | 178K |
+| [r01@2:32.7](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=8012478&end=8018478) | 孤独咩 | 狂风之力 | hit | 5/0 | 424K(吸62.8K) | 100%→60% | 纯裸吃 | *土元素 | 无 | 114K |
+| [r05@1:45.2](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=3519471&end=3525471) | 简披萨 | 狂风之力 | hit | 5/0 | 423K(吸64.8K) | 100%→60% | 纯裸吃 | 全CD | 468K(蜿蜒打击) | 488K |
+| [r10@3:22.7](https://www.warcraftlogs.com/reports/4PZxpvB9dMcD8Jgw#fight=1&view=events&start=11075426&end=11081426) | 一期一会 | 狂风之力 | hit | 5/0 | 418K(吸62.2K) | 100%→60% | 纯裸吃 | *土元素 | 无 | 87.2K |
+| [r07@0:09.4](https://www.warcraftlogs.com/reports/vwJN42fQXTk9Am83#fight=4&view=events&start=1380143&end=1386143) | 小锦零三 | 狂风之力 | hit | 5/0 | 419K(吸54.8K) | 100%→60% | 纯裸吃 | *土元素 | 无 | 82.2K |
+| [r04@3:23.5](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=13568615&end=13574615) | 回城补个妆丶 | 狂风之力 | hit | 5/0 | 412K(吸43.0K) | 100%→61% | 纯裸吃 | 星界转移/*土元素 | 无 | 408K |
+| [r08@1:45.3](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=4026925&end=4032925) | Noobsham | 狂风之力 | hit | 5/0 | 409K(吸85.5K) | 100%→61% | 纯裸吃 | 星界转移 | 无 | 131K |
+| [r07@3:45.5](https://www.warcraftlogs.com/reports/vwJN42fQXTk9Am83#fight=4&view=events&start=1596196&end=1602196) | 小锦零三 | 狂风之力 | hit | 5/0 | 408K(吸38.3K) | 100%→61% | 纯裸吃 | 全CD | 无 | 123K |
+| [r02@1:45.3](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=5690240&end=5696240) | Fauni | 狂风之力 | hit | 5/0 | 407K(吸62.6K) | 100%→61% | 纯裸吃 | 全CD | 无 | 126K |
+| [r12@3:32.0](https://www.warcraftlogs.com/reports/GmjDn46rYhbKHzfw#fight=49&view=events&start=38953806&end=38959806) | 坦克不许动 | 狂风之力 | hit | 5/0 | 406K(吸86.6K) | 100%→61% | 纯裸吃 | 星界转移/*土元素 | 无 | 169K |
+| [r09@3:50.2](https://www.warcraftlogs.com/reports/rYp2DhjnJdKQmfq8#fight=17&view=events&start=3155068&end=3161068) | 玻璃 | 狂风之力 | hit | 5/0 | 404K(吸38.9K) | 100%→61% | 纯裸吃 | 星界转移 | 无 | 76.8K |
+| [r02@3:23.7](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=5788642&end=5794642) | Fauni | 狂风之力 | hit | 5/0 | 402K(吸62.6K) | 100%→61% | 纯裸吃 | 星界转移/*土元素 | 无 | 175K |
+| [r08@3:46.7](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=4148330&end=4154330) | Noobsham | 狂风之力 | hit | 5/0 | 402K(吸21.3K) | 100%→62% | 纯裸吃 | *土元素 | 无 | 59.7K |
+| [r05@0:09.3](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=3423562&end=3429562) | 简披萨 | 狂风之力 | hit | 5/0 | 400K(吸22.4K) | 100%→62% | 纯裸吃 | 全CD | 240K(阵风) | 148K |
+| [r11@4:09.1](https://www.warcraftlogs.com/reports/V6KjQCWmBZp9tq3a#fight=3&view=events&start=1038023&end=1044023) | 一苇之航 | 狂风之力 | hit | 5/0 | 397K(吸39.7K) | 100%→62% | 纯裸吃 | 星界转移/*土元素 | 无 | 78.3K |
+| [r04@0:09.2](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=13374318&end=13380318) | 回城补个妆丶 | 狂风之力 | hit | 5/0 | 377K(吸80.3K) | 100%→64% | 纯裸吃 | 星界转移 | 无 | 147K |
+| [r10@0:08.6](https://www.warcraftlogs.com/reports/4PZxpvB9dMcD8Jgw#fight=1&view=events&start=10881237&end=10887237) | 一期一会 | 狂风之力 | hit | 5/0 | 366K(吸62.2K) | 100%→65% | 纯裸吃 | *土元素 | 无 | 62.2K |
+| [r13@2:32.6](https://www.warcraftlogs.com/reports/fap9JHybDMvNTcgZ#fight=19&view=events&start=13222028&end=13228028) | 红眼眶 | 狂风之力 | hit | 5/0 | 366K(吸80.6K) | 100%→65% | 纯裸吃 | 星界转移 | 无 | 206K |
+| [r13@3:36.8](https://www.warcraftlogs.com/reports/fap9JHybDMvNTcgZ#fight=19&view=events&start=13286319&end=13292319) | 红眼眶 | 狂风之力 | hit | 5/0 | 365K(吸83.0K) | 100%→65% | 纯裸吃 | 星界转移/*土元素 | 无 | 448K |
+| [r07@0:54.3](https://www.warcraftlogs.com/reports/vwJN42fQXTk9Am83#fight=4&view=events&start=1425044&end=1431044) | 小锦零三 | 狂风之力 | hit | 5/0 | 323K(吸18.3K) | 96%→65% | 纯裸吃 | 星界转移/*土元素 | 无 | 318K |
+| [r15@0:54.2](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=14827415&end=14833415) | 給少女一个家 | 狂风之力 | hit | 5/0 | 359K(吸59.6K) | 100%→66% | 纯裸吃 | 星界转移/*土元素 | 无 | 104K |
+| [r03@1:45.5](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=19403703&end=19409703) | 乐趣萨 | 狂风之力 | hit | 5/0 | 358K(吸62.8K) | 100%→66% | 纯裸吃 | 星界转移/*土元素 | 无 | 421K |
+| [r04@2:36.1](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=13521266&end=13527266) | 回城补个妆丶 | 狂风之力 | hit | 5/0 | 356K(吸78.8K) | 100%→66% | 纯裸吃 | 星界转移/*土元素 | 无 | 159K |
+| [r10@1:45.6](https://www.warcraftlogs.com/reports/4PZxpvB9dMcD8Jgw#fight=1&view=events&start=10978255&end=10984255) | 一期一会 | 狂风之力 | hit | 5/0 | 353K(吸79.0K) | 100%→66% | 纯裸吃 | *土元素 | 无 | 146K |
+| [r12@0:54.1](https://www.warcraftlogs.com/reports/GmjDn46rYhbKHzfw#fight=49&view=events&start=38795941&end=38801941) | 坦克不许动 | 狂风之力 | hit | 5/0 | 356K(吸62.8K) | 100%→66% | 纯裸吃 | 星界转移 | 无 | 280K |
+| [r11@1:44.3](https://www.warcraftlogs.com/reports/V6KjQCWmBZp9tq3a#fight=3&view=events&start=893223&end=899223) | 一苇之航 | 狂风之力 | hit | 5/0 | 354K(吸79.4K) | 100%→66% | 纯裸吃 | 星界转移 | 无 | 90.8K |
+| [r10@0:54.7](https://www.warcraftlogs.com/reports/4PZxpvB9dMcD8Jgw#fight=1&view=events&start=10927351&end=10933351) | 一期一会 | 狂风之力 | hit | 5/0 | 344K(吸66.2K) | 100%→67% | 纯裸吃 | 星界转移/*土元素 | 无 | 365K |
+| [r02@0:54.4](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=5639305&end=5645305) | Fauni | 狂风之力 | hit | 5/0 | 345K(吸88.4K) | 100%→67% | 纯裸吃 | 星界转移 | 440K(蜿蜒打击) | 320K |
+| [r14@2:32.8](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=13785884&end=13791884) | 秃头少女 | 狂风之力 | hit | 5/0 | 342K(吸104K) | 100%→67% | 纯裸吃 | *土元素 | 无 | 325K |
+| [r01@3:31.0](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=8070729&end=8076729) | 孤独咩 | 狂风之力 | hit | 5/0 | 340K(吸80.5K) | 100%→67% | 纯裸吃 | *土元素 | 无 | 203K |
+| [r12@2:32.5](https://www.warcraftlogs.com/reports/GmjDn46rYhbKHzfw#fight=49&view=events&start=38894314&end=38900314) | 坦克不许动 | 狂风之力 | hit | 5/0 | 339K(吸81.8K) | 100%→68% | 纯裸吃 | 星界转移/*土元素 | 无 | 112K |
+| [r03@2:36.5](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=19454668&end=19460668) | 乐趣萨 | 狂风之力 | hit | 5/0 | 339K(吸84.0K) | 100%→68% | 纯裸吃 | *土元素 | 无 | 423K |
+| [r11@3:49.6](https://www.warcraftlogs.com/reports/V6KjQCWmBZp9tq3a#fight=3&view=events&start=1018610&end=1024610) | 一苇之航 | 狂风之力 | hit | 5/0 | 337K(吸81.0K) | 100%→68% | 纯裸吃 | 星界转移/*土元素 | 无 | 125K |
+| [r14@0:54.4](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=13687485&end=13693485) | 秃头少女 | 狂风之力 | hit | 5/0 | 336K(吸39.3K) | 100%→68% | 纯裸吃 | 星界转移/*土元素 | 无 | 156K |
+| [r06@3:24.4](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=3159246&end=3165246) | 朱贫穷 | 狂风之力 | hit | 5/0 | 335K(吸83.1K) | 100%→68% | 纯裸吃 | *土元素 | 无 | 128K |
+| [r15@2:36.2](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=14929383&end=14935383) | 給少女一个家 | 狂风之力 | hit | 5/0 | 334K(吸62.8K) | 100%→68% | 纯裸吃 | 星界转移/*土元素 | 无 | 397K |
+| [r04@1:45.1](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=13470250&end=13476250) | 回城补个妆丶 | 狂风之力 | hit | 5/0 | 332K(吸88.6K) | 100%→68% | 纯裸吃 | 全CD | 无 | 142K |
+| [r08@2:32.7](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=4074252&end=4080252) | Noobsham | 狂风之力 | hit | 5/0 | 325K(吸37.7K) | 100%→69% | 纯裸吃 | 星界转移 | 无 | 53.8K |
+| [r05@3:23.5](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=3617748&end=3623748) | 简披萨 | 狂风之力 | hit | 5/0 | 325K(吸163K) | 100%→69% | 纯裸吃 | *土元素 | 434K(锯齿冲锋) | 690K |
+| [r01@1:45.3](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=7965104&end=7971104) | 孤独咩 | 狂风之力 | hit | 5/0 | 320K(吸125K) | 100%→69% | 纯裸吃 | 星界转移/*土元素 | 无 | 224K |
+| [r12@0:09.2](https://www.warcraftlogs.com/reports/GmjDn46rYhbKHzfw#fight=49&view=events&start=38751024&end=38757024) | 坦克不许动 | 狂风之力 | hit | 5/0 | 320K(吸102K) | 100%→69% | 纯裸吃 | 全CD | 无 | 167K |
+| [r15@0:09.2](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=14782463&end=14788463) | 給少女一个家 | 狂风之力 | hit | 5/0 | 317K(吸80.8K) | 100%→70% | 纯裸吃 | 星界转移/*土元素 | 无 | 213K |
+| [r01@0:09.5](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=7869265&end=7875265) | 孤独咩 | 狂风之力 | hit | 5/0 | 315K(吸61.2K) | 100%→70% | 纯裸吃 | *土元素 | 无 | 242K |
+| [r15@1:45.2](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=14878438&end=14884438) | 給少女一个家 | 狂风之力 | hit | 5/0 | 312K(吸111K) | 100%→70% | 纯裸吃 | 星界转移/*土元素 | 无 | 171K |
+| [r05@2:36.1](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=3570398&end=3576398) | 简披萨 | 狂风之力 | hit | 5/0 | 303K(吸62.8K) | 100%→71% | 纯裸吃 | 星界转移/*土元素 | 无 | 164K |
+| [r03@3:25.0](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=19503190&end=19509190) | 乐趣萨 | 狂风之力 | hit | 5/0 | 299K(吸196K) | 100%→71% | 纯裸吃 | 星界转移 | 无 | 495K |
+| [r02@3:39.5](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=5804424&end=5810424) | Fauni | 狂风之力 | hit | 5/0 | 297K(吸185K) | 100%→72% | 纯裸吃 | 星界转移/*土元素 | 无 | 224K |
+| [r01@0:54.4](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=7914159&end=7920159) | 孤独咩 | 狂风之力 | hit | 5/0 | 291K(吸129K) | 100%→72% | 纯裸吃 | 星界转移/*土元素 | 无 | 215K |
+| [r06@1:42.4](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=3057185&end=3063185) | 朱贫穷 | 狂风之力 | hit | 5/0 | 287K(吸81.8K) | 100%→73% | 纯裸吃 | 星界转移 | 无 | 123K |
+| [r10@2:32.9](https://www.warcraftlogs.com/reports/4PZxpvB9dMcD8Jgw#fight=1&view=events&start=11025557&end=11031557) | 一期一会 | 狂风之力 | hit | 5/0 | 274K(吸140K) | 100%→74% | 纯裸吃 | *土元素 | 无 | 245K |
+| [r03@0:54.5](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=19352673&end=19358673) | 乐趣萨 | 狂风之力 | hit | 5/0 | 267K(吸44.4K) | 99%→74% | 纯裸吃 | 星界转移/*土元素 | 无 | 96.3K |
+| [r14@0:09.5](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=13642567&end=13648567) | 秃头少女 | 狂风之力 | hit | 5/0 | 250K(吸275K) | 100%→76% | 纯裸吃 | *土元素 | 无 | 439K |
+| [r14@1:45.4](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=13738489&end=13744489) | 秃头少女 | 狂风之力 | hit | 5/0 | 231K(吸198K) | 100%→78% | 纯裸吃 | 星界转移/*土元素 | 无 | 284K |
+| [r11@2:32.8](https://www.warcraftlogs.com/reports/V6KjQCWmBZp9tq3a#fight=3&view=events&start=941743&end=947743) | 一苇之航 | 狂风之力 | hit | 5/0 | 228K(吸254K) | 100%→78% | 纯裸吃 | 全CD | 无 | 273K |
+| [r06@2:33.4](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=3108201&end=3114201) | 朱贫穷 | 狂风之力 | hit | 5/0 | 214K(吸277K) | 100%→80% | 纯裸吃 | 星界转移 | 无 | 492K |
+| [r11@0:54.5](https://www.warcraftlogs.com/reports/V6KjQCWmBZp9tq3a#fight=3&view=events&start=843475&end=849475) | 一苇之航 | 狂风之力 | hit | 5/0 | 184K(吸106K) | 100%→82% | 纯裸吃 | 星界转移 | 无 | 290K |
+| [r07@2:36.3](https://www.warcraftlogs.com/reports/vwJN42fQXTk9Am83#fight=4&view=events&start=1527009&end=1533009) | 小锦零三 | 狂风之力 | hit | 5/0 | 183K(吸253K) | 100%→83% | 纯裸吃 | 星界转移/*土元素 | 无 | 321K |
+| [r09@2:32.4](https://www.warcraftlogs.com/reports/rYp2DhjnJdKQmfq8#fight=17&view=events&start=3077329&end=3083329) | 玻璃 | 狂风之力 | hit | 5/0 | 178K(吸240K) | 100%→83% | 纯裸吃 | 全CD | 无 | 258K |
+| [r12@1:45.1](https://www.warcraftlogs.com/reports/GmjDn46rYhbKHzfw#fight=49&view=events&start=38846971&end=38852971) | 坦克不许动 | 狂风之力 | hit | 5/0 | 165K(吸239K) | 100%→84% | 纯裸吃 | 星界转移 | 无 | 274K |
+| [r04@0:54.1](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=13419250&end=13425250) | 回城补个妆丶 | 狂风之力 | hit | 5/0 | 155K(吸234K) | 100%→85% | 纯裸吃 | 星界转移 | 无 | 267K |
+| [r02@2:32.7](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=5737579&end=5743579) | Fauni | 狂风之力 | hit | 5/0 | 139K(吸275K) | 100%→87% | 纯裸吃 | 星界转移/*土元素 | 无 | 404K |
+| [r06@0:54.9](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=3009765&end=3015765) | 朱贫穷 | 狂风之力 | hit | 5/0 | 118K(吸321K) | 100%→89% | 纯裸吃 | 全CD | 222K(蜿蜒打击) | 321K |
+— WCL API (v1)：实时请求 0 次，缓存命中 180 次

@@ -1,0 +1,33 @@
+$ python3 guides/tools/diag.py inspect --runs guides/v3/sethraliss/drafts/shaman-elemental/runs.json --class guides/tools/classes/shaman-elemental.json --boss 2 --ability 263958 --only-hit --only-bare --limit 50
+# 双向反查明细（Boss 2）：263958（共 21 条，按最低剩血升序）
+- **全量统计**：命中 21 / 免疫 0 / 未中 0
+| 覆盖分组(仅命中) | 条数 | 死亡 | 剩血<20% | 起手≥80% | 有牌就绪 | 最低/中位剩血 |
+|---|---|---|---|---|---|---|
+| 纯裸吃 | 21 | 0 | 0 | 20 | 20 | 75% / 88% |
+- **纯裸吃最危 Top 3**：[r12@3:40.7](https://www.warcraftlogs.com/reports/GmjDn46rYhbKHzfw#fight=49&view=events&start=39586403&end=39592403) 100%→75% 295K [纯裸吃 | 就绪:星界转移/*土元素] ；[r10@2:05.0](https://www.warcraftlogs.com/reports/4PZxpvB9dMcD8Jgw#fight=1&view=events&start=11601387&end=11607387) 95%→81% 146K [纯裸吃 | 就绪:*土元素] ；[r04@1:58.0](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=14082275&end=14088275) —→82% 185K [纯裸吃 | 就绪:星界转移]
+
+## 逐条明细
+| 样本@时间 | 玩家 | 技能键 | 状态 | 队中/deb | 伤害 | 起手→剩血 | 减伤/其他覆盖 | 就绪牌(*大牌) | ±2s叠伤 | 窗内抬血 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| [r12@3:40.7](https://www.warcraftlogs.com/reports/GmjDn46rYhbKHzfw#fight=49&view=events&start=39586403&end=39592403) | 坦克不许动 | [小怪:缠绕的蛇群] 缠绕的蛇群 | hit | 2/2 | 295K(吸77.6K) | 100%→75% | 纯裸吃 | 星界转移/*土元素 | 无 | 112K |
+| [r10@2:05.0](https://www.warcraftlogs.com/reports/4PZxpvB9dMcD8Jgw#fight=1&view=events&start=11601387&end=11607387) | 一期一会 | [小怪:缠绕的蛇群] 缠绕的蛇群 | hit | 2/2 | 146K(吸17.0K) | 95%→81% | 纯裸吃 | *土元素 | 无 | 17.0K |
+| [r04@1:58.0](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=14082275&end=14088275) | 回城补个妆丶 | [小怪:缠绕的蛇群] 缠绕的蛇群 | hit | 2/2 | 185K(吸191K) | —→82% | 纯裸吃 | 星界转移 | 无 | 375K |
+| [r15@3:40.1](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=15601414&end=15607414) | 給少女一个家 | [小怪:缠绕的蛇群] 缠绕的蛇群 | hit | 2/2 | 146K(吸41.8K) | 100%→86% | 纯裸吃 | 星界转移/*土元素 | 无 | 187K |
+| [r13@3:32.8](https://www.warcraftlogs.com/reports/fap9JHybDMvNTcgZ#fight=19&view=events&start=13914747&end=13920747) | 红眼眶 | [小怪:缠绕的蛇群] 缠绕的蛇群 | hit | 2/2 | 134K(吸61.0K) | 100%→87% | 纯裸吃 | *土元素 | 无 | 199K |
+| [r09@0:17.0](https://www.warcraftlogs.com/reports/rYp2DhjnJdKQmfq8#fight=17&view=events&start=3589639&end=3595639) | 玻璃 | [小怪:缠绕的蛇群] 缠绕的蛇群 | hit | 2/2 | 133K(吸62.8K) | 100%→87% | 纯裸吃 | 星界转移 | 无 | 72.4K |
+| [r05@3:30.8](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=4220784&end=4226784) | 简披萨 | [小怪:缠绕的蛇群] 缠绕的蛇群 | hit | 2/2 | 133K(吸62.8K) | 100%→87% | 纯裸吃 | *土元素 | 无 | 196K |
+| [r06@0:17.0](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=3627621&end=3633621) | 朱贫穷 | [小怪:缠绕的蛇群] 缠绕的蛇群 | hit | 2/2 | 133K(吸62.8K) | 100%→87% | 纯裸吃 | 星界转移/*土元素 | 无 | 62.8K |
+| [r15@0:17.0](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=15398375&end=15404375) | 給少女一个家 | [小怪:缠绕的蛇群] 缠绕的蛇群 | hit | 2/2 | 132K(吸62.8K) | 100%→87% | 纯裸吃 | *土元素 | 无 | 62.8K |
+| [r14@0:17.0](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=14310086&end=14316086) | 秃头少女 | [小怪:缠绕的蛇群] 缠绕的蛇群 | hit | 2/2 | 130K(吸62.8K) | 100%→88% | 纯裸吃 | 星界转移/*土元素 | 无 | 193K |
+| [r06@1:55.1](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=3725669&end=3731669) | 朱贫穷 | [小怪:缠绕的蛇群] 缠绕的蛇群 | hit | 2/2 | 130K(吸62.8K) | 100%→88% | 纯裸吃 | *土元素 | 无 | 99.5K |
+| [r10@3:48.5](https://www.warcraftlogs.com/reports/4PZxpvB9dMcD8Jgw#fight=1&view=events&start=11704819&end=11710819) | 一期一会 | [小怪:缠绕的蛇群] 缠绕的蛇群 | hit | 2/2 | 128K(吸62.2K) | 100%→88% | 纯裸吃 | *土元素 | 无 | 73.7K |
+| [r02@0:17.0](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=6229965&end=6235965) | Fauni | [小怪:缠绕的蛇群] 缠绕的蛇群 | hit | 1/1 | 128K(吸62.6K) | 100%→88% | 纯裸吃 | 星界转移/*土元素 | 无 | 174K |
+| [r14@1:59.6](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=14412694&end=14418694) | 秃头少女 | [小怪:缠绕的蛇群] 缠绕的蛇群 | hit | 2/2 | 128K(吸62.8K) | 100%→88% | 纯裸吃 | 星界转移/*土元素 | 无 | 62.8K |
+| [r11@0:17.0](https://www.warcraftlogs.com/reports/V6KjQCWmBZp9tq3a#fight=3&view=events&start=1450262&end=1456262) | 一苇之航 | [小怪:缠绕的蛇群] 缠绕的蛇群 | hit | 2/2 | 127K(吸62.8K) | 100%→88% | 纯裸吃 | *土元素 | 无 | 73.0K |
+| [r04@0:17.0](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=13981277&end=13987277) | 回城补个妆丶 | [小怪:缠绕的蛇群] 缠绕的蛇群 | hit | 2/2 | 127K(吸62.7K) | 100%→88% | 纯裸吃 | 全CD | 无 | 189K |
+| [r10@0:17.1](https://www.warcraftlogs.com/reports/4PZxpvB9dMcD8Jgw#fight=1&view=events&start=11493390&end=11499390) | 一期一会 | [小怪:缠绕的蛇群] 缠绕的蛇群 | hit | 2/2 | 119K(吸62.2K) | 100%→89% | 纯裸吃 | *土元素 | 无 | 62.2K |
+| [r02@1:56.3](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=6329219&end=6335219) | Fauni | [小怪:缠绕的蛇群] 缠绕的蛇群 | hit | 2/2 | 86.9K(吸84.5K) | 100%→92% | 纯裸吃 | 星界转移/*土元素 | 无 | 108K |
+| [r12@1:58.2](https://www.warcraftlogs.com/reports/GmjDn46rYhbKHzfw#fight=49&view=events&start=39483858&end=39489858) | 坦克不许动 | [小怪:缠绕的蛇群] 缠绕的蛇群 | hit | 2/2 | 86.2K(吸79.7K) | 100%→92% | 纯裸吃 | *土元素 | 无 | 110K |
+| [r02@3:38.5](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=6431441&end=6437441) | Fauni | [小怪:缠绕的蛇群] 缠绕的蛇群 | hit | 2/2 | 68.8K(吸81.8K) | 100%→93% | 纯裸吃 | 星界转移/*土元素 | 无 | 114K |
+| [r15@2:00.0](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=15501392&end=15507392) | 給少女一个家 | [小怪:缠绕的蛇群] 缠绕的蛇群 | hit | 2/2 | 37.6K(吸150K) | 100%→96% | 纯裸吃 | 星界转移/*土元素 | 无 | 173K |
+— WCL API (v1)：实时请求 0 次，缓存命中 180 次

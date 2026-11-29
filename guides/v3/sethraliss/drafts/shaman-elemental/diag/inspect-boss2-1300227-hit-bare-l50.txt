@@ -1,0 +1,40 @@
+$ python3 guides/tools/diag.py inspect --runs guides/v3/sethraliss/drafts/shaman-elemental/runs.json --class guides/tools/classes/shaman-elemental.json --boss 2 --ability 1300227 --only-hit --only-bare --limit 50
+# 双向反查明细（Boss 2）：1300227（共 28 条，按最低剩血升序）
+- **全量统计**：命中 28 / 免疫 0 / 未中 0
+| 覆盖分组(仅命中) | 条数 | 死亡 | 剩血<20% | 起手≥80% | 有牌就绪 | 最低/中位剩血 |
+|---|---|---|---|---|---|---|
+| 纯裸吃 | 28 | 0 | 0 | 26 | 27 | 33% / 62% |
+- **纯裸吃最危 Top 3**：[r09@2:31.0](https://www.warcraftlogs.com/reports/rYp2DhjnJdKQmfq8#fight=17&view=events&start=3723655&end=3729655) 81%→33% 849K [纯裸吃 | 就绪:*土元素] ；[r02@0:53.1](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=6266022&end=6272022) 53%→37% 907K [纯裸吃 | 就绪:星界转移/*土元素] ；[r03@2:30.1](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=20031389&end=20037389) 97%→39% 1.26M [纯裸吃 | 就绪:*土元素]
+
+## 逐条明细
+| 样本@时间 | 玩家 | 技能键 | 状态 | 队中/deb | 伤害 | 起手→剩血 | 减伤/其他覆盖 | 就绪牌(*大牌) | ±2s叠伤 | 窗内抬血 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| [r09@2:31.0](https://www.warcraftlogs.com/reports/rYp2DhjnJdKQmfq8#fight=17&view=events&start=3723655&end=3729655) | 玻璃 | 钻地之震 | hit | 5/5 | 849K(吸75.0K) | 81%→33% | 纯裸吃 | *土元素 | 无 | 999K |
+| [r02@0:53.1](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=6266022&end=6272022) | Fauni | 钻地之震 | hit | 5/5 | 907K(吸22.3K) | 53%→37% | 纯裸吃 | 星界转移/*土元素 | 无 | 1.33M |
+| [r03@2:30.1](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=20031389&end=20037389) | 乐趣萨 | 钻地之震 | hit | 5/5 | 1.26M(吸31.8K) | 97%→39% | 纯裸吃 | *土元素 | 无 | 1.09M |
+| [r03@0:53.1](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=19934324&end=19940324) | 乐趣萨 | 钻地之震 | hit | 5/5 | 1.14M(吸51.9K) | 96%→45% | 纯裸吃 | *土元素 | 无 | 713K |
+| [r01@0:53.1](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=8512126&end=8518126) | 孤独咩 | 钻地之震 | hit | 5/5 | 1.02M(吸82.7K) | 95%→49% | 纯裸吃 | *土元素 | 无 | 1.35M |
+| [r01@2:33.6](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=8612655&end=8618655) | 孤独咩 | 钻地之震 | hit | 5/5 | 881K(吸48.4K) | 99%→52% | 纯裸吃 | 星界转移/*土元素 | 无 | 909K |
+| [r04@2:34.1](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=14118357&end=14124357) | 回城补个妆丶 | 钻地之震 | hit | 5/5 | 980K(吸69.8K) | 95%→53% | 纯裸吃 | 星界转移/*土元素 | 无 | 1.06M |
+| [r12@0:53.1](https://www.warcraftlogs.com/reports/GmjDn46rYhbKHzfw#fight=49&view=events&start=39418793&end=39424793) | 坦克不许动 | 钻地之震 | hit | 5/5 | 697K(吸289K) | 100%→53% | 纯裸吃 | *土元素 | 无 | 669K |
+| [r07@0:53.1](https://www.warcraftlogs.com/reports/vwJN42fQXTk9Am83#fight=4&view=events&start=2006711&end=2012711) | 小锦零三 | 钻地之震 | hit | 5/5 | 1.05M(吸35.5K) | 88%→54% | 纯裸吃 | 星界转移/*土元素 | 无 | 1.17M |
+| [r12@2:34.2](https://www.warcraftlogs.com/reports/GmjDn46rYhbKHzfw#fight=49&view=events&start=39519906&end=39525906) | 坦克不许动 | 钻地之震 | hit | 5/5 | 340K(吸583K) | —→57% | 纯裸吃 | 星界转移/*土元素 | 无 | 982K |
+| [r06@2:31.1](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=3761751&end=3767751) | 朱贫穷 | 钻地之震 | hit | 5/5 | 1.03M(吸50.4K) | 100%→57% | 纯裸吃 | *土元素 | 无 | 858K |
+| [r08@2:39.3](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=4698361&end=4704361) | Noobsham | 钻地之震 | hit | 5/5 | 1.04M(吸32.0K) | 100%→58% | 纯裸吃 | 星界转移/*土元素 | 无 | 997K |
+| [r15@0:53.1](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=15434431&end=15440431) | 給少女一个家 | 钻地之震 | hit | 5/5 | 947K(吸29.9K) | 92%→59% | 纯裸吃 | *土元素 | 无 | 1.50M |
+| [r08@0:53.1](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=4592104&end=4598104) | Noobsham | 钻地之震 | hit | 5/5 | 1.02M(吸51.7K) | 100%→62% | 纯裸吃 | 星界转移/*土元素 | 无 | 989K |
+| [r15@2:36.1](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=15537492&end=15543492) | 給少女一个家 | 钻地之震 | hit | 5/5 | 893K(吸48.7K) | 92%→62% | 纯裸吃 | 星界转移/*土元素 | 无 | 635K |
+| [r09@0:53.0](https://www.warcraftlogs.com/reports/rYp2DhjnJdKQmfq8#fight=17&view=events&start=3625644&end=3631644) | 玻璃 | 钻地之震 | hit | 5/5 | 873K(吸42.6K) | 100%→62% | 纯裸吃 | 星界转移 | 无 | 838K |
+| [r11@2:37.2](https://www.warcraftlogs.com/reports/V6KjQCWmBZp9tq3a#fight=3&view=events&start=1590426&end=1596426) | 一苇之航 | 钻地之震 | hit | 5/5 | 962K(吸72.4K) | 100%→63% | 纯裸吃 | 星界转移/*土元素 | 无 | 780K |
+| [r02@2:32.3](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=6365263&end=6371263) | Fauni | 钻地之震 | hit | 5/5 | 828K(吸71.9K) | 100%→64% | 纯裸吃 | 星界转移/*土元素 | 无 | 1.01M |
+| [r05@0:53.1](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=4063025&end=4069025) | 简披萨 | 钻地之震 | hit | 5/5 | 897K(吸65.3K) | 100%→65% | 纯裸吃 | 星界转移 | 无 | 754K |
+| [r14@2:35.6](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=14448716&end=14454716) | 秃头少女 | 钻地之震 | hit | 5/5 | 1.01M(吸51.9K) | 97%→65% | 纯裸吃 | 星界转移/*土元素 | 无 | 1.12M |
+| [r04@0:53.1](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=14017307&end=14023307) | 回城补个妆丶 | 钻地之震 | hit | 5/5 | 846K(吸46.8K) | 91%→67% | 纯裸吃 | 星界转移 | 无 | 1.01M |
+| [r05@2:30.5](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=4160460&end=4166460) | 简披萨 | 钻地之震 | hit | 5/5 | 848K(吸109K) | 100%→67% | 纯裸吃 | 全CD | 无 | 699K |
+| [r14@0:53.0](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=14346105&end=14352105) | 秃头少女 | 钻地之震 | hit | 5/5 | 846K(吸74.2K) | 99%→67% | 纯裸吃 | *土元素 | 无 | 684K |
+| [r10@2:41.1](https://www.warcraftlogs.com/reports/4PZxpvB9dMcD8Jgw#fight=1&view=events&start=11637462&end=11643462) | 一期一会 | 钻地之震 | hit | 5/5 | 844K(吸209K) | 91%→69% | 纯裸吃 | *土元素 | 无 | 933K |
+| [r11@0:53.1](https://www.warcraftlogs.com/reports/V6KjQCWmBZp9tq3a#fight=3&view=events&start=1486352&end=1492352) | 一苇之航 | 钻地之震 | hit | 5/5 | 903K(吸47.0K) | 100%→70% | 纯裸吃 | 星界转移/*土元素 | 无 | 821K |
+| [r06@0:53.0](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=3663650&end=3669650) | 朱贫穷 | 钻地之震 | hit | 5/5 | 939K(吸48.1K) | 98%→73% | 纯裸吃 | *土元素 | 无 | 1.09M |
+| [r13@2:33.6](https://www.warcraftlogs.com/reports/fap9JHybDMvNTcgZ#fight=19&view=events&start=13855498&end=13861498) | 红眼眶 | 钻地之震 | hit | 5/5 | 945K(吸32.7K) | 97%→74% | 纯裸吃 | *土元素 | 无 | 1.14M |
+| [r13@0:53.1](https://www.warcraftlogs.com/reports/fap9JHybDMvNTcgZ#fight=19&view=events&start=13755041&end=13761041) | 红眼眶 | 钻地之震 | hit | 5/5 | 484K(吸446K) | 91%→83% | 纯裸吃 | *土元素 | 无 | 994K |
+— WCL API (v1)：实时请求 0 次，缓存命中 180 次

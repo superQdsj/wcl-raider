@@ -1,0 +1,34 @@
+$ python3 guides/tools/diag.py inspect --runs guides/v3/sethraliss/drafts/shaman-elemental/runs.json --class guides/tools/classes/shaman-elemental.json --boss 2 --ability 1293048 --only-hit --only-bare --limit 50
+# 双向反查明细（Boss 2）：1293048（共 22 条，按最低剩血升序）
+- **全量统计**：命中 22 / 免疫 0 / 未中 0
+| 覆盖分组(仅命中) | 条数 | 死亡 | 剩血<20% | 起手≥80% | 有牌就绪 | 最低/中位剩血 |
+|---|---|---|---|---|---|---|
+| 纯裸吃 | 22 | 0 | 0 | 22 | 22 | 24% / 44% |
+- **纯裸吃最危 Top 3**：[r09@0:40.0](https://www.warcraftlogs.com/reports/rYp2DhjnJdKQmfq8#fight=17&view=events&start=3612644&end=3618644) 100%→24% 1.26M [纯裸吃 | 就绪:星界转移] ；[r01@2:20.5](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=8599574&end=8605574) 100%→29% 1.73M [纯裸吃 | 就绪:星界转移/*土元素] ；[r04@2:21.0](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=14105257&end=14111257) 100%→31% 1.37M [纯裸吃 | 就绪:星界转移]
+
+## 逐条明细
+| 样本@时间 | 玩家 | 技能键 | 状态 | 队中/deb | 伤害 | 起手→剩血 | 减伤/其他覆盖 | 就绪牌(*大牌) | ±2s叠伤 | 窗内抬血 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| [r09@0:40.0](https://www.warcraftlogs.com/reports/rYp2DhjnJdKQmfq8#fight=17&view=events&start=3612644&end=3618644) | 玻璃 | 毒蛇风暴 | hit | 5/4 | 1.26M(吸614K) | 100%→24% | 纯裸吃 | 星界转移 | 无 | 1.80M |
+| [r01@2:20.5](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=8599574&end=8605574) | 孤独咩 | 毒蛇风暴 | hit | 5/5 | 1.73M(吸93.2K) | 100%→29% | 纯裸吃 | 星界转移/*土元素 | 无 | 1.78M |
+| [r04@2:21.0](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=14105257&end=14111257) | 回城补个妆丶 | 毒蛇风暴 | hit | 5/5 | 1.37M(吸428K) | 100%→31% | 纯裸吃 | 星界转移 | 无 | 1.69M |
+| [r11@4:01.6](https://www.warcraftlogs.com/reports/V6KjQCWmBZp9tq3a#fight=3&view=events&start=1674819&end=1680819) | 一苇之航 | 毒蛇风暴 | hit | 5/5 | 1.06M(吸106K) | 100%→33% | 纯裸吃 | 星界转移/*土元素 | 无 | 847K |
+| [r11@2:24.1](https://www.warcraftlogs.com/reports/V6KjQCWmBZp9tq3a#fight=3&view=events&start=1577370&end=1583370) | 一苇之航 | 毒蛇风暴 | hit | 5/4 | 1.50M(吸482K) | 100%→37% | 纯裸吃 | 星界转移/*土元素 | 无 | 1.93M |
+| [r08@0:40.0](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=4579041&end=4585041) | Noobsham | 毒蛇风暴 | hit | 5/4 | 1.68M(吸294K) | 100%→39% | 纯裸吃 | 星界转移/*土元素 | 无 | 1.48M |
+| [r14@2:22.6](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=14435670&end=14441670) | 秃头少女 | 毒蛇风暴 | hit | 5/5 | 1.97M(吸114K) | 100%→40% | 纯裸吃 | 星界转移/*土元素 | 无 | 1.83M |
+| [r15@2:23.0](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=15524397&end=15530397) | 給少女一个家 | 毒蛇风暴 | hit | 5/5 | 1.64M(吸91.8K) | 88%→40% | 纯裸吃 | 星界转移/*土元素 | 无 | 1.50M |
+| [r09@3:54.4](https://www.warcraftlogs.com/reports/rYp2DhjnJdKQmfq8#fight=17&view=events&start=3806965&end=3812965) | 玻璃 | 毒蛇风暴 | hit | 5/5 | 607K(吸85.8K) | 100%→42% | 纯裸吃 | *土元素 | 无 | 85.8K |
+| [r11@0:40.0](https://www.warcraftlogs.com/reports/V6KjQCWmBZp9tq3a#fight=3&view=events&start=1473251&end=1479251) | 一苇之航 | 毒蛇风暴 | hit | 5/5 | 1.56M(吸113K) | 100%→43% | 纯裸吃 | *土元素 | 无 | 1.63M |
+| [r15@0:40.0](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=15421367&end=15427367) | 給少女一个家 | 毒蛇风暴 | hit | 5/5 | 1.21M(吸764K) | 100%→43% | 纯裸吃 | *土元素 | 无 | 1.79M |
+| [r06@3:57.1](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=3847739&end=3853739) | 朱贫穷 | 毒蛇风暴 | hit | 5/5 | 779K(吸157K) | 100%→45% | 纯裸吃 | 星界转移/*土元素 | 无 | 817K |
+| [r02@0:40.0](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=6252964&end=6258964) | Fauni | 毒蛇风暴 | hit | 5/5 | 1.52M(吸469K) | 100%→45% | 纯裸吃 | 星界转移/*土元素 | 无 | 1.42M |
+| [r12@2:21.1](https://www.warcraftlogs.com/reports/GmjDn46rYhbKHzfw#fight=49&view=events&start=39506841&end=39512841) | 坦克不许动 | 毒蛇风暴 | hit | 5/4 | 1.70M(吸155K) | 100%→46% | 纯裸吃 | 星界转移/*土元素 | 无 | 1.36M |
+| [r02@2:19.3](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=6352215&end=6358215) | Fauni | 毒蛇风暴 | hit | 5/4 | 1.49M(吸253K) | 100%→49% | 纯裸吃 | 星界转移/*土元素 | 无 | 1.48M |
+| [r08@2:26.3](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=4685329&end=4691329) | Noobsham | 毒蛇风暴 | hit | 5/4 | 1.64M(吸134K) | 100%→52% | 纯裸吃 | *土元素 | 无 | 1.40M |
+| [r13@3:55.8](https://www.warcraftlogs.com/reports/fap9JHybDMvNTcgZ#fight=19&view=events&start=13937707&end=13943707) | 红眼眶 | 毒蛇风暴 | hit | 5/5 | 503K(吸102K) | 100%→52% | 纯裸吃 | 星界转移/*土元素 | 无 | 605K |
+| [r09@2:17.9](https://www.warcraftlogs.com/reports/rYp2DhjnJdKQmfq8#fight=17&view=events&start=3710561&end=3716561) | 玻璃 | 毒蛇风暴 | hit | 5/4 | 1.35M(吸338K) | 100%→52% | 纯裸吃 | *土元素 | 无 | 1.39M |
+| [r05@0:40.0](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=4049999&end=4055999) | 简披萨 | 毒蛇风暴 | hit | 5/5 | 1.40M(吸482K) | 82%→56% | 纯裸吃 | 星界转移 | 无 | 1.86M |
+| [r07@0:40.0](https://www.warcraftlogs.com/reports/vwJN42fQXTk9Am83#fight=4&view=events&start=1993654&end=1999654) | 小锦零三 | 毒蛇风暴 | hit | 5/4 | 1.39M(吸506K) | 100%→59% | 纯裸吃 | 星界转移/*土元素 | 无 | 1.75M |
+| [r04@0:40.0](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=14004242&end=14010242) | 回城补个妆丶 | 毒蛇风暴 | hit | 5/5 | 1.47M(吸501K) | 100%→63% | 纯裸吃 | 星界转移 | 无 | 1.70M |
+| [r04@4:01.1](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=14205305&end=14211305) | 回城补个妆丶 | 毒蛇风暴 | hit | 5/5 | 1.46M(吸530K) | 100%→64% | 纯裸吃 | 星界转移/*土元素 | 无 | 1.88M |
+— WCL API (v1)：实时请求 12 次，缓存命中 169 次；v1 限额剩余 788/800 次
