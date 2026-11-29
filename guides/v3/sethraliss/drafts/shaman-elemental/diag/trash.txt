@@ -1,0 +1,131 @@
+$ python3 guides/tools/diag.py trash --runs guides/v3/sethraliss/drafts/shaman-elemental/runs.json --class guides/tools/classes/shaman-elemental.json
+# 塞塔里斯神庙 · 全本小怪（非 Boss）· 萨满祭司（元素） 极简五维诊断
+> 样本：15 场高分限时（+24×15）| 小怪中位总时长 14:13（中位 5 波）| 萨满祭司（元素）中位血量 1.22M
+
+## ① 高频致死 / 高伤小怪技速览（按「怪物名 · 威胁技能」聚合）
+- **静电充能 · 火花步**（ID:264763，直伤）：纯裸吃中位 295K (24%HP) | 中517 / 免疫0 / 未中1（覆盖14/15场） | **2s内死1次** — *该生物闪现至一名玩家的位置，对目标玩家5码范围内的玩家造成58189点自然伤害。*
+- **暴怒云气 · 释放电荷**（ID:1293475，直伤）：纯裸吃中位 726K (59%HP) | 中122 / 免疫0 / 未中0（覆盖15/15场） | **2s内死1次** — *释放由积攒电荷积聚的所有能量，对所有玩家造成145474点自然伤害。*
+- **群聚三叶虫 · 锯齿冲锋**（ID:1291399，DoT）：纯裸吃中位 1.96M (160%HP)(7跳合) | 中105 / 免疫0 / 未中0（覆盖15/15场） — *该生物向一名敌人冲锋，造成58189点物理伤害，并使其流血，在6秒内每1秒额外造成38793…*
+- **宝珠守望者 · 蚀骨践踏**（ID:1303486，DoT）：纯裸吃中位 2.43M (199%HP)(10跳合) | 中80 / 免疫0 / 未中0（覆盖15/15场） — *该生物猛踏地面，喷发出一股烈毒新星，对60码范围内的玩家造成116379点自然伤害，并且每1…*
+- **沙怒石拳战士 · 震地**（ID:265966，直伤）：纯裸吃中位 957K (78%HP) | 中43 / 免疫9 / 未中0（覆盖15/15场） — *施法者猛击地面，其巨大的力量会将60码范围内的所有敌人击退，并造成156627点物理伤害。*
+- **流沙猎手 · 箭雨**（ID:1308113/1308116，Debuff）：纯裸吃中位 492K (40%HP)(3跳合) | 中68 / 免疫1 / 未中173（覆盖15/15场） | **2s内死1次** — *施法者朝一名玩家发射连珠箭，每0.8秒造成43642点物理伤害，持续9秒。*
+- **隐秘之牙 · 蜿蜒打击**（ID:1295610/1295635，直伤）：纯裸吃中位 375K (31%HP) | 中51 / 免疫0 / 未中190（覆盖14/15场） | **2s内死1次** — *施法者传送到一名玩家处并发动打击，造成67888点自然伤害。*
+- **剧毒蝰蛇 · 细胞毒素**（ID:1308148，DoT）：纯裸吃中位 500K (41%HP)(2跳合) | 中83 / 免疫0 / 未中262（覆盖15/15场） — *施法者向一名玩家注射细胞毒素，造成72737点自然伤害，并且每1秒额外造成38793点自然伤…*
+- **倒刺三叶虫 · 锯齿冲锋**（ID:1291399，DoT）：纯裸吃中位 698K (57%HP)(2跳合) | 中35 / 免疫2 / 未中86（覆盖15/15场） — *该生物向一名敌人冲锋，造成58189点物理伤害，并使其流血，在6秒内每1秒额外造成38793…*
+- **环境 · 极化力场**（ID:273274，Debuff）：纯裸吃中位 0 (0%HP) | 中23 / 免疫3 / 未中0（覆盖13/15场） — *极化力场兽周围的力场会使附近敌人的移动速度降低35%。*
+- **灌注能量的唤雷者 · 灌能传导**（ID:1296045/1296052，DoT）：纯裸吃中位 203K (17%HP) | 中35 / 免疫0 / 未中96（覆盖15/15场） — *施法者向玩家体内输送电流，在20秒内每1秒造成42672点自然伤害。 如果灌能传导结束，传导…*
+- **静电异常体 · 火花步**（ID:264763，直伤）：纯裸吃中位 287K (23%HP) | 中32 / 免疫0 / 未中0（覆盖1/15场） — *该生物闪现至一名玩家的位置，对目标玩家5码范围内的玩家造成58189点自然伤害。*
+- **风暴能手 · 闪电箭**（ID:1291262，直伤）：纯裸吃中位 622K (51%HP) | 中3 / 免疫0 / 未中8（覆盖3/15场） — *Inflicts 116379 Nature damage to an enemy.*
+- **育巢者 · 毒箭**（ID:1310683，直伤）：纯裸吃中位 663K (54%HP) | 中3 / 免疫0 / 未中20（覆盖2/15场） — *施法者对一名玩家造成116379点自然伤害。*
+- **闪电毒蛇 · 萦绕风暴**（ID:1293133，Debuff）：纯裸吃中位 0 (0%HP) | 中19 / 免疫0 / 未中0（覆盖11/15场）
+
+## ② 小怪手牌与控断预算账
+- **星界转移**（常规）：实际CD 90s(实测最小90.0s) | 小怪场均 5.87次（共88次，15/15场；全本共172次）
+- **土元素**（大牌）：实际CD 179s(实测最小180.0s) | 小怪场均 1.53次（共23次，13/15场；全本共50次）
+- **石像形态**（覆盖）：实际CD 120s(标称) | 小怪场均 0.00次（共0次，0/15场；全本共0次） 【全本0次主动施放，已排除分母（被动盾归入其他覆盖）】
+- 功能/应急/控断牌（小怪战）：风剪 35.00次/场(共525次,15/15场) | 清毒图腾 1.20次/场(共18次,15/15场) | 净化术 12.47次/场(共187次,14/15场) | 强效净化术 0.40次/场(共6次,1/15场) | 幽魂之狼 11.53次/场(共173次,15/15场) | 狂风图腾 1.60次/场(共24次,13/15场) | 治疗之涌 0.27次/场(共4次,1/15场)
+- 打断实锤（共 470 次，场均 31.3 次）：`育巢者:毒箭(1310683)` ×184 | `风暴能手:闪电箭(1291262)` ×152 | `灌注能量的唤雷者:闪电箭(1291262)` ×133 | `隐秘之牙:涂毒偷袭(1308100)` ×1
+
+## ③ 正例 vs 反例对照（Top 12 高威胁小怪技，含被动盾与外减隔离 + WCL 锚点）
+- **静电充能 · 火花步**（中/免疫517，未中1）
+  - 正例·常规(星界转移×78)：78次 | 起手96%(低53%) → 剩血81%(低36%) | 叠伤27/78
+  - 正例·大牌(土元素×63)：63次 | 起手98%(低49%) → 剩血76%(低25%) | 叠伤17/63
+  - 其他覆盖(集结呐喊×32/牺牲祝福×22/外部保护×7/反魔法领域×6)：71次 | 起手100%(低30%) → 剩血77%(低11%) | 叠伤28/71
+  - 反例A·纯裸吃就绪未交：108次 | 起手100%(低57%) → 剩血72%(低23%) | 叠伤4/108，最危:[r13@17:57.6](https://www.warcraftlogs.com/reports/fap9JHybDMvNTcgZ#fight=19&view=events&start=14061143&end=14067143) (60%→23%[无外减])
+  - 反例B·纯裸吃CD未交：197次 | 起手100%(低33%) → 剩血74%(低7%) | **2s内死1次**，叠伤25/197，最危:[r14@17:45.5](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=14616510&end=14622510) (33%→7%[无外减])
+- **暴怒云气 · 释放电荷**（中/免疫122，未中0）
+  - 正例·常规(星界转移×31)：31次 | 起手100%(低81%) → 剩血59%(低35%) | 叠伤19/31
+  - 正例·大牌(土元素×12)：12次 | 起手100%(低84%) → 剩血45%(低25%) | 叠伤10/12
+  - 其他覆盖(集结呐喊×14/牺牲祝福×8/反魔法领域×4/外部保护×3)：32次 | 起手100%(低76%) → 剩血46%(低13%) | 叠伤19/32
+  - 反例A·纯裸吃就绪未交：24次 | 起手100%(低47%) → 剩血35%(低0%) | **2s内死1次**，叠伤4/24，最危:[r11@18:27.8](https://www.warcraftlogs.com/reports/V6KjQCWmBZp9tq3a#fight=3&view=events&start=1813273&end=1819273) (100%→15%[无外减])
+  - 反例B·纯裸吃CD未交：23次 | 起手100%(低74%) → 剩血34%(低3%) | 叠伤16/23，最危:[r06@17:41.1](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=3939653&end=3945653) (74%→3%[无外减])
+- **群聚三叶虫 · 锯齿冲锋**（中/免疫105，未中0）
+  - 正例·常规(星界转移×26)：26次 | 起手100%(低69%) → 剩血47%(低21%) | 叠伤7/26
+  - 正例·大牌(土元素×2)：2次 | 起手100%(低100%) → 剩血34%(低30%)
+  - 其他覆盖(集结呐喊×4/石像形态×2/牺牲祝福×2)：8次 | 起手100%(低72%) → 剩血45%(低16%) | 叠伤1/8
+  - 反例A·纯裸吃就绪未交：41次 | 起手100%(低81%) → 剩血44%(低21%) | 叠伤7/41，最危:[r07@8:22.1](https://www.warcraftlogs.com/reports/vwJN42fQXTk9Am83#fight=4&view=events&start=1786925&end=1792925) (100%→21%[无外减])
+  - 反例B·纯裸吃CD未交：28次 | 起手100%(低63%) → 剩血36%(低8%) | 叠伤9/28，最危:[r15@7:23.1](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=15105936&end=15111936) (100%→8%[无外减])
+- **宝珠守望者 · 蚀骨践踏**（中/免疫80，未中0）
+  - 正例·常规(星界转移×18)：18次 | 起手100%(低99%) → 剩血54%(低34%)
+  - 正例·大牌(土元素×3/星界转移+土元素×2)：5次 | 起手100%(低59%) → 剩血31%(低24%)
+  - 其他覆盖(集结呐喊×6/牺牲祝福×1)：7次 | 起手100%(低43%) → 剩血37%(低11%)
+  - 反例A·纯裸吃就绪未交：12次 | 起手100%(低100%) → 剩血32%(低18%) | 叠伤3/12，最危:[r14@26:41.8](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=15152732&end=15158732) (100%→18%[盾吸346K])
+  - 反例B·纯裸吃CD未交：38次 | 起手100%(低98%) → 剩血33%(低8%) | 叠伤1/38，最危:[r13@26:19.2](https://www.warcraftlogs.com/reports/fap9JHybDMvNTcgZ#fight=19&view=events&start=14562766&end=14568766) (100%→8%[盾吸186K])
+- **沙怒石拳战士 · 震地**（中/免疫52，未中0）
+  - 正例·常规(星界转移×23)：23次 | 起手100%(低68%) → 剩血59%(低22%) | 叠伤8/23
+  - 正例·大牌(土元素×7)：7次 | 起手100%(低71%) → 剩血39%(低9%) | 叠伤2/7
+  - 其他覆盖(集结呐喊×3)：3次 | 起手100%(低100%) → 剩血21%(低18%)
+  - 反例A·纯裸吃就绪未交：10次 | 起手100%(低100%) → 剩血44%(低44%) | 免疫9次，叠伤2/10，最危:[r15@1:16.0](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=14738827&end=14744827) (100%→44%[盾吸484K])
+  - 反例B·纯裸吃CD未交：9次 | 起手100%(低100%) → 剩血21%(低7%) | 叠伤1/9，最危:[r03@1:16.7](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=19264933&end=19270933) (100%→7%[无外减])
+- **流沙猎手 · 箭雨**（中/免疫69，未中173）
+  - 正例·常规(星界转移×6)：6次 | 起手98%(低65%) → 剩血72%(低42%) | 叠伤4/6
+  - 正例·大牌(土元素×4)：4次 | 起手100%(低100%) → 剩血78%(低64%)
+  - 其他覆盖(石像形态×6/集结呐喊×5/牺牲祝福×1/外部保护×1)：13次 | 起手78%(低57%) → 剩血64%(低33%) | 免疫1次，叠伤5/13
+  - 反例A·纯裸吃就绪未交：31次 | 起手100%(低77%) → 剩血69%(低22%) | 叠伤10/31，最危:[r08@0:58.0](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=3888954&end=3894954) (100%→22%[无外减])
+  - 反例B·纯裸吃CD未交：15次 | 起手100%(低86%) → 剩血61%(低0%) | **2s内死1次**，叠伤4/15，最危:[r08@9:09.3](https://www.warcraftlogs.com/reports/wWbxmNyg2drLtkKX#fight=10&view=events&start=4380217&end=4386217) (—→27%[盾吸160K])
+- **隐秘之牙 · 蜿蜒打击**（中/免疫51，未中190）
+  - 正例·常规(星界转移×7)：7次 | 起手99%(低78%) → 剩血74%(低63%) | 叠伤5/7
+  - 正例·大牌(土元素×2)：2次 | 起手89%(低85%) → 剩血69%(低69%) | 叠伤1/2
+  - 其他覆盖(集结呐喊×4/外部保护×4)：8次 | 起手100%(低89%) → 剩血74%(低59%) | 叠伤1/8
+  - 反例A·纯裸吃就绪未交：16次 | 起手100%(低57%) → 剩血66%(低27%) | 叠伤7/16，最危:[r12@0:33.4](https://www.warcraftlogs.com/reports/GmjDn46rYhbKHzfw#fight=49&view=events&start=38669762&end=38675762) (57%→27%[无外减])
+  - 反例B·纯裸吃CD未交：18次 | 起手100%(低51%) → 剩血68%(低15%) | **2s内死1次**，叠伤5/18，最危:[r04@1:52.9](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=13356454&end=13362454) (51%→15%[无外减])
+- **剧毒蝰蛇 · 细胞毒素**（中/免疫83，未中262）
+  - 正例·常规(星界转移×5)：5次 | 起手88%(低43%) → 剩血56%(低8%) | 叠伤3/5
+  - 正例·大牌(土元素×5)：5次 | 起手100%(低73%) → 剩血64%(低36%)
+  - 其他覆盖(石像形态×5/牺牲祝福×1/集结呐喊×1)：7次 | 起手100%(低72%) → 剩血58%(低38%) | 叠伤2/7
+  - 反例A·纯裸吃就绪未交：39次 | 起手100%(低79%) → 剩血62%(低18%) | 叠伤9/39，最危:[r07@9:17.4](https://www.warcraftlogs.com/reports/vwJN42fQXTk9Am83#fight=4&view=events&start=1842263&end=1848263) (100%→18%[无外减])
+  - 反例B·纯裸吃CD未交：27次 | 起手100%(低71%) → 剩血69%(低28%) | 叠伤7/27，最危:[r10@11:29.3](https://www.warcraftlogs.com/reports/4PZxpvB9dMcD8Jgw#fight=1&view=events&start=11452179&end=11458179) (71%→28%[无外减])
+- **倒刺三叶虫 · 锯齿冲锋**（中/免疫37，未中86）
+  - 正例·常规(星界转移×11)：11次 | 起手100%(低63%) → 剩血43%(低28%) | 叠伤3/11
+  - 正例·大牌(土元素×3)：3次 | 起手100%(低100%) → 剩血39%(低29%) | 叠伤1/3
+  - 其他覆盖(牺牲祝福×1/集结呐喊×1)：2次 | 起手100%(低100%) → 剩血28%(低13%) | 叠伤1/2
+  - 反例A·纯裸吃就绪未交：18次 | 起手100%(低66%) → 剩血44%(低19%) | 免疫2次，叠伤5/18，最危:[r04@7:10.4](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=13673930&end=13679930) (100%→19%[无外减])
+  - 反例B·纯裸吃CD未交：3次 | 起手100%(低92%) → 剩血33%(低16%) | 最危:[r10@7:17.2](https://www.warcraftlogs.com/reports/4PZxpvB9dMcD8Jgw#fight=1&view=events&start=11200154&end=11206154) (100%→16%[无外减])
+- **环境 · 极化力场**（中/免疫26，未中0）
+  - 反例A·纯裸吃就绪未交：3次 | 起手— → 剩血—
+  - 反例B·纯裸吃CD未交：23次 | 起手— → 剩血— | 免疫3次
+- **灌注能量的唤雷者 · 灌能传导**（中/免疫35，未中96）
+  - 正例·常规(星界转移×14)：14次 | 起手84%(低51%) → 剩血64%(低39%) | 叠伤9/14
+  - 正例·大牌(土元素×6)：6次 | 起手88%(低61%) → 剩血69%(低41%) | 叠伤3/6
+  - 其他覆盖(集结呐喊×3/牺牲祝福×3)：6次 | 起手89%(低86%) → 剩血69%(低34%) | 叠伤4/6
+  - 反例A·纯裸吃就绪未交：2次 | 起手— → 剩血—
+  - 反例B·纯裸吃CD未交：7次 | 起手100%(低80%) → 剩血81%(低54%) | 叠伤5/7，最危:[r05@18:45.5](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=4429837&end=4435837) (100%→54%[无外减])
+- **静电异常体 · 火花步**（中/免疫32，未中0）
+  - 正例·常规(星界转移×2)：2次 | 起手100%(低100%) → 剩血87%(低87%)
+  - 正例·大牌(土元素×9)：9次 | 起手89%(低73%) → 剩血70%(低50%) | 叠伤1/9
+  - 其他覆盖(集结呐喊×2)：2次 | 起手85%(低70%) → 剩血63%(低49%)
+  - 反例A·纯裸吃就绪未交：6次 | 起手100%(低91%) → 剩血75%(低63%) | 叠伤1/6，最危:[r02@17:09.2](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=6510967&end=6516967) (91%→63%[无外减])
+  - 反例B·纯裸吃CD未交：13次 | 起手90%(低72%) → 剩血69%(低45%) | 叠伤4/13，最危:[r02@18:32.9](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=6594682&end=6600682) (72%→45%[无外减])
+
+## ④ 小怪死点 & 残血（<20% HP）前 5 秒连招
+- 总计：**死亡 2 次 / 残血(<20%) 36 次**（覆盖 15 场）
+- 高频连招模式：`火花步 + 释放电荷` ×8 | `震地` ×4 | `蚀骨践踏` ×4 | `锯齿冲锋` ×3 | `火花步 + 释放电荷 + 火花步` ×2 | `细胞毒素 + 锯齿冲锋 + 细胞毒素` ×2
+  - [r04@1:53.4](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=13356962&end=13362962) 回城补个妆丶 **死亡(0%)** [纯裸吃 | 无牌就绪]：-1.5s 箭雨 183K(吸2.14K)→68% → -0.7s 箭雨 183K(吸1.97K)→51% → -0.5s 蜿蜒打击 375K→15% → -0.0s 箭雨 167K(吸3.62K)→0%
+  - [r13@17:53.3](https://www.warcraftlogs.com/reports/fap9JHybDMvNTcgZ#fight=19&view=events&start=14056865&end=14062865) 红眼眶 **死亡(0%)** [纯裸吃 | 常规就绪:星界转移]：-0.6s 火花步 345K(吸41.8K)→67% → -0.0s 释放电荷 735K(吸21.0K)→0%
+  - [r06@17:41.1](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=3939653&end=3945653) 朱贫穷 **残血(3%)** [纯裸吃 | 大牌就绪:土元素]：-3.8s 火花步 170K(吸83.3K)→84% → -0.1s 火花步 274K(吸22.7K)→74% → +0.0s 释放电荷 742K(吸2.15K)→3%
+  - [r14@17:45.5](https://www.warcraftlogs.com/reports/LBhk9f2RCYDa6MTZ#fight=12&view=events&start=14616510&end=14622510) 秃头少女 **残血(7%)** [纯裸吃 | 大牌就绪:土元素]：-1.5s 释放电荷 740K(吸110K)→29% → -0.5s 虚空侵染外壳符文 0(吸660) → +0.0s 火花步 272K(吸44.0K)→7%
+  - [r05@16:50.9](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=4315234&end=4321234) 简披萨 **残血(7%)** [纯裸吃 | 大牌就绪:土元素]：-4.6s 火花步 200K(吸71.4K)→84% → -1.0s 火花步 251K(吸20.9K)→76% → +0.0s 释放电荷 728K(吸1.86K)→7%
+  - [r03@1:16.7](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=19264933&end=19270933) 乐趣萨 **残血(7%)** [纯裸吃 | 大牌就绪:土元素]：-3.4s 箭雨 156K(吸62.8K)→85% → -2.6s 箭雨 217K(吸1.40K)→67% → -1.9s 箭雨 180K(吸17.3K)→54% → +0.0s 震地 971K(吸2.31K)→7%
+  - [r13@26:27.2](https://www.warcraftlogs.com/reports/fap9JHybDMvNTcgZ#fight=19&view=events&start=14570776&end=14576776) 红眼眶 **残血(8%)** [纯裸吃 | 大牌就绪:土元素]：-4.0s 蚀骨践踏 168K(吸22.1K)→63% → -3.0s 蚀骨践踏 208K(吸2.16K)→56% → -2.0s 蚀骨践踏 222K→40% → -1.0s 蚀骨践踏 219K(吸2.91K)→24% → +0.0s 蚀骨践踏 218K(吸3.39K)→8%
+  - [r15@7:29.1](https://www.warcraftlogs.com/reports/7N92JyPbGhRMrKCQ#fight=1&view=events&start=15111930&end=15117930) 給少女一个家 **残血(8%)** [纯裸吃 | 无牌就绪]：-5.0s 锯齿冲锋 233K(吸20.0K)→56% → -4.0s 锯齿冲锋 279K(吸2.40K)→34% → -3.0s 锯齿冲锋 293K(吸1.53K)→56% → -2.0s 锯齿冲锋 244K(吸21.4K)→36% → -1.0s 锯齿冲锋 295K→36% → +0.0s 锯齿冲锋 292K(吸3.21K)→8%
+  - [r04@10:59.4](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=13902890&end=13908890) 回城补个妆丶 **残血(8%)** [纯裸吃 | 常规就绪:星界转移，大牌就绪:土元素]：-3.6s 细胞毒素 92.0K(吸282K)→91% → -2.6s 细胞毒素 153K(吸18.6K)→85% → -1.5s 锯齿冲锋 365K(吸25.4K)→65% → -0.5s 锯齿冲锋 258K(吸2.08K)→43% → +0.0s 细胞毒素 358K→8%
+  - [r02@1:15.5](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=5557296&end=5563296) Fauni **残血(9%)** [身上:土元素+外减:集结呐喊 | 无牌就绪]：-0.1s 蜿蜒打击 219K(吸222K)→70% → +0.0s 震地 869K(吸164K)→9%
+  - [r01@24:48.6](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=9237869&end=9243869) 孤独咩 **残血(11%)** [身上:外减:牺牲祝福 | 无牌就绪]：-4.9s 蚀骨践踏 208K→80% → -3.9s 蚀骨践踏 207K(吸1.60K)→64% → -2.9s 蚀骨践踏 208K→52% → -1.9s 蚀骨践踏 205K(吸2.45K)→42% → -0.9s 蚀骨践踏 122K(吸54.9K)→41% → +0.0s 蚀骨践踏 341K(吸166K)→11%
+  - [r01@17:47.7](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=8816964&end=8822964) 孤独咩 **残血(11%)** [身上:外减:集结呐喊 | 常规就绪:星界转移]：-2.0s 火花步 93.5K(吸262K)→92% → -1.1s 释放电荷 911K(吸30.3K)→21% → +0.0s 火花步 238K(吸21.5K)→11%
+
+## ⑤ 免疫 / 清除 / 解控 / 驱散交互实锤
+- 驱散实锤：`净化术` → 驱散 `积攒电荷(1310739)` ×178次（自驱 0 / 驱队友 178，样本 [r01@16:46.4](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=8755652&end=8761652)、[r01@17:09.7](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=8778924&end=8784924)、[r01@17:10.8](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=8780071&end=8786071)）
+- 驱散实锤：`强效净化术` → 驱散 `积攒电荷(1310739)` ×6次（自驱 0 / 驱队友 6，样本 [r02@16:45.9](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=6487717&end=6493717)、[r02@17:02.9](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=6504680&end=6510680)、[r02@17:21.4](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=6523192&end=6529192)）
+- （已排除伪清除：`清毒图腾` 旁 `细胞毒素` 消失 ×5次，实为队友驱散）
+- （已排除伪清除：`狂风图腾` 旁 `蚀骨践踏` 消失 ×2次，实为自然到期）
+- （已排除伪清除：`幽魂之狼` 旁 `蚀骨践踏` 消失 ×1次，实为自然到期）
+- 穿透实锤：`土元素` **不免疫** `火花步(264763)`（仍吃中位 286K ×72次，样本 [r01@16:50.3](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=8759557&end=8765557)、[r01@16:53.1](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=8762361&end=8768361)、[r01@17:02.8](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=8772045&end=8778045)）
+- 穿透实锤：`土元素` **不免疫** `蚀骨践踏(1303486)`（仍吃中位 206K ×45次，样本 [r02@26:30.2](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=7072000&end=7078000)、[r02@26:31.2](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=7073004&end=7079004)、[r02@26:32.2](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=7073999&end=7079999)）
+- 穿透实锤：`土元素` **不免疫** `锯齿冲锋(1291399)`（仍吃中位 272K ×20次，样本 [r04@1:12.7](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=13316207&end=13322207)、[r04@1:13.7](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=13317203&end=13323203)、[r04@1:14.7](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=13318213&end=13324213)）
+- 穿透实锤：`土元素` **不免疫** `释放电荷(1293475)`（仍吃中位 739K ×12次，样本 [r01@16:48.4](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=8757645&end=8763645)、[r01@16:58.6](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=8767772&end=8773772)、[r01@17:16.3](https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=8785554&end=8791554)）
+- 混合交互：`土元素` vs `箭雨(1308116)`（0伤 ×2次 / 仍掉血 ×9次 中位166K，样本 [r04@1:18.1](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=13321639&end=13327639)、[r04@1:18.7](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=13322188&end=13328188)、[r04@1:19.9](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=13323390&end=13329390)）
+- 穿透实锤：`土元素` **不免疫** `细胞毒素(1308148)`（仍吃中位 201K ×10次，样本 [r04@11:29.0](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=13932553&end=13938553)、[r04@11:30.0](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=13933547&end=13939547)、[r06@8:29.4](https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=3387915&end=3393915)）
+- 穿透实锤：`土元素` **不免疫** `震地(265966)`（仍吃中位 1.03M ×7次，样本 [r02@1:09.4](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=5551241&end=5557241)、[r02@1:15.5](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=5557296&end=5563296)、[r04@1:07.0](https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=13310494&end=13316494)）
+- 穿透实锤：`土元素` **不免疫** `灌能传导(1296052)`（仍吃中位 232K ×6次，样本 [r02@18:37.2](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=6599050&end=6605050)、[r03@17:34.1](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=20242275&end=20248275)、[r03@17:35.1](https://www.warcraftlogs.com/reports/aMW4JxrfkRq3921b#fight=23&view=events&start=20243271&end=20249271)）
+- 穿透实锤：`土元素` **不免疫** `蜿蜒打击(1295635)`（仍吃中位 388K ×2次，样本 [r02@1:15.4](https://www.warcraftlogs.com/reports/F1vmzABpngjq4rw2#fight=1&view=events&start=5557183&end=5563183)、[r05@1:19.0](https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=3383415&end=3389415)）
+— WCL API (v1)：实时请求 1 次，缓存命中 179 次；v1 限额剩余 773/800 次
