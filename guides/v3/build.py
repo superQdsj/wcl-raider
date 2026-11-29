@@ -149,9 +149,32 @@ def check(d: dict, specs: list[dict], ck: Checker) -> None:
             w = f"{bw}.{a['name']}"
             ck.src(w, a.get("src"))
             ck.text(w, a.get("what", ""), "what")
-            if a.get("num"):
+            if a.get("num") is not None and "nums" in a:
+                ck.err(w, "num 和 nums 不能同时填写")
+            elif a.get("num"):
                 ck.src(w + ".num", [a.get("num_src")] if a.get("num_src") else None)
                 ck.text(w + ".cap", a.get("cap", ""), "cap")
+            if "nums" in a:
+                nums = a["nums"]
+                if not isinstance(nums, list) or not nums:
+                    ck.err(w + ".nums", "nums 必须是非空数组")
+                else:
+                    for i, nr in enumerate(nums):
+                        nw = f"{w}.nums[{i}]"
+                        if not isinstance(nr, dict):
+                            ck.err(nw, "每一项必须是对象")
+                            continue
+                        nval = nr.get("num")
+                        if not isinstance(nval, str) or not re.fullmatch(r"\d+(?:\.\d+)?(?:[–-]\d+(?:\.\d+)?)?", nval):
+                            ck.err(nw, f"num 必须是纯数字或范围字符串：{nval!r}")
+                        if "cap" in nr and not isinstance(nr["cap"], str):
+                            ck.err(nw + ".cap", "cap 必须是字符串")
+                        else:
+                            ck.text(nw + ".cap", nr.get("cap", ""), "cap")
+                        if "hot" in nr and not isinstance(nr["hot"], bool):
+                            ck.err(nw + ".hot", "hot 必须是布尔值")
+                        nsrc = nr.get("num_src") or a.get("num_src")
+                        ck.src(nw, [nsrc] if nsrc else None)
             for k in ("note", "all"):
                 if a.get(k):
                     ck.src(f"{w}.{k}", a[k].get("src"))
@@ -437,7 +460,14 @@ def render_step(a: dict, specs: list[dict], bid: str, first: bool) -> str:
     skull = " " + SKULL if a.get("lethal") else ""
     parts = [f'<div class="name">{ic(a["id"])}<div><b>{html.escape(a["name"])}{skull}</b>{school_tags(a["id"])}'
              f'<small>{t(a["what"])}</small></div></div>']
-    if a.get("num"):
+    if a.get("nums"):
+        nrows = "".join(
+            f'<div class="nrow{" hot" if nr.get("hot") else ""}">'
+            f'<span class="num">{html.escape(nr["num"])}<i>万</i></span>'
+            f'<span class="cap">{t(nr.get("cap", ""))}</span></div>'
+            for nr in a["nums"])
+        parts.append(f'<div class="nums">{nrows}</div>')
+    elif a.get("num"):
         parts.append(f'<div class="num">{html.escape(a["num"])}<i>万</i></div><div class="cap">{t(a.get("cap", ""))}</div>')
     if n := a.get("note"):
         nic = ic(n["icon"], "ic xs") if n.get("icon") else ""
@@ -671,7 +701,11 @@ def tip_data(page: str, d: dict, ddir: Path, specs: list[dict] = ()) -> dict:
         if sid in ours:
             a, who = ours[sid]
             tip = {"n": a["name"], "w": who, "d": a["what"].replace("**", "")}
-            if a.get("num"):
+            if a.get("nums"):
+                tip["v"] = "；".join(
+                    f'{nr["num"]} 万（{nr.get("cap", "")}）' if nr.get("cap") else f'{nr["num"]} 万'
+                    for nr in a["nums"])
+            elif a.get("num"):
                 tip["v"] = f'{a["num"]} 万，{a.get("cap", "")}'.rstrip("，")
             if a.get("type"):
                 tip["k"] = TYPE_CHIP[a["type"]][0]
@@ -702,14 +736,14 @@ def trash_tag(title: str) -> str:
 def render_page(d: dict, specs: list[dict], css: str) -> str:
     have = {s["spec"]: s for s in specs}
     banner = ensure_copy(ROOT / d["banner"], f"dungeon-{Path(d['banner']).name}")
-    chips = []
+    ready, wip = [], []
     for sid, name, color, icon in SPEC_CATALOG:
         src = ensure_copy(ROOT / "site/img/icons" / f"{icon}.jpg", f"spec-{icon}.jpg")
         if sid in have:
-            chips.append(f'<button class="spec" data-spec="{sid}" style="--c:{color}" aria-pressed="false"><img src="{src}" alt="">{name}</button>')
+            ready.append(f'<button class="spec" data-spec="{sid}" style="--c:{color}" aria-pressed="false"><img src="{src}" alt="">{name}</button>')
         else:
-            chips.append(f'<button class="spec" style="--c:{color}" disabled><img src="{src}" alt="">{name} <small>制作中</small></button>')
-    chips.append(f'<button class="spec none" data-spec="none" style="--c:{NONE_COLOR}" aria-pressed="false">只看副本机制</button>')
+            wip.append(f'<button class="spec" style="--c:{color}" disabled><img src="{src}" alt="">{name} <small>制作中</small></button>')
+    chips = ready + [f'<button class="spec none" data-spec="none" style="--c:{NONE_COLOR}" aria-pressed="false">只看副本机制</button>'] + wip
     kits = "".join(
         f'<div class="kit" data-for="{s["spec"]}">' + "".join(
             f'<span class="{"warn" if k.get("warn") else ""}">{ic(k["icon"], "ic xs")}<b>{html.escape(k["name"])}</b>{t(k["text"])}</span>'
@@ -783,18 +817,46 @@ JS = """
 (function(){
   var root=document.documentElement, btns=document.querySelectorAll('.spec[data-spec]'), colors=__COLORS__;
   var hint=document.querySelector('[data-hint]');
+  function ok(s){return typeof s==='string'&&Object.prototype.hasOwnProperty.call(colors,s);}
+  function specFromUrl(){
+    try{var q=new URLSearchParams(location.search).get('spec'); if(ok(q)) return q;}catch(e){}
+    var h=location.hash.slice(1);
+    if(ok(h)) return h;
+    var m=/^talents-([a-z]+)$/.exec(h);
+    if(m&&ok(m[1])) return m[1];
+    return null;
+  }
+  function syncUrl(s){
+    try{
+      var p=new URLSearchParams(location.search);
+      p.set('spec',s);
+      var h=location.hash;
+      if(ok(h.slice(1))) h='';
+      history.replaceState(null,'',location.pathname+'?'+p.toString()+h);
+    }catch(e){}
+  }
   function set(s, save){
-    if(!colors[s]) s='none';
+    if(!ok(s)) s='none';
     root.dataset.spec=s;
     root.style.setProperty('--spec',colors[s]);
     btns.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.spec===s));});
     if(hint) hint.hidden = s!=='none';
-    if(save){try{localStorage.setItem('spec',s);}catch(e){}}
+    if(save){
+      try{localStorage.setItem('spec',s);}catch(e){}
+      syncUrl(s);
+    }
   }
   btns.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.spec,true);});});
-  var start=location.hash.slice(1);
-  if(!colors[start]){try{start=localStorage.getItem('spec')||'none';}catch(e){start='none';}}
+  var fromUrl=specFromUrl(), start=fromUrl;
+  if(!ok(start)){try{var st=localStorage.getItem('spec'); start=ok(st)?st:'none';}catch(e){start='none';}}
   set(start,false);
+  if(!fromUrl&&start!=='none'){syncUrl(start);}
+  window.addEventListener('hashchange',function(){
+    var h=location.hash.slice(1);
+    if(ok(h)){set(h,false); return;}
+    var m=/^talents-([a-z]+)$/.exec(h);
+    if(m&&ok(m[1])) set(m[1],false);
+  });
   var links={};
   document.querySelectorAll('.route a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
   var tips={}; try{tips=JSON.parse(document.getElementById('tips').textContent);}catch(e){}

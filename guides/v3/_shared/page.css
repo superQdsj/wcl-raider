@@ -133,6 +133,14 @@ b{font-weight:700}
 .num i{font-style:normal;font-size:15px;font-weight:600;margin-left:3px;color:var(--muted)}
 .num + .cap{color:var(--muted);font-size:13px;margin-top:-6px}
 .step.hot .num{color:var(--ember)}
+.nums{display:flex;flex-direction:column;gap:8px}
+.nrow{display:grid;grid-template-columns:4.6em minmax(0,1fr);align-items:baseline;gap:10px;padding:7px 11px;border-radius:8px;background:var(--bg-2);border:1px solid transparent}
+.nrow .num{font-size:24px;color:var(--fg);white-space:nowrap}
+.step.hot .nrow:not(.hot) .num{color:var(--fg)}
+.nrow .cap{color:var(--muted);font-size:13.5px;line-height:1.45;margin-top:0}
+.nrow.hot{background:rgba(239,90,79,.11);border-color:rgba(239,90,79,.30)}
+.nrow.hot .num{color:var(--ember)}
+.nrow.hot .cap{color:var(--fg);font-weight:600}
 .note{font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:flex-start}
 .note .ic{margin-top:2px}
 .all{font-size:14px;line-height:1.55}
