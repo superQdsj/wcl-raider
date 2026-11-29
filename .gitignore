@@ -12,3 +12,6 @@ dist/
 guides/icons/.by-spell.lock
 # WCL 原始抓数（可重新抓取，结论已写进 evidence/*.md）
 **/evidence/raw/
+
+# review reports and screenshots (local only)
+guides/v3/_reviews/

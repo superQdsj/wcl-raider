@@ -38,7 +38,7 @@ SPEC_CATALOG = [
     ("ret", "惩戒骑", "#f48cba", "spell_holy_auraoflight"),
     ("arms", "武器战", "#c69b6d", "ability_warrior_savageblow"),
     ("rogue", "敏锐贼", "#fff468", "ability_stealth"),
-    ("ele", "元素萨", "#0070dd", "spell_nature_lightning"),
+    ("ele", "元素萨", "#3d9bff", "spell_nature_lightning"),
     ("dh", "噬灭 DH", "#a330c9", "classicon_demonhunter_void"),
     ("bm", "兽王猎", "#aad372", "ability_hunter_bestialdiscipline"),
 ]
@@ -55,8 +55,11 @@ BANNED = [
     (r"中位", "统计词「中位」"),
     (r"\d(\.\d+)?\s*[MK]\b", "用 M/K 写数字，改成「万」"),
     (r"[一二三四五六七八九两几]成血", "「几成血」，写绝对值"),
+    (r"实测(唯一)?死亡|最危一次|叠死过|有人这样|纯裸吃|全死了|唯一一次死亡", "报告腔，改成直接对玩家说的提醒"),
+    (r"续档|断档|高压波次|补牌", "机翻/攻略黑话，改成口语中文"),
+    (r"(不到|低于|掉到|掉破|跌破|打到|剩)\s*\d+(?:\.\d+)?\s*%", "血线门槛别写零碎百分比，写满血/血不满/半血/残血"),
 ]
-LIMITS = {"talent": 50, "what": 48, "cap": 30, "note": 50, "all": 70, "plan": 24, "do": 44, "step": 50, "caption": 70, "summary": 100, "dont": 60}
+LIMITS = {"kit": 26, "talent": 50, "what": 48, "cap": 30, "note": 50, "all": 70, "plan": 24, "do": 44, "step": 50, "caption": 70, "summary": 100, "dont": 60}
 
 
 class Checker:
@@ -259,6 +262,22 @@ def check(d: dict, specs: list[dict], ck: Checker) -> None:
     bosses = {b["id"]: b for b in d["bosses"]}
     valid_specs = {s[0] for s in SPEC_CATALOG}
     valid_do_kinds = {None, "do", "skip", "plain"}
+
+    def check_label(where: str, it: dict) -> None:
+        """Labels come in four shapes: the button's Wowhead name / 不用开 / 别用<name> / 走位 (or none)."""
+        kind, label = it.get("kind", "do"), it.get("label")
+        name = (ck.wowhead.get(str(it.get("icon"))) or {}).get("name")
+        if kind == "do":
+            ok = label is not None and label == name
+            want = f"按钮名「{name}」"
+        elif kind == "skip":
+            ok = label == "不用开" or (name is not None and label == f"别用{name}")
+            want = f"「不用开」或「别用{name}」"
+        else:
+            ok = label in (None, "走位")
+            want = "空或「走位」"
+        if not ok:
+            ck.err(where, f"标签「{label}」不合规，{kind} 只能是 {want}")
     wcl_url_re = re.compile(r"^https://(?:www\.|cn\.)?warcraftlogs\.com/reports/[A-Za-z0-9]+")
     seen_specs: set[str] = set()
 
@@ -313,10 +332,13 @@ def check(d: dict, specs: list[dict], ck: Checker) -> None:
                         ck.err(f"{w0}.do.{aid}", f"非法 kind：{it.get('kind')!r}（仅允许 do/skip/plain）")
                     ck.src(f"{w0}.do.{aid}", it.get("src"))
                     ck.text(f"{w0}.do.{aid}", it["text"], "do")
+                    check_label(f"{w0}.do.{aid}", it)
             check_evidence(w0, sid, st.get("evidence", []))
     for sp in specs:
         sid = sp["spec"]
         ck.src(f"{sid}.kit", sp.get("kit_src"))
+        for k in sp.get("kit", []):
+            ck.text(f"{sid}.kit.{k['name']}", k["text"], "kit")
         for spell, tn in sp.get("tip_notes", {}).items():
             ck.src(f"{sid}.tip_notes.{spell}", tn.get("src"))
             ck.text(f"{sid}.tip_notes.{spell}", tn["text"], "note")
@@ -340,6 +362,7 @@ def check(d: dict, specs: list[dict], ck: Checker) -> None:
                         ck.err(f"{w0}.do.{aid}", f"非法 kind：{it.get('kind')!r}（仅允许 do/skip/plain）")
                     ck.src(f"{w0}.do.{aid}", it.get("src"))
                     ck.text(f"{w0}.do.{aid}", it["text"], "do")
+                    check_label(f"{w0}.do.{aid}", it)
             if tr := sb.get("trick"):
                 ck.src(f"{w0}.trick", tr.get("src"))
                 for st in tr["steps"]:
@@ -418,9 +441,29 @@ def debuffs(spell: int) -> list[str]:
     return list(dict.fromkeys(found))
 
 
+def debuff_tags(spell: int) -> str:
+    return "".join(f'<span class="dbf d-{DEBUFFS[x]}">{x}</span>' for x in debuffs(spell))
+
+
 def school_tags(spell: int) -> str:
-    deb = "".join(f'<span class="dbf d-{DEBUFFS[x]}">{x}</span>' for x in debuffs(spell))
-    return deb + "".join(f'<span class="sch s-{SCHOOLS[x]}">{x}</span>' for x in schools(spell))
+    return debuff_tags(spell) + "".join(f'<span class="sch s-{SCHOOLS[x]}">{x}</span>' for x in schools(spell))
+
+
+SPEC_BY_ID = {}  # filled from SPEC_CATALOG in render_page: sid -> (name, color, icon src)
+
+
+def tx_spec(s: str, sid: str, base=None) -> str:
+    """t() (or xref) plus: 「（需换天赋）」 links to this spec's talent card."""
+    out = (base or t)(s)
+    return out.replace("（需换天赋）", f'（<a class="tlink" href="#talents-{sid}">需换天赋</a>）')
+
+
+def secs(w: float) -> str:
+    w = round(w)
+    if w < 60:
+        return f"约 {w} 秒"
+    m, r = divmod(int(round(w / 10) * 10), 60)
+    return f"约 {m} 分" + (f" {r} 秒" if r else "")
 
 
 def npc(display_id: int) -> str:
@@ -478,9 +521,12 @@ def render_bar(loop: dict) -> str:
     # Phones hide the labels inside narrow segments, so the same labels are listed under the bar there.
     keys = []
     for s in loop["segments"]:
-        keys.append((s.get("tone", "mech"), s["label"]))
-        if sp := s.get("split"):
-            keys.append((sp.get("tone", "cast"), sp["label"]))
+        sp = s.get("split")
+        w = s["w"] * (sp["at"] if sp else 1)
+        lab = s["label"] if "秒" in s["label"] else f'{s["label"]} · {secs(w)}'
+        keys.append((s.get("tone", "mech"), lab))
+        if sp:
+            keys.append((sp.get("tone", "cast"), f'{sp["label"]} · {secs(s["w"] - w)}'))
     key = "".join(f'<li><i class="t-{tone}"></i>{html.escape(lb)}</li>' for tone, lb in keys if lb)
     return (f'<div class="bar" aria-hidden="true">{"".join(segs)}</div>' + ticks(loop.get("ticks", []), total)
             + f'<ol class="bar-key">{key}</ol>')
@@ -492,16 +538,6 @@ KIND_ORDER = {"do": 0, "plain": 1, "skip": 2}
 def by_kind(items: list[dict]) -> list[dict]:
     """What to press first, then notes, then the greyed-out "不用开" rows (stable within each group)."""
     return sorted(items, key=lambda it: KIND_ORDER.get(it.get("kind", "do"), 1))
-
-
-def render_mine(sid: str, items: list[dict]) -> str:
-    rows = []
-    for it in by_kind(items):
-        kind = it.get("kind", "do")
-        icon = ic(it["icon"], "ic sm", dim=(kind == "skip")) if it.get("icon") else '<span class="dot"></span>'
-        label = f'<b>{html.escape(it["label"])}</b>：' if it.get("label") else ""
-        rows.append(f'<div class="do {kind}">{icon}<span>{label}{t(it["text"])}</span></div>')
-    return f'<div class="mine" data-for="{sid}">{"".join(rows)}</div>'
 
 
 def mob_refs(d: dict, here: str) -> dict:
@@ -530,22 +566,35 @@ def xref(s: str, refs: dict, skip: str = "") -> str:
 
 
 def render_mine_table(sid: str, items: list[dict], refs: dict | None = None, skip: str = "") -> str:
-    tx = (lambda s: xref(s, refs, skip)) if refs else t
+    base = (lambda s: xref(s, refs, skip)) if refs else t
+    tx = lambda s: tx_spec(s, sid, base)
+    if all(it.get("kind") == "skip" for it in items):
+        # Nothing to press here: one quiet grey line instead of a full row.
+        lines = "".join(f'<p><b>{html.escape(it.get("label") or "不用开")}</b>：{tx(it["text"])}</p>' for it in items)
+        return f'<div class="mtab only-skip" data-for="{sid}">{lines}</div>'
     rows = []
     for it in by_kind(items):
         kind = it.get("kind", "do")
         icon = ic(it["icon"], "ic sm", dim=(kind == "skip")) if it.get("icon") else ""
         if it.get("label"):
-            rows.append(f'<div class="mt-r {kind}"><span class="mt-k">{icon}<b>{html.escape(it["label"])}</b></span>'
+            rows.append(f'<div class="mt-r is-{kind}"><span class="mt-k">{icon}<b>{html.escape(it["label"])}</b></span>'
                         f'<span class="mt-v">{tx(it["text"])}</span></div>')
         else:
-            rows.append(f'<div class="mt-r {kind} wide"><span class="mt-v">{tx(it["text"])}</span></div>')
+            rows.append(f'<div class="mt-r is-{kind} wide"><span class="mt-v">{tx(it["text"])}</span></div>')
     return f'<div class="mtab" data-for="{sid}">{"".join(rows)}</div>'
 
 
-def render_step(a: dict, specs: list[dict], bid: str, first: bool) -> str:
+def type_chip(a: dict) -> str:
+    if not a.get("type"):
+        return ""
+    label, cls = TYPE_CHIP[a["type"]]
+    return f'<span class="chip {cls}">{label}</span>'
+
+
+def render_step(a: dict, specs: list[dict], bid: str, first: bool, show_school: bool = True) -> str:
     skull = " " + SKULL if a.get("lethal") else ""
-    parts = [f'<div class="name">{ic(a["id"])}<div><b>{html.escape(a["name"])}{skull}</b>{school_tags(a["id"])}'
+    tags = type_chip(a) + (school_tags(a["id"]) if show_school else debuff_tags(a["id"]))
+    parts = [f'<div class="name">{ic(a["id"])}<div><b>{html.escape(a["name"])}{skull}</b>{tags}'
              f'<small>{t(a["what"])}</small></div></div>']
     if a.get("nums"):
         nrows = "".join(
@@ -564,21 +613,24 @@ def render_step(a: dict, specs: list[dict], bid: str, first: bool) -> str:
     for sp in specs:
         items = sp.get("bosses", {}).get(bid, {}).get("do", {}).get(str(a["id"]))
         if items:
-            parts.append(render_mine(sp["spec"], items))
+            parts.append(render_mine_table(sp["spec"], items))
     cls = "step" + (" hot" if a.get("lethal") else "") + (" first" if first else "")
     return f'<div class="{cls}">{"".join(parts)}</div>'
 
 
-def steps_grid(abilities: list[dict], specs, bid: str, cols: str | None = None) -> str:
+def steps_grid(abilities: list[dict], specs, bid: str, cols: str | None = None, show_school: bool = True) -> str:
     n = len(abilities)
-    ncol = 2 if n == 4 else min(n, 3)
+    ncol = {4: 2, 7: 4, 8: 4}.get(n, min(n, 3))
     style = f' style="grid-template-columns:{cols}"' if cols else f' style="--n:{ncol}"'
-    cells = [render_step(a, specs, bid, i % ncol == 0 if not cols else i == 0) for i, a in enumerate(abilities)]
+    cells = [render_step(a, specs, bid, i % ncol == 0 if not cols else i == 0, show_school) for i, a in enumerate(abilities)]
     return f'<div class="steps"{style}>{"".join(cells)}</div>'
 
 
 def render_fight(b: dict, specs) -> str:
     by_id = {a["id"]: a for a in b["abilities"]}
+    # One damage school for the whole fight: say it once (the summary does), not on every card.
+    kinds = {tuple(schools(a["id"])) for a in b["abilities"] if schools(a["id"])}
+    ss = not (len(kinds) == 1 and len(next(iter(kinds))) == 1)
     loop = b.get("loop")
     out = ['<div class="loop">']
     if loop:
@@ -590,23 +642,24 @@ def render_fight(b: dict, specs) -> str:
         if layout == "aligned":
             cols = " ".join(f'{s["w"]}fr' for s in loop["segments"])
             abil = [by_id[x] for s in loop["segments"] for x in s["abilities"]]
-            out.append(steps_grid(abil, specs, b["id"], cols))
+            out.append(steps_grid(abil, specs, b["id"], cols, ss))
         elif layout == "grouped":
             for s in loop["segments"]:
                 tone = s.get("tone", "mech")
                 out.append(f'<div class="group-h"><i class="t-{tone}"></i>{html.escape(s["label"])}</div>')
-                out.append(steps_grid([by_id[x] for x in s["abilities"]], specs, b["id"]))
+                out.append(steps_grid([by_id[x] for x in s["abilities"]], specs, b["id"], None, ss))
         else:
-            out.append(steps_grid(b["abilities"], specs, b["id"]))
+            out.append(steps_grid(b["abilities"], specs, b["id"], None, ss))
     else:
-        out.append('<h3 class="sec-h">要处理的东西</h3><p class="sub">上面是机制，虚线下面是你要按的。</p>')
-        out.append(steps_grid(b["abilities"], specs, b["id"]))
+        out.append('<h3 class="sec-h">要处理的东西</h3><p class="sub">上面是机制，带色块的是你要按的。</p>')
+        out.append(steps_grid(b["abilities"], specs, b["id"], None, ss))
     out.append("</div>")
     return "".join(out)
 
 
 def render_plan(sid: str, plan: list[dict]) -> str:
-    slots = []
+    name, _, src = SPEC_BY_ID.get(sid, (sid, "", ""))
+    slots = [f'<p class="plan-h"><img src="{src}" alt="">{html.escape(name)} · 保命技能怎么分</p>']
     for p in plan:
         use = p["use"]
         big = "".join(ic(u, "big") for u in use)
@@ -617,9 +670,9 @@ def render_plan(sid: str, plan: list[dict]) -> str:
             if "spell" in on:
                 tgt = f'<i class="to"></i>{ic(on["spell"], "tgt")}'
             elif "npc" in on:
-                tgt = f'<i class="to"></i><span class="tgt face"><img src="{npc(on["npc"])}" alt=""></span>'
+                tgt = f'<i class="to"></i>' + zoom_face(on["npc"], on.get("name", "")).replace('class="face zoom"', 'class="tgt face zoom"')
         slots.append(f'<div class="slot"><div class="icons">{big}{tgt}</div>'
-                     f'<div><b>{html.escape(p["name"])}</b><span class="t">{t(p["text"])}</span></div></div>')
+                     f'<div><b>{html.escape(p["name"])}</b><span class="t">{tx_spec(p["text"], sid)}</span></div></div>')
     return f'<div class="plan" data-for="{sid}" aria-label="这场保命技能怎么分">{"".join(slots)}</div>'
 
 
@@ -658,8 +711,13 @@ def render_donts(sid: str, donts: list[dict]) -> str:
     return f'<div class="donts" data-for="{sid}"><h3 class="sec-h">别这样做</h3>{"".join(items)}</div>'
 
 
+def ev_label(label: str) -> str:
+    out = re.sub(r"^r\d+\s*[@ ]?\s*", "", label)
+    return "WCL " + re.sub(r"(\d+:\d+)\.\d+", r"\1", out)
+
+
 def render_evidence(sid: str, ev: list[dict]) -> str:
-    lis = "".join(f'<li>{html.escape(e["text"])}：<a href="{html.escape(e["url"])}" target="_blank" rel="noopener">{html.escape(e["label"])}</a></li>' for e in ev)
+    lis = "".join(f'<li>{html.escape(e["text"])}：<a href="{html.escape(e["url"])}" target="_blank" rel="noopener">{html.escape(ev_label(e["label"]))}</a></li>' for e in ev)
     return f'<details class="src" data-for="{sid}"><summary>看日志依据（{len(ev)} 条）</summary><ul>{lis}</ul></details>'
 
 
@@ -669,10 +727,8 @@ TYPE_CHIP = {"kick": ("打断", "k-kick"), "bar": ("钢条", "k-bar"), "unstoppa
 def render_mob(m: dict, specs, tid: str, idx: int, refs: dict) -> str:
     rows = []
     for a in m["skills"]:
-        chip = ""
-        if a.get("type"):
-            label, cls = TYPE_CHIP[a["type"]]
-            chip = f'<span class="mtype {cls}">{label}</span>'
+        chip = type_chip(a) + debuff_tags(a["id"])
+        sch = "".join(f'<span class="sch s-{SCHOOLS[x]}">{x}</span>' for x in schools(a["id"]))
         skull = " " + SKULL if a.get("lethal") else ""
         num = (f'<span class="mnum">{html.escape(a["num"])}<i>万</i></span>' if a.get("num") else "")
         cap = f'<span class="mcap">{t(a.get("cap", ""))}</span>' if a.get("num") else ""
@@ -688,8 +744,8 @@ def render_mob(m: dict, specs, tid: str, idx: int, refs: dict) -> str:
             extra += f'<div class="all">{xref(al["text"], refs, a["name"])}</div>'
         rows.append(
             f'<div class="mskill{" hot" if a.get("lethal") else ""}">'
-            f'<div class="mrow{"" if a.get("num") else " nonum"}">{ic(a["id"], "ic sm")}<b class="mname">{html.escape(a["name"])}{skull}</b>{num}'
-            f'<p class="mmeta">{t(a["what"])}{chip}{school_tags(a["id"])}</p>{cap}</div>{extra}{mine}</div>')
+            f'<div class="mrow{"" if a.get("num") else " nonum"}">{ic(a["id"], "ic sm")}<b class="mname">{html.escape(a["name"])}{skull}{chip}</b>{num}'
+            f'<p class="mmeta">{t(a["what"])}{sch}</p>{cap}</div>{extra}{mine}</div>')
     return (f'<article class="mob" id="{tid}-m{idx}"><div class="mob-head">{zoom_face(m["portrait"], m["name"])}'
             f'<h3>{html.escape(m["name"])}</h3></div>{"".join(rows)}</article>')
 
@@ -701,14 +757,15 @@ def render_trash(tr: dict, d: dict, specs, legend: bool = True) -> str:
         if plan := sp.get("trash", {}).get(tr["id"], {}).get("plan"):
             parts.append(render_plan(sp["spec"], plan))
     if legend and (lg := d.get("trash_legend")):
-        parts.append(f'<p class="legend"><span class="chip k-kick">打断</span><span class="chip k-bar">钢条</span><span class="chip k-stop">免控</span>{t(lg["text"])}</p>')
-    parts.append('<div class="mobs">' + "".join(render_mob(m, specs, tr["id"], i, mob_refs(d, tr["id"])) for i, m in enumerate(tr["mobs"])) + "</div>")
+        parts.append(f'<p class="legend"><span class="chip k-kick">打断</span><span class="chip k-bar">钢条</span><span class="chip k-stop">免控</span>{t(lg["text"])}'
+                     f'<span class="lg-skull">{SKULL} 满血裸吃也可能倒</span></p>')
     if sn := tr.get("seen"):
         src = {x["id"]: x for x in d.get("trash", [])}.get(sn["from"], {})
         faces = "".join(zoom_face(m["portrait"], m["name"]) for m in sn["mobs"])
         names = "、".join(m["name"] for m in sn["mobs"])
-        parts.append(f'<p class="seen"><span class="pair">{faces}</span><span>{html.escape(names)}：上一段见过，'
+        parts.append(f'<p class="seen"><span class="pair">{faces}</span><span>本段还会遇到{html.escape(names)}：上一段见过，'
                      f'打法同<a href="#{sn["from"]}">{html.escape(src.get("title", ""))}</a>。</span></p>')
+    parts.append('<div class="mobs">' + "".join(render_mob(m, specs, tr["id"], i, mob_refs(d, tr["id"])) for i, m in enumerate(tr["mobs"])) + "</div>")
     if q := tr.get("quiet"):
         parts.append(f'<p class="quiet">{t(q["text"])}</p>')
     for sp in specs:
@@ -828,8 +885,14 @@ def render_page(d: dict, specs: list[dict], css: str) -> str:
         if sid not in have:  # 还没做的专精不显示按钮
             continue
         src = ensure_copy(ROOT / "site/img/icons" / f"{icon}.jpg", f"spec-{icon}.jpg")
+        SPEC_BY_ID[sid] = (name, color, src)
         ready.append(f'<button class="spec" data-spec="{sid}" style="--c:{color}" aria-pressed="false"><img src="{src}" alt="">{name}</button>')
-    chips = ready + [f'<button class="spec none" data-spec="none" style="--c:{NONE_COLOR}" aria-pressed="false">只看副本机制</button>']
+    none_btn = f'<button class="spec none" data-spec="none" style="--c:{NONE_COLOR}" aria-pressed="false">只看副本机制</button>'
+    chips = ready + [none_btn]
+    capsule = ('<div class="rspec"><button type="button" class="rs-btn" aria-haspopup="true" aria-expanded="false" aria-label="切换专精">'
+               '<img data-rs-img alt="" hidden><span data-rs-name>选专精</span><i aria-hidden="true">▾</i></button>'
+               f'<div class="rs-menu" role="menu" hidden>{"".join(ready)}{none_btn}</div></div>')
+    names = {sid: {"n": v[0], "i": v[2]} for sid, v in SPEC_BY_ID.items()}
     kits = "".join(
         f'<div class="kit" data-for="{s["spec"]}">' + "".join(
             f'<span class="{"warn" if k.get("warn") else ""}">{ic(k["icon"], "ic xs")}<b>{html.escape(k["name"])}</b>{t(k["text"])}</span>'
@@ -864,12 +927,13 @@ def render_page(d: dict, specs: list[dict], css: str) -> str:
     bosses = "".join(sections)
     colors = {s["spec"]: s["color"] for s in specs}
     colors["none"] = NONE_COLOR
-    js = JS.replace("__COLORS__", json.dumps(colors))
+    js = JS.replace("__COLORS__", json.dumps(colors)).replace("__NAMES__", json.dumps(names, ensure_ascii=False))
     return f"""<!doctype html>
 <html lang="zh-CN" data-spec="none">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
 <title>{html.escape(d["name"])}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -883,9 +947,10 @@ def render_page(d: dict, specs: list[dict], css: str) -> str:
 <div class="wrap">
 <div class="specs" role="group" aria-label="选择专精">{"".join(chips)}</div>
 <p class="pick-hint" data-hint>先选你的专精，页面会加上你这个专精每一步要按的技能。</p>
+<p class="howto">点技能图标看说明，点头像看大图。</p>
 {kits}
 </div>
-<nav class="route" aria-label="路线"><div class="wrap"><ol>{"".join(nav)}</ol></div></nav>
+<nav class="route" aria-label="路线"><div class="wrap">{capsule}<ol>{"".join(nav)}</ol></div></nav>
 <main class="wrap">
 {bosses}
 <p class="foot">数据来自 15 场 +23/+24 限时记录。</p>
@@ -901,7 +966,9 @@ def render_page(d: dict, specs: list[dict], css: str) -> str:
 
 JS = """
 (function(){
-  var root=document.documentElement, btns=document.querySelectorAll('.spec[data-spec]'), colors=__COLORS__;
+  var root=document.documentElement, btns=document.querySelectorAll('.spec[data-spec]'), colors=__COLORS__, names=__NAMES__;
+  var rsBtn=document.querySelector('.rs-btn'), rsMenu=document.querySelector('.rs-menu');
+  var rsImg=document.querySelector('[data-rs-img]'), rsName=document.querySelector('[data-rs-name]');
   var hint=document.querySelector('[data-hint]');
   function ok(s){return typeof s==='string'&&Object.prototype.hasOwnProperty.call(colors,s);}
   function specFromUrl(){
@@ -927,19 +994,39 @@ JS = """
     root.style.setProperty('--spec',colors[s]);
     btns.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.spec===s));});
     if(hint) hint.hidden = s!=='none';
+    if(rsName){var nm=names[s]; rsName.textContent=nm?nm.n:'选专精'; if(nm){rsImg.src=nm.i; rsImg.hidden=false;}else{rsImg.hidden=true;}}
     if(save){
       try{localStorage.setItem('spec',s);}catch(e){}
       syncUrl(s);
     }
   }
-  btns.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.spec,true);});});
+  function menu(open){
+    if(!rsMenu) return;
+    rsMenu.hidden=!open; rsBtn.setAttribute('aria-expanded',String(open));
+  }
+  // Keep the reader where they are when the spec changes: remember the section in view, come back to it.
+  function here(){
+    var best=null, secs=document.querySelectorAll('section.boss');
+    for(var i=0;i<secs.length;i++){var r=secs[i].getBoundingClientRect(); if(r.top<=120&&r.bottom>120){best=secs[i];break;}}
+    return best;
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    var sec=window.scrollY>200?here():null;
+    set(b.dataset.spec,true); menu(false);
+    if(sec&&sec.offsetParent!==null){sec.scrollIntoView({block:'start',behavior:'instant'});
+      if(sec.id){try{history.replaceState(null,'',location.pathname+location.search+'#'+sec.id);}catch(e){}}}
+  });});
+  if(rsBtn){
+    rsBtn.addEventListener('click',function(ev){ev.stopPropagation(); menu(rsMenu.hidden);});
+    document.addEventListener('click',function(ev){if(!rsMenu.contains(ev.target)) menu(false);});
+  }
   var fromUrl=specFromUrl(), start=fromUrl;
   if(!ok(start)){try{var st=localStorage.getItem('spec'); start=ok(st)?st:'none';}catch(e){start='none';}}
   set(start,false);
-  if(!fromUrl&&start!=='none'){syncUrl(start);}
+  if(start!=='none'){syncUrl(start);}
   window.addEventListener('hashchange',function(){
     var h=location.hash.slice(1);
-    if(ok(h)){set(h,false); return;}
+    if(ok(h)){set(h,false); syncUrl(h); return;}
     var m=/^talents-([a-z]+)$/.exec(h);
     if(m&&ok(m[1])) set(m[1],false);
   });
@@ -971,6 +1058,10 @@ JS = """
   });
   document.addEventListener('click',hide);
   window.addEventListener('scroll',hide,{passive:true});
+  document.addEventListener('keydown',function(ev){
+    if(ev.key!=='Escape') return;
+    hide(); menu(false); var z=document.getElementById('zoombox'); if(z) z.hidden=true;
+  });
   var zb=document.getElementById('zoombox'), zcur=null;
   if(zb){
     var zi=zb.querySelector('img'), zc=zb.querySelector('figcaption');

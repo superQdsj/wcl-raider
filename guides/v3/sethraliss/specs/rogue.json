@@ -7,28 +7,28 @@
     {
       "icon": 1966,
       "name": "佯攻",
-      "text": "6 秒主力减伤，长持续伤害中途要续"
+      "text": "每 5 秒可按一次，持续 6 秒，长掉血中途要续"
     },
     {
       "icon": 31224,
       "name": "暗影斗篷",
-      "text": "2 分钟，5 秒免并清法术，不挡物理"
+      "text": "2 分钟，5 秒免疫并清法术，不挡物理和钻地之震"
     },
     {
       "icon": 5277,
       "name": "闪避",
-      "text": "2 分钟，近战躲闪；法术仅减 20%",
+      "text": "2 分钟，只躲平砍和箭雨；法术和范围物理只减 20%",
       "warn": true
     },
     {
       "icon": 185311,
       "name": "猩红之瓶",
-      "text": "30 秒，4 秒回 20% 血，补尾跳和双毒"
+      "text": "4 秒回 20% 血，稳住持续掉血后半段和双毒叠伤"
     },
     {
       "icon": 2094,
       "name": "致盲",
-      "text": "1 分钟群盲，停读条和钢条"
+      "text": "群体致盲，用来停钢条和打断冷却时的读条"
     }
   ],
   "kit_src": [
@@ -66,7 +66,7 @@
             "spell": 1288087
           },
           "name": "暗影斗篷",
-          "text": "顶二段惊雷贴脸打，或直接清阵风",
+          "text": "顶第二段惊雷贴脸打，或立刻清掉阵风",
           "src": [
             "rogue-guide:L13",
             "rogue-guide:L14"
@@ -90,73 +90,73 @@
       "do": {
         "1288087": [
           {
-            "icon": 1966,
-            "kind": "do",
-            "label": "开佯攻",
-            "text": "一段分摊前提前开，裸吃叠伤容易暴毙。",
             "src": [
               "rogue-guide:L12"
-            ]
+            ],
+            "icon": 1966,
+            "kind": "do",
+            "label": "佯攻",
+            "text": "第一段分摊前提前按，不按遇到叠伤容易直接倒。"
           },
           {
+            "src": [
+              "rogue-guide:L13"
+            ],
             "icon": 31224,
             "kind": "do",
             "label": "暗影斗篷",
-            "text": "二段惊雷开斗篷贴脸 0 伤，斗篷在冷却就跑出 20 码。",
-            "src": [
-              "rogue-guide:L13"
-            ]
+            "text": "第二段惊雷快落地时开，贴脸 0 伤；在冷却就跑出 20 码。"
           },
           {
-            "icon": 5277,
-            "kind": "skip",
-            "label": "别交闪避",
-            "text": "法术会穿透闪避，只减 20%，顶不住二段惊雷。",
             "src": [
               "rogue-guide:L14"
-            ]
+            ],
+            "icon": 5277,
+            "kind": "skip",
+            "label": "别用闪避",
+            "text": "闪避挡不住法术，只减 20%，顶不住第二段惊雷。"
           }
         ],
         "1288457": [
           {
-            "icon": 1966,
-            "kind": "do",
-            "label": "开佯攻",
-            "text": "合波叠震地或锯齿冲锋时必须保持佯攻，必要时补闪避或猩红之瓶。",
             "src": [
               "rogue-guide:L15"
-            ]
+            ],
+            "icon": 1966,
+            "kind": "do",
+            "label": "佯攻",
+            "text": "合波叠震地或锯齿冲锋时保持佯攻，掉血快补猩红之瓶或闪避。"
           },
           {
+            "src": [
+              "rogue-guide:L14"
+            ],
             "icon": 31224,
             "kind": "do",
             "label": "暗影斗篷",
-            "text": "叠分摊或暴风时开，能立刻清掉阵风持续伤害。",
-            "src": [
-              "rogue-guide:L14"
-            ]
+            "text": "身上挂着阵风又要吃分摊或暴风时开，立刻清掉阵风。"
           }
         ],
         "1311808": [
           {
-            "icon": 1966,
-            "kind": "do",
-            "label": "开佯攻",
-            "text": "被点名提前开，纯裸吃容易残血，叠小怪伤会秒人。",
             "src": [
               "rogue-guide:L12"
-            ]
+            ],
+            "icon": 1966,
+            "kind": "do",
+            "label": "佯攻",
+            "text": "被点名提前按，不按容易残血，叠小怪伤害会直接倒。"
           }
         ],
         "1310712": [
           {
+            "src": [
+              "rogue-guide:L11"
+            ],
             "icon": 1966,
             "kind": "skip",
             "label": "不用开",
-            "text": "满血单吃，注意站位别被吹进暴风圈。",
-            "src": [
-              "rogue-guide:L11"
-            ]
+            "text": "满血直接吃，减伤留给叠伤。"
           }
         ]
       },
@@ -167,7 +167,7 @@
           ],
           "cross": true,
           "title": "别在佯攻就绪时裸吃暴风或分摊",
-          "text": "实测死亡全发生在纯裸吃且佯攻没交，合波叠伤时更不能省。",
+          "text": "别省佯攻，裸吃暴风、分摊或合波叠伤很容易直接倒。",
           "src": [
             "rogue-guide:L9",
             "rogue-guide:L15"
@@ -178,8 +178,8 @@
             5277
           ],
           "cross": true,
-          "title": "别拿闪避硬顶二段惊雷",
-          "text": "闪避对法术只靠天赋减伤 20%，斗篷在冷却时必须老实跑出 20 码。",
+          "title": "别拿闪避硬顶第二段惊雷",
+          "text": "闪避挡不住法术，只减 20%；暗影斗篷在冷却时必须跑出 20 码。",
           "src": [
             "rogue-guide:L13",
             "rogue-guide:L14"
@@ -198,12 +198,12 @@
           "url": "https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=3038606&end=3044606"
         },
         {
-          "text": "裸吃二段惊雷直接秒杀",
+          "text": "裸吃第二段惊雷直接秒杀",
           "label": "r07 1:56.4",
           "url": "https://www.warcraftlogs.com/reports/vwJN42fQXTk9Am83#fight=4&view=events&start=1487151&end=1493151"
         },
         {
-          "text": "暗影斗篷贴脸 0 伤免疫二段惊雷",
+          "text": "暗影斗篷贴脸 0 伤免疫第二段惊雷",
           "label": "r01 0:19.3",
           "url": "https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=7879116&end=7885116"
         },
@@ -217,7 +217,86 @@
           "label": "r03 0:09.4",
           "url": "https://www.warcraftlogs.com/reports/JR9FpGthrn3CmcAk#fight=1&view=events&start=480148&end=486148"
         }
-      ]
+      ],
+      "trick": {
+        "title": "绝活：佯攻吃分摊，暗影斗篷贴脸顶第二段惊雷",
+        "sub": "暗影斗篷只有 5 秒，别在第一段就提前开；先靠佯攻吃分摊，再开斗篷原地硬吃惊雷。",
+        "steps": [
+          {
+            "icon": 1966,
+            "text": "阿德里斯冲刺前先按佯攻，稳稳吃下第一段分摊。"
+          },
+          {
+            "icon": 31224,
+            "text": "等第二段惊雷引导快落地前开暗影斗篷，原地 0 伤硬吃，不用跑出 20 码。"
+          },
+          {
+            "text": "如果身上正好挂着阵风，开暗影斗篷还会顺手把阵风清掉。"
+          }
+        ],
+        "chart": {
+          "scale": 9,
+          "rows": [
+            {
+              "label": "佯攻",
+              "segs": [
+                {
+                  "from": 0,
+                  "to": 6,
+                  "tone": "spec",
+                  "text": "6 秒减伤"
+                }
+              ]
+            },
+            {
+              "label": "暗影斗篷",
+              "segs": [
+                {
+                  "from": 4,
+                  "to": 9,
+                  "tone": "bubble",
+                  "text": "5 秒法术免疫"
+                }
+              ]
+            },
+            {
+              "label": "电闪雷鸣",
+              "marks": [
+                {
+                  "at": 0,
+                  "text": "第一段分摊"
+                },
+                {
+                  "at": 5,
+                  "text": "第二段惊雷（约 5 秒）"
+                }
+              ]
+            }
+          ],
+          "ticks": [
+            [
+              0,
+              "0 秒"
+            ],
+            [
+              5,
+              "约 5 秒"
+            ],
+            [
+              9,
+              "9 秒"
+            ]
+          ],
+          "caption": "暗影斗篷在冷却时别拿闪避硬顶，老实跑出 20 码。"
+        },
+        "src": [
+          "rogue-guide:L12",
+          "rogue-guide:L13",
+          "rogue-guide:L18",
+          "wowhead:1966",
+          "wowhead:31224"
+        ]
+      }
     },
     "b2": {
       "plan": [
@@ -229,7 +308,7 @@
             "spell": 1293048
           },
           "name": "佯攻",
-          "text": "毒蛇风暴和雷霆喷吐都提前开，尾跳可续",
+          "text": "毒蛇风暴和雷霆喷吐提前按，后 2 秒可补一发",
           "src": [
             "rogue-guide:L27"
           ]
@@ -256,7 +335,7 @@
             "spell": 267027
           },
           "name": "脚踢 + 致盲",
-          "text": "转阶段全留给剧毒蝰蛇的毒素喷吐",
+          "text": "钻地阶段全留给剧毒蝰蛇的毒素喷吐",
           "src": [
             "rogue-guide:L29"
           ]
@@ -265,84 +344,75 @@
       "do": {
         "263958": [
           {
+            "src": [
+              "rogue-guide:L26"
+            ],
             "icon": 1966,
             "kind": "skip",
             "label": "不用开",
-            "text": "伤害很低，等队友顺劈或群控救出即可。",
-            "src": [
-              "rogue-guide:L26"
-            ]
+            "text": "伤害低，别交减伤。"
           }
         ],
         "1289109": [
           {
-            "icon": 1966,
-            "kind": "do",
-            "label": "开佯攻",
-            "text": "被点名边移动躲雷击边开。",
             "src": [
-              "rogue-guide:L27"
-            ]
-          },
-          {
+              "rogue-guide:L28"
+            ],
             "icon": 31224,
             "kind": "do",
             "label": "暗影斗篷",
-            "text": "紧急时可完全免疫雷霆喷吐。",
-            "src": [
-              "rogue-guide:L28"
-            ]
+            "text": "危急时开，可 0 伤免疫 4 秒雷霆喷吐。"
           }
         ],
         "1293048": [
           {
-            "icon": 1966,
-            "kind": "do",
-            "label": "开佯攻",
-            "text": "提前开；持续 8 秒会漏最后 2 秒尾跳，血低就补第二发。",
             "src": [
               "rogue-guide:L27"
-            ]
+            ],
+            "icon": 1966,
+            "kind": "do",
+            "label": "佯攻",
+            "text": "持续 8 秒，进技能前按一发，血低时第 5 秒补第二发。"
           },
           {
+            "src": [
+              "rogue-guide:L28"
+            ],
             "icon": 31224,
             "kind": "do",
             "label": "暗影斗篷",
-            "text": "能直接免疫，也能立刻清掉不可驱散的持续伤害。",
-            "src": [
-              "rogue-guide:L28"
-            ]
+            "text": "提前开可 0 伤免疫，挂上后开也能立刻清掉。"
           }
         ],
         "1300227": [
           {
-            "icon": 31224,
-            "kind": "skip",
-            "label": "别交斗篷",
-            "text": "钻地之震会穿透暗影斗篷，免疫不了。",
             "src": [
               "rogue-guide:L28"
-            ]
+            ],
+            "icon": 31224,
+            "kind": "skip",
+            "label": "别用暗影斗篷",
+            "text": "暗影斗篷挡不住钻地之震，照常掉血。"
           }
         ],
         "267027": [
           {
+            "src": [
+              "rogue-guide:L29"
+            ],
             "icon": 1766,
             "kind": "do",
             "label": "脚踢",
-            "text": "盯着断，漏断叠钻地之震会直接打残。",
-            "src": [
-              "rogue-guide:L29"
-            ]
+            "text": "盯着断，漏断叠钻地之震会直接打残。"
           },
           {
+            "src": [
+              "rogue-guide:L29"
+            ],
             "icon": 2094,
             "kind": "do",
             "label": "致盲",
-            "text": "脚踢在冷却时补控，锁死读条。",
-            "src": [
-              "rogue-guide:L29"
-            ]
+            "text": "脚踢在冷却时群体补控，停下读条。"
           }
         ]
       },
@@ -353,7 +423,7 @@
           ],
           "cross": true,
           "title": "别用暗影斗篷去顶钻地之震",
-          "text": "钻地之震会穿透斗篷照常掉血，斗篷留给毒蛇风暴、雷霆喷吐或雷池。",
+          "text": "暗影斗篷挡不住钻地之震，照常掉血；留给毒蛇风暴、雷霆喷吐或雷池。",
           "src": [
             "rogue-guide:L28"
           ]
@@ -364,7 +434,7 @@
           ],
           "cross": true,
           "title": "小蛇孵化时别抢在坦克前面打",
-          "text": "避免抢仇恨吃平砍，钻地阶段专心躲钻地路径并锁死毒素喷吐。",
+          "text": "别抢仇恨吃平砍，钻地阶段专心躲钻地路径、盯死毒素喷吐。",
           "src": [
             "rogue-guide:L29"
           ]
@@ -392,7 +462,7 @@
           "url": "https://www.warcraftlogs.com/reports/nJWT6jHVAXvCwYym#fight=24&view=events&start=14193828&end=14199828"
         },
         {
-          "text": "钻地之震穿透暗影斗篷，照常掉血",
+          "text": "暗影斗篷挡不住钻地之震，照常掉血",
           "label": "r01 2:47.6",
           "url": "https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=8626634&end=8632634"
         }
@@ -421,7 +491,7 @@
             "spell": 266923
           },
           "name": "暗影斗篷",
-          "text": "应急挡长线、免诱导，或清放电减伤",
+          "text": "应急挡长线、免诱导，或清放电降输出",
           "src": [
             "rogue-guide:L42",
             "rogue-guide:L43"
@@ -435,7 +505,7 @@
             "spell": 266923
           },
           "name": "猩红之瓶",
-          "text": "需要长挡镀流、血线过半时稳血",
+          "text": "长挡掉到半血换不了人时喝它稳血",
           "src": [
             "rogue-guide:L43"
           ]
@@ -444,61 +514,51 @@
       "do": {
         "266923": [
           {
-            "icon": 1966,
-            "kind": "skip",
-            "label": "短挡不开",
-            "text": "满血短挡 1–2 秒换人即可，大牌留给长挡波次。",
             "src": [
               "rogue-guide:L41"
-            ]
+            ],
+            "icon": 1966,
+            "kind": "skip",
+            "label": "不用开",
+            "text": "满血短挡 1–2 秒就换人，大牌留给长挡。"
           },
           {
-            "icon": 185311,
-            "kind": "do",
-            "label": "自疗/斗篷",
-            "text": "单人长挡血过半要及时换人，或交猩红之瓶、暗影斗篷。",
             "src": [
               "rogue-guide:L43"
-            ]
+            ],
+            "icon": 185311,
+            "kind": "do",
+            "label": "猩红之瓶",
+            "text": "单人长挡掉到半血先和队友换手；换不了再喝它稳血。"
           },
           {
-            "icon": 31224,
-            "kind": "plain",
-            "text": "漏挡触发放电后，开暗影斗篷能立刻清掉 20 秒减伤效果。",
             "src": [
               "rogue-guide:L42"
-            ]
+            ],
+            "icon": 31224,
+            "kind": "do",
+            "label": "暗影斗篷",
+            "text": "实在换不了人时开，5 秒 0 伤；漏挡放电后也能清掉 20 秒降输出。"
           }
         ],
         "1290531": [
           {
-            "icon": 1966,
-            "kind": "do",
-            "label": "开佯攻",
-            "text": "每轮诱导前必开，纯裸吃可能被直接秒杀。",
             "src": [
               "rogue-guide:L40"
-            ]
+            ],
+            "icon": 1966,
+            "kind": "do",
+            "label": "佯攻",
+            "text": "每轮 23 秒一次，读条前必按，不按可能被直接秒掉。"
           },
           {
+            "src": [
+              "rogue-guide:L42"
+            ],
             "icon": 31224,
             "kind": "do",
             "label": "暗影斗篷",
-            "text": "可 0 伤免疫诱导，连同随后的诱导力场一起免掉。",
-            "src": [
-              "rogue-guide:L42"
-            ]
-          }
-        ],
-        "1291815": [
-          {
-            "icon": 31224,
-            "kind": "plain",
-            "text": "诱导落地后立刻移出电水；开着暗影斗篷期间可免疫跳伤。",
-            "src": [
-              "rogue-guide:L42",
-              "rogue-guide:L43"
-            ]
+            "text": "读条落地前开，5 秒内诱导和电水都不掉血，结束前走出电水。"
           }
         ]
       },
@@ -509,7 +569,7 @@
           ],
           "cross": true,
           "title": "别裸吃诱导",
-          "text": "诱导约 23 秒一轮，佯攻每轮都够用，纯裸吃会被直接打残甚至秒杀。",
+          "text": "诱导每 23 秒一次，佯攻每轮都够按，不交减伤会被直接打残甚至秒杀。",
           "src": [
             "rogue-guide:L40"
           ]
@@ -520,7 +580,7 @@
           ],
           "cross": true,
           "title": "别指望佯攻加闪避单人吃满整根镀流",
-          "text": "闪避对镀流仅减伤 20%，单人硬吃多跳会被打穿，血过半必须换人或交斗篷。",
+          "text": "闪避对镀流只减 20%，单人硬吃会被打穿；掉到半血先换人，换不了再开暗影斗篷。",
           "src": [
             "rogue-guide:L42",
             "rogue-guide:L43"
@@ -549,7 +609,7 @@
           "url": "https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=9100109&end=9106109"
         },
         {
-          "text": "暗影斗篷立刻清掉放电减伤效果",
+          "text": "暗影斗篷立刻清掉放电的降输出效果",
           "label": "r05 0:21.3",
           "url": "https://www.warcraftlogs.com/reports/catLdGMDyhBCJ3RQ#fight=9&view=events&start=4474979&end=4480979"
         }
@@ -565,7 +625,7 @@
             "spell": 1300877
           },
           "name": "佯攻",
-          "text": "邪恶冲锋和腐化全程续档，防尾跳断档",
+          "text": "邪恶冲锋续一发，腐化续两发，别漏后半段",
           "src": [
             "rogue-guide:L54",
             "rogue-guide:L55"
@@ -594,7 +654,7 @@
             "spell": 1300877
           },
           "name": "闪避 + 猩红之瓶",
-          "text": "腐化中段或冲锋尾跳告急时补上",
+          "text": "腐化中段或冲锋最后 2 秒掉血快时补上",
           "src": [
             "rogue-guide:L54",
             "rogue-guide:L55"
@@ -604,64 +664,64 @@
       "do": {
         "1300877": [
           {
-            "icon": 1966,
-            "kind": "do",
-            "label": "续满佯攻",
-            "text": "腐化持续 15 秒，中途续 2–3 发佯攻，告急补猩红之瓶或闪避。",
             "src": [
               "rogue-guide:L55"
-            ]
+            ],
+            "icon": 1966,
+            "kind": "do",
+            "label": "佯攻",
+            "text": "持续 15 秒，领到就按，每隔 5 秒续一发盖满全程；告急补猩红之瓶或闪避。"
           },
           {
-            "icon": 31224,
             "kind": "plain",
-            "text": "暗影斗篷只免 5 秒伤害、清不掉腐化，结束后剩下几秒仍会掉血。",
             "src": [
               "rogue-guide:L57"
-            ]
+            ],
+            "icon": 31224,
+            "text": "暗影斗篷只免 5 秒、清不掉腐化，结束后立刻接佯攻。"
           }
         ],
         "1302618": [
           {
-            "icon": 1966,
-            "kind": "do",
-            "label": "续佯攻",
-            "text": "持续 8 秒超单发佯攻 6 秒，中途必须续第二发，或补闪避、猩红之瓶。",
             "src": [
               "rogue-guide:L54"
-            ]
+            ],
+            "icon": 1966,
+            "kind": "do",
+            "label": "佯攻",
+            "text": "持续 8 秒，冲锋前按一发，第 5 秒必须续第二发或补猩红之瓶。"
           },
           {
-            "icon": 31224,
-            "kind": "do",
-            "label": "暗影斗篷",
-            "text": "血线吃紧时可直接清掉邪恶冲锋的持续伤害。",
             "src": [
               "rogue-guide:L54",
               "rogue-guide:L57"
-            ]
+            ],
+            "icon": 31224,
+            "kind": "do",
+            "label": "暗影斗篷",
+            "text": "血线吃紧时开，能立刻清掉持续伤害。"
           }
         ],
         "1302761": [
           {
+            "src": [
+              "rogue-guide:L56"
+            ],
             "icon": 31224,
             "kind": "do",
             "label": "暗影斗篷",
-            "text": "开斗篷贴脸 0 伤免疫，不用跑出 20 码，立刻接领腐化。",
-            "src": [
-              "rogue-guide:L56"
-            ]
+            "text": "开着贴脸 0 伤免疫，不用跑出 20 码，马上接领腐化。"
           }
         ],
         "1302158": [
           {
+            "src": [
+              "rogue-guide:L58"
+            ],
             "icon": 1766,
             "kind": "do",
             "label": "脚踢",
-            "text": "顺手打断烈焰震击，同时躲开治疗脚下的妖术淤泥。",
-            "src": [
-              "rogue-guide:L58"
-            ]
+            "text": "盯着断烈焰震击。"
           }
         ]
       },
@@ -672,7 +732,7 @@
           ],
           "cross": true,
           "title": "中了邪恶冲锋别只交一发佯攻就不管",
-          "text": "持续 8 秒会漏最后 2 秒尾跳，实测唯一死亡就是没续牌被尾跳跳死。",
+          "text": "邪恶冲锋持续 8 秒，一发佯攻只盖 6 秒，最后 2 秒不续很容易倒。",
           "src": [
             "rogue-guide:L54",
             "rogue-guide:L58"
@@ -684,7 +744,7 @@
           ],
           "cross": true,
           "title": "别以为暗影斗篷能清掉腐化",
-          "text": "斗篷只能免 5 秒伤害，清不掉 15 秒腐化，斗篷结束必须接上佯攻。",
+          "text": "暗影斗篷只免 5 秒、清不掉 15 秒腐化，结束后必须马上接佯攻。",
           "src": [
             "rogue-guide:L57"
           ]
@@ -712,11 +772,95 @@
           "url": "https://www.warcraftlogs.com/reports/HG7dTNB6MDVf8hzq#fight=1&view=events&start=9519783&end=9525783"
         },
         {
-          "text": "腐化期间单佯攻断档，被打到 11% 血",
+          "text": "腐化期间只按一发佯攻，后半段被打到残血",
           "label": "r11 0:54.3",
           "url": "https://www.warcraftlogs.com/reports/kam927fpDT8KRhVM#fight=12&view=events&start=9302785&end=9308785"
         }
-      ]
+      ],
+      "trick": {
+        "title": "绝活：每 5 秒续一发佯攻，盖满 15 秒腐化",
+        "sub": "佯攻持续 6 秒、每 5 秒能按一次；8 秒邪恶冲锋续 1 次，15 秒腐化续 2 次就能无缝盖满。",
+        "steps": [
+          {
+            "icon": 1966,
+            "text": "领到腐化立刻按第一发佯攻，覆盖前 6 秒。"
+          },
+          {
+            "icon": 1966,
+            "text": "第 5 秒和第 10 秒各续一发佯攻，把 15 秒全程无缝接上。"
+          },
+          {
+            "icon": 185311,
+            "text": "中段掉血快就补猩红之瓶或闪避；中邪恶冲锋同理，第 5 秒必须续第二发。"
+          }
+        ],
+        "chart": {
+          "scale": 15,
+          "rows": [
+            {
+              "label": "腐化",
+              "segs": [
+                {
+                  "from": 0,
+                  "to": 15,
+                  "tone": "mech",
+                  "text": "15 秒持续掉血"
+                }
+              ]
+            },
+            {
+              "label": "佯攻接力",
+              "segs": [
+                {
+                  "from": 0,
+                  "to": 5,
+                  "tone": "spec",
+                  "text": "第 1 发"
+                },
+                {
+                  "from": 5,
+                  "to": 10,
+                  "tone": "spec",
+                  "text": "第 2 发"
+                },
+                {
+                  "from": 10,
+                  "to": 15,
+                  "tone": "spec",
+                  "text": "第 3 发"
+                }
+              ]
+            }
+          ],
+          "ticks": [
+            [
+              0,
+              "0 秒"
+            ],
+            [
+              5,
+              "5 秒"
+            ],
+            [
+              10,
+              "10 秒"
+            ],
+            [
+              15,
+              "15 秒"
+            ]
+          ],
+          "caption": "中邪恶冲锋时只按一发佯攻，最后 2 秒裸露很容易被跳死，第 5 秒一定续上。"
+        },
+        "src": [
+          "rogue-guide:L54",
+          "rogue-guide:L55",
+          "diag-rogue-b4",
+          "wowhead:1966",
+          "wowhead:1300877",
+          "wowhead:1302618"
+        ]
+      }
     }
   },
   "trash": {
@@ -766,64 +910,45 @@
       "do": {
         "265966": [
           {
-            "icon": 1966,
-            "kind": "do",
-            "label": "开佯攻",
-            "text": "每次震地前提前开，裸吃容易打残。",
-            "src": [
-              "rogue-guide:L69"
-            ]
-          },
-          {
-            "icon": 5277,
-            "kind": "skip",
-            "label": "别交闪避",
-            "text": "震地会穿透闪避，只减伤 20%。",
             "src": [
               "rogue-guide:L70"
-            ]
+            ],
+            "icon": 5277,
+            "kind": "skip",
+            "label": "别用闪避",
+            "text": "震地是范围物理，闪避躲不了，只减 20%。"
           }
         ],
         "1291399": [
           {
-            "icon": 31224,
-            "kind": "skip",
-            "label": "别交斗篷",
-            "text": "物理流血会穿透斗篷，免疫不了。",
             "src": [
               "rogue-guide:L70",
               "rogue-guide:L74"
-            ]
-          },
-          {
-            "icon": 1966,
-            "kind": "do",
-            "label": "开佯攻",
-            "text": "流血叠震地或其他技能时必须开。",
-            "src": [
-              "rogue-guide:L15",
-              "rogue-guide:L69"
-            ]
+            ],
+            "icon": 31224,
+            "kind": "skip",
+            "label": "别用暗影斗篷",
+            "text": "物理流血挡不住也清不掉。"
           }
         ],
         "1308113": [
           {
+            "src": [
+              "rogue-guide:L72"
+            ],
             "icon": 2094,
             "kind": "do",
             "label": "致盲",
-            "text": "直接停掉流沙猎手的箭雨引导。",
-            "src": [
-              "rogue-guide:L72"
-            ]
+            "text": "直接停掉流沙猎手的箭雨引导。"
           },
           {
+            "src": [
+              "rogue-guide:L70"
+            ],
             "icon": 5277,
             "kind": "do",
             "label": "闪避",
-            "text": "被点名且没控住时，闪避可 0 伤免疫箭雨。",
-            "src": [
-              "rogue-guide:L70"
-            ]
+            "text": "被点名又没控住时开，可 0 伤躲掉箭雨。"
           }
         ],
         "1291262": [
@@ -902,44 +1027,44 @@
       "do": {
         "1308148": [
           {
-            "icon": 31224,
-            "kind": "do",
-            "label": "暗影斗篷",
-            "text": "没有主动驱散；治疗忙不过来或叠流血时，开斗篷立刻自清。",
             "src": [
               "rogue-guide:L70",
               "rogue-guide:L73"
-            ]
+            ],
+            "icon": 31224,
+            "kind": "do",
+            "label": "暗影斗篷",
+            "text": "盗贼没有驱散，治疗忙不过来或叠流血时开它自清。"
           },
           {
+            "src": [
+              "rogue-guide:L73"
+            ],
             "icon": 185311,
             "kind": "do",
             "label": "猩红之瓶",
-            "text": "叠锯齿冲锋时交，配合佯攻稳血。",
-            "src": [
-              "rogue-guide:L73"
-            ]
+            "text": "身上同时有锯齿冲锋流血时喝它稳血。"
           }
         ],
         "1291399": [
           {
-            "icon": 31224,
-            "kind": "skip",
-            "label": "别交斗篷",
-            "text": "物理流血会穿透斗篷，免疫不了。",
             "src": [
               "rogue-guide:L70",
               "rogue-guide:L74"
-            ]
+            ],
+            "icon": 31224,
+            "kind": "skip",
+            "label": "别用暗影斗篷",
+            "text": "物理流血挡不住也清不掉。"
           },
           {
+            "src": [
+              "rogue-guide:L73"
+            ],
             "icon": 185311,
             "kind": "do",
             "label": "猩红之瓶",
-            "text": "流血叠细胞毒素时立刻开，防止血线崩掉。",
-            "src": [
-              "rogue-guide:L73"
-            ]
+            "text": "流血叠细胞毒素时立刻喝，稳住血线。"
           }
         ],
         "1310683": [
@@ -1017,7 +1142,7 @@
             "spell": 1293475
           },
           "name": "暗影斗篷",
-          "text": "高压波次直接 0 伤免疫释放电荷",
+          "text": "残血或连爆时开，0 伤免疫释放电荷",
           "src": [
             "rogue-guide:L70"
           ]
@@ -1031,7 +1156,7 @@
             "spell": 1291262
           },
           "name": "脚踢 + 致盲",
-          "text": "锁死唤雷者闪电箭，致盲补停读条",
+          "text": "盯死唤雷者闪电箭，致盲补停读条",
           "src": [
             "rogue-guide:L72"
           ]
@@ -1040,23 +1165,13 @@
       "do": {
         "1293475": [
           {
-            "icon": 1966,
-            "kind": "do",
-            "label": "开佯攻",
-            "text": "每次释放电荷前提前开，靠队友驱散积攒电荷减压。",
             "src": [
-              "rogue-guide:L69",
-              "rogue-guide:L73"
-            ]
-          },
-          {
+              "rogue-guide:L70"
+            ],
             "icon": 31224,
             "kind": "do",
             "label": "暗影斗篷",
-            "text": "血线低或连爆时开，完全免疫伤害。",
-            "src": [
-              "rogue-guide:L70"
-            ]
+            "text": "残血或连爆时开，0 伤免疫。"
           }
         ],
         "1291262": [
@@ -1131,7 +1246,8 @@
             2094
           ],
           "on": {
-            "npc": 80961
+            "npc": 80961,
+            "name": "神庙干扰者"
           },
           "name": "致盲",
           "text": "停走廊神庙干扰者，大牌留给两波守望者",
@@ -1144,14 +1260,14 @@
       "do": {
         "1303486": [
           {
-            "icon": 1966,
-            "kind": "do",
-            "label": "续佯攻",
-            "text": "持续 10 秒，单发佯攻只盖 6 秒，中途必须续第二发或补闪避、猩红之瓶。",
             "src": [
               "rogue-guide:L69",
               "rogue-guide:L73"
-            ]
+            ],
+            "icon": 1966,
+            "kind": "do",
+            "label": "佯攻",
+            "text": "持续 10 秒，进技能按一发，第 5 秒必须续第二发。"
           },
           {
             "icon": 31224,
@@ -1195,11 +1311,6 @@
           "text": "暗影斗篷立刻清掉蚀骨践踏",
           "label": "r06 25:10.0",
           "url": "https://www.warcraftlogs.com/reports/tBKM3YnmzZFhaLbc#fight=7&view=events&start=4388564&end=4394564"
-        },
-        {
-          "text": "塞塔里斯之眼能量虹吸满血裸吃稳住",
-          "label": "r08 23:25.7",
-          "url": "https://www.warcraftlogs.com/reports/BLmWKxty6VMNvhR4#fight=1&view=events&start=10340772&end=10346772"
         }
       ]
     }
@@ -1215,7 +1326,7 @@
       {
         "id": 79008,
         "name": "飘忽不定",
-        "text": "让佯攻对单体也减伤 20%，闪避对法术减伤 20%，全程保命核心。",
+        "text": "让佯攻对单体也减伤 20%，闪避额外提供 20% 全减伤，全程保命核心。",
         "where": [
           "b1",
           "b2",
@@ -1261,7 +1372,7 @@
       {
         "id": 381637,
         "name": "萎缩药膏",
-        "text": "让目标造成的伤害降低 4%，高压首领和小怪全程常驻。",
+        "text": "让目标造成的伤害降低 4%，首领和小怪全程常驻。",
         "where": [
           "b1",
           "b3",
