@@ -5,7 +5,12 @@
 
 原则：数据交给脚本（串行抓取，WCL 有单 IP 频率限制），写作串行（一个写手），审判独立（一个全新上下文）。多个专精同时做时，抓数也要排队一个一个来，只有模型写稿的部分可以并行。
 
-禁读：`guides/<职业>/*.html`、`guides/v3/*/*.html`、`dist/`、`sources/*/icons.json`、`guides/tools/diag.py` 全文（用法看 `--help`）、其他专精的成稿（用本文末尾的格式卡代替）。读 diag 输出用 `grep -n` 取需要的段落。
+会话：每次调用都会把整个上下文重读一遍，会话越长，后面每一步越贵。
+- 一个会话只做本流程，阶段 5 交付后就结束。做副本页 HTML、合并 main、讨论流程本身，都另开会话（需要的东西都在文件和 commit 里）。实测武器战那次，交付后在同一会话里接着做页面、合并和讨论，占了整次缓存读取的约六成。
+- 同一会话不切换模型，切换会让缓存作废。要换模型就新开会话或子代理。
+- 能在一次命令里做完的就不要拆成多次调用（见阶段 2 的批量 inspect）。
+
+禁读：`guides/<职业>/*.html`、`guides/v3/*/*.html`、`dist/`、`sources/*/icons.json`、工具源码 `guides/tools/diag.py`、`guides/tools/check_claims.py`、`guides/tools/wclr/`（用法看 `--help`；`--help` 说不清的，记进 calibration.md 的疑点，不要翻源码）、`guides/v3/*/evidence/` 整份文件、其他专精的成稿（用本文末尾的格式卡代替）。读 diag 和 evidence 用 `grep -n` 取需要的段落。
 
 ---
 
@@ -42,6 +47,7 @@
 1. `grep -n` 读 `$S/diag/<节>.txt`。
 2. 每条结论都要先反查，并且一定用 CK 跑（这样会落盘、能被核对）：
    `CK inspect $S --boss N --ability <ID> --only-hit`（小怪用 `--trash`），查纯裸吃时加 `--only-bare`；需要用明细表核对分母时，`--limit` 不小于表头"共 N 条"（截断会被闸门打回）。
+   - **批量跑**：`--ability` 一次只收一个 ID。先从 diag 列出这一节要查的全部技能，用一条 Bash 循环一次跑完，例如 `for a in 1312214 1302618; do CK inspect $S --boss 4 --ability $a --only-bare; done`，不要一个技能调用一次。后面补查也尽量攒在一起跑。
    - `CK inspect` 默认只向 stdout 打印**全量摘要 + 最危代表/反例**（完整明细已落盘），确实需要逐行查看时再加 `--raw`。
    - 写「必交」：先看就绪未交、纯裸吃的样本，有没有真的残血或死亡；
    - 写「不交」：纯裸吃要真稳（排除外减和抬血掩护，核对起手血线）；
@@ -78,7 +84,7 @@
 
 ## 阶段 4　审判（全新上下文，强模型；不给写手的对话和过程）
 
-输入只有：`$S/*.md`、`claims.json`、`diag/`、`calibration.md`、本节"审判清单"、`CK inspect` 的用法。
+输入只有：`$S/*.md`、`claims.json`、`diag/`、`calibration.md`、本节"审判清单"、`CK inspect` 的用法。反查时同样按阶段 2 的方式批量跑 inspect。
 对每一条口诀判一个结果，写进 `$S/review.md`（一条一行）：
 - **通过**；
 - **打回**：必须附反例链接，而且反例来自 diag/ 或审判官自己用 `CK inspect` 跑出来的落盘文件；
@@ -99,6 +105,7 @@
 1. `CK merge $S --spec-name <专精中文名>`（脚本拼接，不让模型重写）；再跑一次阶段 3。
 2. commit：`*.md`、`claims.json`、`review.md`、`guide.md`。
 3. 回复用户，只包含：guide.md 路径和 commit hash；校准要点（3–5 行，引自 calibration.md）；审判拦下的反例清单（"条目 → 原结论 → 反例链接 → 处理结果"，没有就写 0）；【待定】条目。不贴 guide.md 全文。
+4. 到此结束本会话。回复末尾提醒用户：副本页 HTML 和合并 main 请另开会话。
 
 ---
 
