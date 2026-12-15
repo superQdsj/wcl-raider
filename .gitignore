@@ -15,3 +15,6 @@ guides/icons/.by-spell.lock
 
 # review reports and screenshots (local only)
 guides/v3/_reviews/
+
+# 攻略提示词的本地试跑产物
+/guides/tools/prompts/_trial/
