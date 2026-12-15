@@ -87,7 +87,7 @@ def write_pages(data):
     index = (TEMPLATE / "index.html").read_text(encoding="utf-8")
     index = index.replace("__NOSCRIPT__", f'<div class="plain">{plain}</div>').replace("__DATA__", payload)
     (OUTPUT / "index.html").write_text(index, encoding="utf-8")
-    for name in ("404.html", "site.css", "site.js"):
+    for name in ("404.html", "site.css", "site.js", "_headers", "_redirects"):
         shutil.copyfile(TEMPLATE / name, OUTPUT / name)
     shutil.copytree(TEMPLATE / "img", OUTPUT / "img")
     (OUTPUT / "assets").mkdir(exist_ok=True)
@@ -151,7 +151,6 @@ def main():
             shutil.copyfile(source, target)
 
     write_pages(site_data(guides))
-    (OUTPUT / "_headers").write_text("/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n", encoding="utf-8")
     archive = ROOT / "dist" / "wcl-raider-site.zip"
     with ZipFile(archive, "w", ZIP_DEFLATED) as bundle:
         for path in sorted(OUTPUT.rglob("*")):
